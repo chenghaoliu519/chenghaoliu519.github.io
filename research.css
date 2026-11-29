@@ -251,7 +251,6 @@
 .profile-outcomes dd { margin:7px 0 0; color:var(--muted); font-size:12px; line-height:1.75; }
 .reuse-rules { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:40px; padding:14px 0 8px; }
 .eligibility-list { padding-left:18px; display:grid; gap:9px; margin:17px 0; font-size:13px; line-height:1.7; } .eligibility-list li::marker { color:var(--research-teal); }
-.native-research .method-source { margin-top:24px; }
 
 /* Method has one objective and two distinct control loops. */
 .method-overview-header { display:grid; grid-template-columns:1.65fr 1fr; gap:36px; align-items:center; }
@@ -343,7 +342,6 @@
 .method-page .reuse-rules > div { min-width:0; }
 .method-page .profile-loop .boundary-equation { color:var(--research-teal); }
 .method-page .profile-loop .native-detail .figure-toggle-icon { color:var(--research-teal); }
-.method-page .method-source { margin:24px 0 0; padding:16px 20px; border:1px solid var(--rule); border-radius:14px; background:color-mix(in srgb,var(--surface) 45%,var(--paper)); }
 
 @media (max-width:1000px) {
   .method-page .window-loop > section, .method-page .profile-overview > div { padding:18px; }
@@ -412,7 +410,6 @@
   .method-page .profile-outcomes dd { font-size:12px; }
   .method-page .reuse-rules { grid-template-columns:minmax(0,1fr); gap:22px; }
   .method-page .reuse-rules > div + div { padding-top:19px; border-top:1px solid var(--rule); }
-  .method-page .method-source { padding:15px 17px; font-size:13px; }
 }
 @media (max-width:360px) {
   .method-intro .research-section-header h4 { font-size:23px; }

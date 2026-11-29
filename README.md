@@ -89,8 +89,7 @@ The original PNGs remain preserved at `assets/figures/spirit-motivation-v06.png`
 `assets/figures/spirit-method-v32.png`, and `assets/figures/spirit-results-v23.png`.
 These are exact copies of the supplied versions; keep future replacements
 versioned. The separate method-flow PDF is published at
-`assets/papers/spirit_flow.pdf` and linked in the method caption as “control-flow
-diagram (PDF).”
+`assets/papers/spirit_flow.pdf`.
 
 The publication summary links the author-supplied
 complete poster at `assets/figures/spirit-poster-neurips2026.png` and the presentation

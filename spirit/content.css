@@ -85,7 +85,6 @@
 .project-research .method-page .profile-outcomes > div { display:grid; grid-template-columns:135px minmax(0,1fr); gap:18px; padding:12px 0; border:0; border-top:1px solid var(--rule); border-radius:0; background:none; }
 .project-research .method-page .profile-outcomes dt { color:var(--ink); font-size:13px; font-weight:500; }
 .project-research .method-page .profile-outcomes dd { margin:0; font-size:13px; }
-.project-research .method-page .method-source { padding:20px 0 0; border:0; border-top:1px solid var(--rule); border-radius:0; background:none; }
 
 /* Results have one table and a sequence of self-contained evidence figures. */
 .project-research .experiment-overview { display:block; margin-bottom:16px; }
