@@ -236,8 +236,9 @@ def precision():
 def batch_strip():
     return ''.join(f'<div><dt>Batch {r["size"]}</dt><dd>{r["speedup"]:.2f}×</dd></div>' for r in DATA['batch'])
 
-def build():
+def build(*, standalone=False):
     substitutions={
+        'problem_views': ' data-chart-views' if standalone else '',
         'motivation_scatter':motivation_scatter(),'motivation_frontier':motivation_frontier(),
         'ratio_schematic':ratio_schematic(),'fp16_tables':fp16_tables(),'specbench':specbench(),
         'discovery':discovery(),'ablation_table':ablation_table(),'cost':cost(),'reuse':reuse(),
@@ -351,7 +352,7 @@ def build_overview():
 
 def build_project():
     """Reuse the same research panels in a standalone paper wrapper."""
-    panels=build()
+    panels=build(standalone=True)
     panels=layout_project_panels(panels).replace('href="assets/','href="/assets/')
     replacements={
         'research_panels':panels,
