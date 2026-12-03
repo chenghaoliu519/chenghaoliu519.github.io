@@ -446,6 +446,7 @@
 .experiment-overview .experiment-metrics strong { font-size:47px; letter-spacing:-1.8px; }
 .experiment-overview .experiment-metrics dt { margin-top:10px; font-size:12px; }
 .experiment-overview .metric-prefix { font-size:11px; }
+.experiment-metrics .metric-setting { display:block; margin-top:5px; color:var(--muted); font-size:12px; font-weight:400; line-height:1.5; }
 
 /* Each secondary choice previews the evidence it contains. */
 .experiment-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:0 0 28px; padding:0; scroll-margin-top:50px; }

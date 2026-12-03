@@ -1,13 +1,17 @@
 <section class="research-panel native-research experiment-summary" id="spirit-experiments" aria-labelledby="experiments-heading">
   <div class="experiment-overview">
     <div class="experiment-intro">
-  <header class="research-section-header"><p class="method-eyebrow">The evidence</p><h4 id="experiments-heading">Online adaptation delivers sustained speedups.</h4></header>
-  <p class="experiment-context">Decode throughput relative to autoregressive decoding (AR), with full-target verification. The headline values are maxima from their respective settings.</p>
+      <header class="research-section-header"><p class="method-eyebrow">The results</p><h4 id="experiments-heading">Sustained speedups <span>with online adaptation.</span></h4></header>
+      <div class="result-intro-copy">
+        <p class="experiment-context">Both evaluations use full-target verification and report decode speedup over a matched autoregressive (AR) baseline. The maxima come from separate settings.</p>
+        <aside class="experiment-measurement" aria-label="Online measurement scope"><strong>Measured during serving</strong><p>Online decode timings include search and profile updates and exclude prefill.</p></aside>
+      </div>
     </div>
-  <dl class="experiment-metrics" aria-label="Maximum measured decoding speedup"><div><dt>FP16 self-draft</dt><dd><span class="metric-prefix">Up to</span><strong>1.74×</strong></dd></div><div><dt>NF4 self-draft</dt><dd><span class="metric-prefix">Up to</span><strong>2.48x</strong></dd></div></dl>
+    <dl class="experiment-metrics" aria-label="Maximum measured decoding speedup">
+      <div><dt>FP16 self-draft</dt><dd><span class="metric-prefix">Up to</span><strong>1.74×</strong><span class="metric-setting">LLaMA-2-70B · TinyStories</span></dd></div>
+      <div><dt>NF4 self-draft</dt><dd><span class="metric-prefix">Up to</span><strong>2.48x</strong><span class="metric-setting">LLaMA-2-13B · best run on 1,000 TinyStories requests</span></dd></div>
+    </dl>
   </div>
-
-  <aside class="experiment-measurement" aria-label="Online measurement scope"><strong>Measured during serving</strong><p>Online decode timings include search and profile updates; prefill is excluded.</p></aside>
 
   <div id="results-figure-details">
     <nav class="experiment-tabs" aria-label="Experiment topics">
@@ -25,25 +29,29 @@
       </a>
     </nav>
 <div class="experiment-panel" id="experiment-models">
-<header class="evidence-heading experiment-page-heading"><div><p class="method-eyebrow">Models &amp; tasks</p><h5 id="models-heading">Leads in all nine FP16 model–task settings.</h5></div><p>Summarization, reasoning, and text generation across the LLaMA-2 family.</p></header>
+<header class="evidence-heading experiment-page-heading"><div><p class="method-eyebrow">Models &amp; tasks</p><h5 id="models-heading">SPIRIT leads in all nine FP16 model–task settings.</h5></div><p>SPIRIT outperforms SWIFT and D&amp;V on summarization, reasoning, and text generation across the three LLaMA-2 models.</p></header>
 <section class="experiment-evidence-section model-evidence" aria-labelledby="model-comparison-heading">
   <header class="experiment-section-heading"><span class="experiment-section-number" aria-hidden="true">01</span><div><p class="method-eyebrow">Matched comparisons</p><h6 id="model-comparison-heading">Three models. Three tasks.</h6></div></header>
   <div class="model-tables">{{fp16_tables}}</div>
   <p class="research-source">Speedup / AR · FP16 self-drafts · paper Table 1. Each table uses the matching autoregressive baseline.</p>
 </section>
 <div class="evidence-grid experiment-comparisons">
-<figure class="evidence-figure result-card" aria-labelledby="specbench-heading">
+<figure class="evidence-figure result-card result-study" aria-labelledby="specbench-heading">
+      <div class="result-finding">
         <div class="experiment-evidence-label"><span class="experiment-section-number" aria-hidden="true">02</span><p class="method-eyebrow">Broader tasks · SpecBench</p></div><h6 id="specbench-heading"><span class="inline-gain">+17.2%</span> full-stream throughput over SWIFT.</h6>
         <p class="evidence-intro">1.462× versus 1.247× over AR on the same backend, including exploration and profile updates.</p>
+      </div>
+      <div class="result-plot">
         <div class="plot-subheading">After adaptation · six task comparisons</div>
         <div class="chart-legend"><span><i class="legend-hollow"></i>SWIFT</span><span><i class="legend-dot"></i>SPIRIT</span></div>
         {{specbench}}
         <p class="plot-axis-caption">Speedup / AR</p>
-        <figcaption>LLaMA-2-13B · post-adaptation performance · three-seed mean ± SD.</figcaption>
+      </div>
+        <figcaption>The six-task plot reports post-adaptation speedups for LLaMA-2-13B (three-seed mean ± SD).</figcaption>
       </figure>
 <div class="serving-summary result-card">
 <section class="batch-evidence" aria-labelledby="batch-heading">
-      <div><div class="experiment-evidence-label"><span class="experiment-section-number" aria-hidden="true">03</span><p class="method-eyebrow">Batched serving</p></div><h6 id="batch-heading">The gains persist with batching.</h6><p>13B · speedup over matching batched AR · full-model verification at every batch size.</p></div>
+      <div><div class="experiment-evidence-label"><span class="experiment-section-number" aria-hidden="true">03</span><p class="method-eyebrow">Batched serving</p></div><h6 id="batch-heading">The gains persist with batching.</h6><p>LLaMA-2-13B uses full-model verification at every batch size.</p></div>
       <dl class="batch-metrics">{{batch_strip}}</dl>
     </section>
 <p class="research-source">Each batch size uses its own autoregressive baseline.</p>
@@ -70,12 +78,12 @@
 </section>
 </div>
 <div class="experiment-panel" id="experiment-nf4">
-<header class="evidence-heading experiment-page-heading"><div><p class="method-eyebrow">Sustained NF4 acceleration</p><h5 id="sustained-heading">Gains persist as optimization costs are amortized.</h5></div><p>Two complementary studies separate sustained serving performance from the effect of draft precision.</p></header>
-<figure class="evidence-figure result-card experiment-feature stream-evidence" aria-labelledby="stream-heading">
-<div class="experiment-feature-summary">
+<header class="evidence-heading experiment-page-heading"><div><p class="method-eyebrow">Sustained NF4 acceleration</p><h5 id="sustained-heading">Speedups persist across 1,000 requests.</h5></div><p>The stream measures performance over time. A separate paired comparison isolates the effect of changing draft precision.</p></header>
+<figure class="evidence-figure result-card result-study experiment-feature stream-evidence" aria-labelledby="stream-heading">
+<div class="experiment-feature-summary result-finding">
           <div class="experiment-evidence-label"><span class="experiment-section-number" aria-hidden="true">01</span><p class="method-eyebrow">1,000-request stream</p></div><h6 id="stream-heading"><span class="inline-gain">2.46×</span> pooled decode speedup.</h6>
-<p class="evidence-intro">Cumulative throughput remains above AR throughout adaptation in all eight runs. Later requests amortize the initial optimization. The best full-stream run reaches 2.48x.</p></div>
-<div class="experiment-feature-chart"><div class="chart-legend"><span><i class="legend-line"></i>Pooled throughput</span><span><i class="legend-line runs"></i>Eight runs</span></div>
+<p class="evidence-intro">Cumulative throughput stays above AR in all eight runs as later requests amortize the initial search. The pooled estimate uses each method’s token and time totals across runs. The best individual run reaches 2.48x.</p></div>
+<div class="experiment-feature-chart result-plot"><div class="chart-legend"><span><i class="legend-line"></i>Pooled throughput</span><span><i class="legend-line runs"></i>Eight runs</span></div>
           <div class="chart-views" data-chart-views>
             <div class="chart-view-controls" role="group" aria-label="Request range" hidden><button type="button" data-chart-select="full" aria-controls="stream-full" aria-pressed="true">1–1,000 requests</button><button type="button" data-chart-select="early" aria-controls="stream-early" aria-pressed="false">First 50</button></div>
             <div id="stream-full" data-chart-view="full"><p class="plot-unit">Cumulative decode speedup / AR · full stream</p>{{sustained_full}}</div>
@@ -84,53 +92,67 @@
           <p class="plot-axis-caption">Requests served</p></div>
 <figcaption class="caption-notes">
             <p><span class="caption-label">Setup</span>LLaMA-2-13B · TinyStories · fused NF4 self-draft / full FP16 verifier · one RTX A6000 per run.</p>
-            <p><span class="caption-label">Across runs</span>Eight distinct controller seeds, empty initial controllers, and the same ordered 1,000-request stream. The pooled curve uses each method’s token and time totals across runs.</p>
+            <p><span class="caption-label">Across runs</span>Eight distinct controller seeds, empty initial controllers, and the same ordered 1,000-request stream.</p>
             <p><span class="caption-label">Decode timing</span>Includes online search and profile updates; excludes prefill, model loading, and one-time draft setup.</p>
           </figcaption>
         </figure>
-<figure class="evidence-figure result-card experiment-feature precision-evidence" aria-labelledby="precision-heading">
-<div class="experiment-feature-summary">
+<figure class="evidence-figure result-card result-study experiment-feature precision-evidence" aria-labelledby="precision-heading">
+<div class="experiment-feature-summary result-finding">
           <div class="experiment-evidence-label"><span class="experiment-section-number" aria-hidden="true">02</span><p class="method-eyebrow">Paired draft-precision study</p></div><h6 id="precision-heading"><span class="inline-gain">+23.6%</span> throughput with NF4 self-drafts.</h6>
-<p class="evidence-intro">Relative to FP16 self-drafts, with a request-paired bootstrap 95% interval of <strong>+21.4–26.3%</strong>.</p></div>
-<div class="experiment-feature-chart"><p class="plot-unit">Aggregate speedup / AR · 95% intervals</p>
+<p class="evidence-intro">Compared with FP16 self-drafts using the same verifier. The request-paired bootstrap 95% interval is <strong>+21.4–26.3%</strong>.</p></div>
+<div class="experiment-feature-chart result-plot"><p class="plot-unit">Aggregate speedup / AR · 95% intervals</p>
           {{precision}}</div>
 <figcaption><p>LLaMA-2-13B · CNN/DM, GSM8K, TinyStories · the same FP16 verifier.</p><p>Each draft precision is optimized separately.</p></figcaption>
         </figure>
 </div>
-<div class="experiment-panel" id="experiment-adaptation">
-<header class="evidence-heading experiment-page-heading"><div><p class="method-eyebrow">Why adaptation pays off</p><h5 id="adaptation-heading">Search quality and update cost both matter.</h5></div><p>The studies below separate configuration quality, controller overhead, and the benefit of profile reuse.</p></header>
+<div class="experiment-panel" id="experiment-adaptation"{{standalone_views}}>
+<header class="evidence-heading experiment-page-heading"><div><p class="method-eyebrow">Why adaptation pays off</p><h5 id="adaptation-heading">What drives the gains from online adaptation?</h5></div><p>The replay trace measures the speed of the chosen draft. Separate studies measure controller overhead, the effect of the search policy, and reuse across workloads.</p></header>
+<div class="chart-view-controls adaptation-view-controls" role="group" aria-label="Online adaptation study" hidden>
+  <button type="button" data-chart-select="discovery" aria-controls="result-discovery" aria-pressed="true">Draft selection</button>
+  <button type="button" data-chart-select="updates" aria-controls="result-updates" aria-pressed="false">Update cost</button>
+  <button type="button" data-chart-select="ablations" aria-controls="result-ablations" aria-pressed="false">Ablations</button>
+  <button type="button" data-chart-select="reuse-study" aria-controls="result-reuse" aria-pressed="false">Profile reuse</button>
+</div>
 <div class="evidence-grid adaptation-comparisons">
-<figure class="evidence-figure result-card" aria-labelledby="discovery-heading">
+<figure class="evidence-figure result-card result-study" id="result-discovery" data-chart-view="discovery" aria-labelledby="discovery-heading">
+      <div class="result-finding">
           <div class="experiment-evidence-label"><span class="experiment-section-number" aria-hidden="true">01</span><p class="method-eyebrow">Configuration discovery</p></div>
-<h6 id="discovery-heading">Choose configurations for speed.</h6>
-          <p class="evidence-intro">SPIRIT’s final and best-found speedups both reach <strong>1.61×</strong>. SWIFT finds 1.52× but finishes at 1.41×; D&amp;V finishes at 1.22×.</p>
+<h6 id="discovery-heading">The final draft reaches <span class="inline-gain">1.61×</span> on replay.</h6>
+          <p class="evidence-intro">This matches SPIRIT’s best observed speedup. SWIFT peaks at 1.52× and finishes at 1.41×. D&amp;V finishes at 1.22×.</p>
+          <p class="selection-note">Agreement-based scores can misrank configurations by decode throughput.</p>
+      </div>
+      <div class="result-plot">
           <div class="chart-legend"><span><i class="legend-line"></i>SPIRIT</span><span><i class="legend-line neutral"></i>SWIFT</span><span><i class="legend-line third"></i>D&amp;V</span></div>
           <p class="plot-unit">Replay speedup / AR</p>
           {{discovery}}
           <p class="plot-axis-caption">Online configuration-discovery time (s)</p>
           <div class="chart-legend line-style-key"><span><i class="legend-line ink"></i>Current choice</span><span><i class="legend-line ink dashed"></i>Best found so far</span></div>
-          <p class="selection-note"><strong>Selection matters.</strong>Agreement-based scores can misrank configurations by decode throughput.</p>
+      </div>
           <figcaption><p>Paper Fig. 3a · 13B · CNN/DM · FP16 · the same 20-request replay probe for all choices.</p></figcaption>
         </figure>
-<figure class="evidence-figure result-card" aria-labelledby="cost-heading">
+<figure class="evidence-figure result-card result-study" id="result-updates" data-chart-view="updates" aria-labelledby="cost-heading">
+      <div class="result-finding">
           <div class="experiment-evidence-label"><span class="experiment-section-number" aria-hidden="true">02</span><p class="method-eyebrow">Controller update cost</p></div>
 <h6 id="cost-heading">Productive decoding doubles as evaluation.</h6>
           <p class="evidence-intro">Controller updates account for <strong>8.2%</strong> of measured adaptation time in SPIRIT, versus <strong>76.6%</strong> in SWIFT.</p>
+      </div>
+      <div class="result-plot">
           <div class="chart-legend"><span><i class="legend-block draft"></i>Draft</span><span><i class="legend-block verify"></i>Verify</span><span><i class="legend-block update"></i>Update</span></div>
           <p class="plot-unit">Mean total time · normalized ms</p>
           {{cost}}
+      </div>
           <figcaption><p>Paper Fig. 3b · 13B · CNN/DM · FP16 · step-normalized window timing · 13 requests, one seed.</p><p>Stacks include the &lt;1% residual execution time.</p></figcaption>
         </figure>
 </div>
-<section class="result-card adaptation-checks" aria-labelledby="ablation-heading">
+<section class="result-card adaptation-checks" id="result-ablations" data-chart-view="ablations" aria-labelledby="ablation-heading">
   <div><p class="method-eyebrow">Mechanism checks</p><h6 id="ablation-heading">Both the objective and the ratio matter.</h6><p class="evidence-intro">Acceptance-only scoring and a fixed skip ratio each reduce mean speedup.</p><p class="research-source"><a href="assets/papers/NeurIPS2026_SPIRIT_CameraReady.pdf#page=8" type="application/pdf" target="_blank" rel="noopener">Paper Table 4</a> · stationary FP16 tasks.</p></div>
   <div class="adaptation-support">{{ablation_table}}<p class="ablation-note">The fixed-ratio variant keeps layer-pattern refinement enabled.</p></div>
 </section>
-<figure class="evidence-figure result-card reuse-evidence" aria-labelledby="reuse-results-heading">
-<div class="reuse-overview"><div class="experiment-evidence-label"><span class="experiment-section-number" aria-hidden="true">03</span><p class="method-eyebrow">Profile reuse</p></div><h6 id="reuse-results-heading"><span class="inline-gain teal-value">+9.8–10.3%</span> when workloads recur.</h6>
-        <p class="evidence-intro">Returning tasks benefit from configurations found earlier, instead of starting each search again.</p>
+<figure class="evidence-figure result-card result-study reuse-evidence" id="result-reuse" data-chart-view="reuse-study" aria-labelledby="reuse-results-heading">
+<div class="reuse-overview result-finding"><div class="experiment-evidence-label"><span class="experiment-section-number" aria-hidden="true">03</span><p class="method-eyebrow">Profile reuse</p></div><h6 id="reuse-results-heading"><span class="inline-gain teal-value">+9.8–10.3%</span> mixed-stream throughput.</h6>
+        <p class="evidence-intro">When a workload returns, SPIRIT can restore a previously tuned configuration and avoid repeating the search.</p>
 <div class="workload-sequence"><div><span>First pass</span><p>Stories → CNN/DM → GSM8K</p></div><div><span>Workloads return</span><p>Stories → CNN/DM → GSM8K</p></div></div></div>
-<div class="reuse-chart"><div class="chart-legend"><span><i class="legend-block neutral"></i>Without reuse</span><span><i class="legend-block teal"></i>Full SPIRIT</span></div>
+<div class="reuse-chart result-plot"><div class="chart-legend"><span><i class="legend-block neutral"></i>Without reuse</span><span><i class="legend-block teal"></i>Full SPIRIT</span></div>
         <p class="plot-unit">Full-stream speedup / AR</p>
         {{reuse}}</div>
 <figcaption><p>600-request FP16 streams · task shifts every 100 requests.</p><p>The gain compares full SPIRIT with SPIRIT without profile reuse.</p></figcaption>

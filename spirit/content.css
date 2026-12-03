@@ -19,13 +19,14 @@
 .project-research .plot-unit { margin-top:22px; }
 .project-research .research-source { font-size:12px; line-height:1.85; }
 /* Problem uses one equation, two readings of the same sweep, and their implications. */
-.project-research :is(.problem-overview,.method-intro) { display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:center; }
-.project-research :is(.problem-overview,.method-intro) h2 { margin:8px 0 0; font-size:32px; line-height:1.22; font-weight:550; letter-spacing:-.8px; }
-.project-research :is(.problem-overview,.method-intro) h2 span { display:block; color:var(--accent); }
-.project-research :is(.problem-overview,.method-intro) > .research-intro { margin:0; font-size:14px; line-height:1.8; }
+.project-research :is(.problem-overview,.method-intro,.experiment-intro) { display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:center; }
+.project-research :is(.problem-overview,.method-intro,.experiment-intro) h2 { margin:8px 0 0; font-size:32px; line-height:1.22; font-weight:550; letter-spacing:-.8px; }
+.project-research :is(.problem-overview,.method-intro,.experiment-intro) h2 span { display:block; color:var(--accent); }
+.project-research :is(.problem-overview,.method-intro,.experiment-intro) > .research-intro { margin:0; font-size:14px; line-height:1.8; }
 .project-research .problem-page strong { font-weight:550; }
 .project-research .problem-page :is(.research-section-header,.problem-section-heading) .method-eyebrow,
 .project-research .method-page :is(.research-section-header,.method-phase-heading) .method-eyebrow,
+.project-research .experiment-intro .research-section-header .method-eyebrow,
 .project-research .problem-implication-heading { display:block; margin:0; color:var(--muted); font-size:10px; font-weight:500; line-height:1.6; letter-spacing:.1em; text-transform:uppercase; }
 .project-research .problem-section-heading { margin:0; }
 .project-research .problem-section-heading h3 { margin:5px 0 0; font-size:23px; line-height:1.3; font-weight:550; letter-spacing:-.45px; }
@@ -159,33 +160,38 @@
 .project-research .method-page .reuse-rules { display:grid; grid-template-columns:1fr 1fr; gap:18px 22px; }
 .project-research .method-page .reuse-rules > div + div { padding:0 0 0 18px; border:0; border-left:1px solid var(--rule); }
 
-/* Results have one table and a sequence of self-contained evidence figures. */
-.project-research .experiment-overview { display:block; margin-bottom:16px; }
-.project-research .experiment-context { margin-top:18px; }
-.project-research .experiment-overview .experiment-metrics { gap:24px; max-width:none; margin-top:24px; padding:16px 0; border-block:1px solid var(--rule); }
-.project-research .experiment-overview .experiment-metrics > div { padding:0; border:0; border-radius:0; background:none; }
-.project-research .experiment-overview .experiment-metrics dt { order:0; margin:0; font-size:12px; }
-.project-research .experiment-metrics dd { display:flex; align-items:baseline; gap:8px; }
-.project-research .experiment-overview .experiment-metrics strong { margin:4px 0 0; color:var(--accent); font-size:34px; letter-spacing:-.7px; }
-.project-research .experiment-metrics .metric-prefix { display:inline; font-size:11px; }
-.project-research .experiment-measurement { display:block; padding:0; border:0; background:none; font-size:12px; }
+/* Each headline stays with its own baseline and evaluation setting. */
+.project-research .experiment-overview { display:block; margin:0; }
+.project-research .experiment-intro .experiment-context { margin:0; font-size:14px; line-height:1.8; }
+.project-research .experiment-intro .experiment-measurement { display:block; margin:6px 0 0; padding:0; border:0; background:none; }
 .project-research .experiment-measurement strong { display:none; }
-.project-research .experiment-measurement p { font-size:12px; }
-.project-research .experiment-tabs { position:static; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; margin:26px 0 30px; padding:4px; border:1px solid var(--rule); border-radius:8px; background:var(--surface); }
-.project-research .experiment-tabs a { justify-content:center; min-height:42px; padding:10px; border:0; border-radius:5px; background:none; box-shadow:none; }
-.project-research .experiment-tabs a[aria-selected="true"] { color:var(--accent); background:var(--paper); box-shadow:none; }
+.project-research .experiment-measurement p { margin:0; font-size:13px; line-height:1.65; }
+.project-research .experiment-overview .experiment-metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0; max-width:none; padding:0; margin:22px 0 25px; border:1px solid var(--rule); border-radius:16px; background:linear-gradient(120deg,var(--surface),var(--paper) 68%); }
+.project-research .experiment-overview .experiment-metrics > div { min-width:0; padding:16px 22px; border:0; border-radius:0; background:none; }
+.project-research .experiment-overview .experiment-metrics > div + div { border-left:1px solid var(--rule); }
+.project-research .experiment-overview .experiment-metrics dt { order:0; margin:0; color:var(--ink); font-size:13px; font-weight:550; }
+.project-research .experiment-overview .experiment-metrics dd { margin-top:5px; }
+.project-research .experiment-overview .experiment-metrics strong { display:inline; margin:0; color:var(--ink); font-size:34px; font-weight:550; letter-spacing:-1px; }
+.project-research .experiment-overview .experiment-metrics > div:last-child strong { color:var(--accent); }
+.project-research .experiment-metrics .metric-prefix { display:inline-block; margin-right:6px; font-size:11px; }
+.project-research .experiment-metrics .metric-setting { margin-top:4px; }
+.project-research .experiment-tabs { position:static; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3px; margin:0 0 22px; padding:4px; border:1px solid var(--rule); border-radius:12px; background:var(--surface); }
+.project-research .experiment-tabs a { justify-content:center; min-height:42px; padding:7px; border:0; border-radius:8px; background:none; box-shadow:none; }
+.project-research .experiment-tabs a[aria-selected="true"] { color:var(--ink); background:var(--paper); box-shadow:0 1px 4px rgb(20 39 67 / 13%); }
 .project-research .experiment-tab-icon, .project-research .experiment-tab-hint { display:none; }
-.project-research .experiment-tabs .experiment-tab-label { min-height:0; max-width:none; font-size:12px; font-weight:500; text-align:center; }
+.project-research .experiment-tabs .experiment-tab-label { min-height:0; max-width:none; font-size:13px; font-weight:550; text-align:center; }
 .project-research .experiment-panel:focus-visible { outline:none; }
 .project-research .experiment-panel:focus-visible > .experiment-page-heading { outline:2px solid var(--accent); outline-offset:6px; border-radius:3px; }
-.project-research .experiment-panel .experiment-page-heading { display:block; margin:0 0 24px; padding:0; border:0; }
+.project-research .experiment-panel .experiment-page-heading { display:block; margin:0 0 15px; padding:0; border:0; }
 .project-research .experiment-panel .experiment-page-heading .method-eyebrow { display:none; }
-.project-research .experiment-panel .experiment-page-heading h3 { margin:0; font-size:22px; }
-.project-research .experiment-panel .experiment-page-heading > p { margin-top:12px; font-size:14px; }
+.project-research .experiment-panel .experiment-page-heading h3 { margin:0; font-size:23px; font-weight:550; line-height:1.3; }
+.project-research .experiment-panel .experiment-page-heading > p { margin:6px 0 0; font-size:14px; line-height:1.75; }
 .project-research .experiment-panel .evidence-grid, .project-research .experiment-panel .model-tables { display:block; }
+.project-research .model-evidence { padding:16px 20px; border:1px solid var(--rule); border-radius:16px; }
+.project-research .model-evidence .research-source { margin-top:9px; font-size:11px; }
 .project-research .fp16-comparison { width:100%; border-collapse:collapse; font-size:13px; font-variant-numeric:tabular-nums; line-height:1.6; }
-.project-research .fp16-comparison caption { margin-bottom:16px; text-align:left; color:var(--muted); font-size:12px; }
-.project-research .fp16-comparison th, .project-research .fp16-comparison td { padding:12px 10px; text-align:right; border-bottom:1px solid var(--rule); }
+.project-research .fp16-comparison caption { margin-bottom:8px; text-align:left; color:var(--muted); font-size:12px; }
+.project-research .fp16-comparison th, .project-research .fp16-comparison td { padding:7px 10px; text-align:right; border-bottom:1px solid var(--rule); }
 .project-research .fp16-comparison thead th { color:var(--muted); font-size:12px; font-weight:400; }
 .project-research .fp16-comparison thead th:nth-child(2), .project-research .fp16-comparison th:is(:first-child,[scope="row"]) { text-align:left; }
 .project-research .fp16-comparison [scope="rowgroup"] { vertical-align:top; padding-left:0; width:22%; color:var(--ink); font-weight:500; }
@@ -194,28 +200,42 @@
 .project-research .fp16-comparison td strong { color:var(--accent); font-weight:600; }
 .project-research .fp16-comparison tr.group-start > * { border-top:1px solid var(--rule-strong); }
 .project-research .fp16-comparison abbr { text-decoration:none; cursor:default; }
-.project-research .experiment-panel .result-card { margin:34px 0 0; padding:28px 0 0; border:0; border-top:1px solid var(--rule); border-radius:0; background:none; box-shadow:none; }
-.project-research .experiment-panel .experiment-comparisons { margin-top:0; }
-.project-research .experiment-evidence-label { gap:0; margin-bottom:8px; }
-.project-research .experiment-panel .inline-gain { display:inline; margin:0; color:var(--accent); font:inherit; font-weight:600; letter-spacing:inherit; }
-.project-research .experiment-panel .result-card h4 { font-size:20px; }
-.project-research .experiment-panel .result-card .evidence-intro { margin:12px 0 20px; font-size:14px; line-height:1.85; }
-.project-research .experiment-panel .experiment-feature,
-.project-research .experiment-panel .reuse-evidence,
-.project-research .experiment-panel .adaptation-checks { display:block; }
-.project-research .experiment-feature-chart, .project-research .reuse-chart { max-width:640px; margin:24px auto 0; padding:0; border:0; border-radius:0; background:none; }
-.project-research .precision-evidence .experiment-feature-chart { width:100%; max-width:640px; }
-.project-research .experiment-panel .experiment-feature > .caption-notes { display:block; margin-top:20px; padding:14px 0 0; border:0; border-top:1px solid var(--rule); border-radius:0; background:none; }
-.project-research .caption-notes .caption-label { display:inline; margin-right:7px; }
-.project-research .experiment-feature > .caption-notes > p + p { margin-top:8px; }
-.project-research .experiment-panel .serving-summary .batch-evidence { display:block; }
-.project-research .serving-summary .batch-metrics { display:block; margin:22px 0 0; }
-.project-research .serving-summary .batch-metrics > div { padding:12px 0; }
-.project-research .serving-summary .batch-metrics dd { font-size:25px; font-weight:500; }
-.project-research .serving-summary .batch-metrics > div:last-child { border-bottom:0; }
-.project-research .experiment-panel .selection-note { padding:10px 0 0; border:0; background:none; }
-.project-research .adaptation-support { margin-top:24px; }
-.project-research .workload-sequence { display:flex; gap:28px; margin-top:20px; }
+.project-research .experiment-panel .result-card { min-width:0; margin:18px 0 0; padding:20px; border:1px solid var(--rule); border-radius:16px; background:var(--paper); box-shadow:0 5px 20px rgb(20 39 67 / 3%); }
+.project-research .experiment-panel .experiment-comparisons { margin:0; }
+.project-research .experiment-evidence-label { gap:0; margin-bottom:6px; }
+.project-research .experiment-evidence-label .method-eyebrow { color:var(--muted); }
+.project-research .experiment-panel .result-card h4 { margin:0; font-size:20px; font-weight:550; line-height:1.35; }
+.project-research .experiment-panel .inline-gain { display:inline; margin:0; color:var(--accent); font:inherit; }
+.project-research .experiment-panel .result-card .evidence-intro { margin:9px 0 0; font-size:13px; line-height:1.75; }
+.project-research .experiment-panel .result-study:not([hidden]), .project-research .experiment-panel .adaptation-checks:not([hidden]) { display:grid; grid-template-columns:minmax(0,.88fr) minmax(0,1.55fr); gap:16px 22px; align-items:center; }
+.project-research .result-finding,.project-research .result-plot { min-width:0; }
+.project-research .experiment-panel .result-plot { align-self:center; width:100%; max-width:none; margin:0; padding:0; border:0; border-radius:0; background:none; }
+.project-research .result-plot :is(.chart-legend,.plot-subheading,.plot-unit) { margin:0 0 5px; padding:0; border:0; font-size:11px; }
+.project-research .result-plot .chart-legend { gap:4px 13px; }
+.project-research .result-plot .line-style-key { justify-content:center; margin:5px 0 0; }
+.project-research .result-plot .plot-axis-caption { margin:2px 0 0; font-size:11px; }
+.project-research .stream-evidence .chart-view-controls { margin:7px 0; border-radius:9px; }
+.project-research .stream-evidence .chart-view-controls button { min-height:34px; padding:4px 9px; border-radius:6px; }
+.project-research .experiment-panel .result-study > figcaption { grid-column:1/-1; display:block; margin:0; padding:11px 0 0; border:0; border-top:1px solid var(--rule); border-radius:0; background:none; font-size:12px; line-height:1.65; }
+.project-research .experiment-panel .stream-evidence > .caption-notes { display:grid; grid-template-columns:1fr 1.25fr 1fr; gap:10px 18px; }
+.project-research .experiment-panel .result-study .caption-label { display:block; font-weight:550; margin:0 0 2px; }
+.project-research .experiment-panel .result-study figcaption p { margin:0; }
+.project-research .experiment-panel .serving-summary .batch-evidence { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr); align-items:center; gap:14px 20px; }
+.project-research .batch-evidence p:not(.method-eyebrow) { margin:6px 0 0; font-size:12px; line-height:1.65; }
+.project-research .serving-summary .batch-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; margin:0; }
+.project-research .serving-summary .batch-metrics > div { display:block; padding:5px 9px; border:0; border-left:1px solid var(--rule); }
+.project-research .serving-summary .batch-metrics dt { margin:0 0 4px; font-size:12px; }
+.project-research .serving-summary .batch-metrics dd { margin:0; font-size:25px; font-weight:550; }
+.project-research .experiment-panel .serving-summary > .research-source { margin:10px 0 0; font-size:11px; }
+.project-research .adaptation-view-controls:not([hidden]) { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); width:fit-content; max-width:100%; gap:4px; margin:0 0 12px; padding:0; border:0; border-bottom:1px solid var(--rule); border-radius:0; background:none; }
+.project-research .adaptation-view-controls button { min-height:40px; padding:5px 12px; border:0; border-radius:5px 5px 0 0; border-bottom:2px solid transparent; }
+.project-research .adaptation-view-controls button[aria-pressed="true"] { border-bottom-color:var(--accent); color:var(--accent); background:var(--accent-soft); box-shadow:none; }
+.project-research .experiment-panel .adaptation-comparisons { margin:0; }
+.project-research .experiment-panel:has(.adaptation-view-controls:not([hidden])) .result-card { margin-top:0; }
+.project-research .experiment-panel .selection-note { margin:12px 0 0; padding:0 0 0 9px; border:0; border-left:2px solid var(--rule); border-radius:0; background:none; }
+.project-research .experiment-panel .adaptation-support { margin:0; }
+.project-research .reuse-evidence .workload-sequence { display:grid; grid-template-columns:1fr; gap:6px; margin-top:12px; padding:0 0 0 10px; border:0; border-left:2px solid var(--rule); border-radius:0; background:none; }
+.project-research .experiment-panel .reuse-evidence .inline-gain { color:var(--ink); }
 .project-research .experiment-panel .supporting-evidence { margin-top:34px; border-top:1px solid var(--rule); }
 .supporting-evidence > summary { position:relative; padding:20px 32px 20px 0; list-style:none; cursor:pointer; }
 .supporting-evidence > summary::-webkit-details-marker { display:none; }
@@ -228,8 +248,8 @@
 .project-research .validation-card .validation-title { font-size:20px; font-weight:500; line-height:1.45; }
 .project-research .validation-table { font-size:13px; }
 @media (max-width:700px) {
-  .project-research :is(.problem-overview,.method-intro) { grid-template-columns:1fr; gap:14px; }
-  .project-research :is(.problem-overview,.method-intro) .research-section-header h2 { max-width:540px; font-size:29px; }
+  .project-research :is(.problem-overview,.method-intro,.experiment-intro) { grid-template-columns:1fr; gap:14px; }
+  .project-research :is(.problem-overview,.method-intro,.experiment-intro) .research-section-header h2 { max-width:540px; font-size:29px; }
   .project-research .problem-evidence { grid-template-columns:1fr; align-items:start; gap:13px; }
   .project-research :is(.problem-view-controls,.method-view-controls) { justify-self:start; }
   .project-research .problem-evidence-card:not([hidden]) { grid-template-columns:1fr; }
@@ -241,7 +261,10 @@
   .project-research .method-page .search-stages > section { display:block; }
   .project-research .stage-figure .proposal-pair { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .project-research .method-page .algorithm-steps { margin-top:14px; }
-  .project-research .experiment-panel .experiment-feature > .caption-notes { padding-inline:0; }
+  .project-research .experiment-panel .result-study:not([hidden]), .project-research .experiment-panel .adaptation-checks:not([hidden]), .project-research .experiment-panel .serving-summary .batch-evidence { grid-template-columns:1fr; gap:13px; }
+  .project-research .result-plot .research-chart { max-width:510px; }
+  .project-research .experiment-panel .stream-evidence > .caption-notes { grid-template-columns:1fr; gap:6px; }
+  .project-research .experiment-panel .result-study .caption-label { display:inline; margin-right:6px; }
 }
 @media (max-width:620px) {
   .project-research .research-section-header h2 { font-size:25px; letter-spacing:-.4px; }
@@ -280,17 +303,22 @@
   .project-research .method-page .profile-overview > .profile-next { display:block; }
   .project-research .method-page .profile-outcomes, .project-research .method-page .reuse-rules { grid-template-columns:1fr; }
   .project-research .method-page .reuse-rules > div + div { padding:12px 0 0; border:0; border-top:1px solid var(--rule); }
+  .project-research .experiment-overview .experiment-metrics { margin:16px 0 18px; border-radius:13px; }
+  .project-research .experiment-overview .experiment-metrics > div { padding:12px; }
+  .project-research .experiment-overview .experiment-metrics strong { font-size:28px; }
+  .project-research .experiment-panel .result-card, .project-research .model-evidence { padding:15px; border-radius:13px; }
+  .project-research .adaptation-view-controls:not([hidden]) { width:100%; gap:2px; }
+  .project-research .adaptation-view-controls button { padding:5px 2px; font-size:11px; }
+  .project-research .serving-summary .batch-metrics > div:first-child { border:0; padding-left:0; }
   .project-research .experiment-tabs a { min-height:46px; padding:7px 3px; }
   .project-research .experiment-tabs .experiment-tab-label { max-width:94px; font-size:11px; }
   .project-research .fp16-comparison { font-size:12px; }
   .project-research .fp16-comparison th, .project-research .fp16-comparison td { padding:10px 5px; }
   .project-research .fp16-comparison thead th { font-size:10px; }
   .project-research .fp16-comparison [scope="rowgroup"] { width:20%; font-size:11px; }
-  .project-research .workload-sequence { display:block; }
-  .project-research .workload-sequence > div + div { margin-top:12px; }
 }
 @media (max-width:360px) {
-  .project-research :is(.problem-overview,.method-intro) .research-section-header h2 { font-size:27px; }
+  .project-research :is(.problem-overview,.method-intro,.experiment-intro) .research-section-header h2 { font-size:27px; }
   .project-research .problem-page .measurement-pair { grid-template-columns:1fr; gap:6px; }
   .project-research .problem-page .measurement-pair > div { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:2px 7px; }
   .project-research .method-page .configuration-card { gap:4px 9px; }
@@ -298,6 +326,8 @@
   .project-research .fp16-comparison [scope="rowgroup"] { font-size:10px; }
 }
 @media print {
+  .project-research .adaptation-view-controls:not([hidden]) { display:none; }
+  .project-research .experiment-panel:has(.adaptation-view-controls) .result-card { margin-top:16px; }
   .project-research .experiment-tabs { display:none; }
   .project-research .research-section-header h2 { font-size:23px; }
   .project-research :is(.supporting-evidence,.method-detail)::details-content { display:block; content-visibility:visible; }
