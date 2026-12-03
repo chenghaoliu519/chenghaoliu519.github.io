@@ -238,7 +238,7 @@ def batch_strip():
 
 def build(*, standalone=False):
     substitutions={
-        'problem_views': ' data-chart-views' if standalone else '',
+        'standalone_views': ' data-chart-views' if standalone else '',
         'motivation_scatter':motivation_scatter(),'motivation_frontier':motivation_frontier(),
         'ratio_schematic':ratio_schematic(),'fp16_tables':fp16_tables(),'specbench':specbench(),
         'discovery':discovery(),'ablation_table':ablation_table(),'cost':cost(),'reuse':reuse(),

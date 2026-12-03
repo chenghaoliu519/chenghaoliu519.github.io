@@ -116,7 +116,7 @@ if (copyCitation && navigator.clipboard && window.isSecureContext) {
 }
 
 // Print the complete article, then restore disclosure preferences.
-const printDetails = Array.from(document.querySelectorAll(".citation-bibtex, .supporting-evidence"));
+const printDetails = Array.from(document.querySelectorAll(".citation-bibtex, .supporting-evidence, .method-page .method-detail"));
 let detailsBeforePrint = null;
 window.addEventListener("beforeprint", () => {
   if (detailsBeforePrint !== null) return;

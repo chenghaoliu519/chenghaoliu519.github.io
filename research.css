@@ -242,8 +242,8 @@
 .head-signature-row > div { position:relative; height:1px; background:var(--diagram-line); }
 .head-signature-row b { position:absolute; left:45%; top:-5px; width:35%; height:11px; border-left:1px solid var(--plot-neutral); border-right:1px solid var(--plot-neutral); background:var(--diagram-soft-fill); }
 .head-signature-row b::after { content:""; position:absolute; left:50%; top:-2px; bottom:-2px; width:1px; background:var(--plot-neutral); }
-.head-signature-row i { position:absolute; left:15%; top:-3px; width:7px; height:7px; border:1.5px solid var(--accent); border-radius:50%; background:var(--paper); }
-.head-signature-row:nth-of-type(2) b { left:32%; width:37%; } .head-signature-row:nth-of-type(2) i { left:83%; }
+.head-signature-row > div > i { position:absolute; left:15%; top:-3px; width:7px; height:7px; border:1.5px solid var(--accent); border-radius:50%; background:var(--paper); }
+.head-signature-row:nth-of-type(2) b { left:32%; width:37%; } .head-signature-row:nth-of-type(2) > div > i { left:83%; }
 .signature-divider { margin:0 3px; } .current-head-key { color:var(--accent); }
 .profile-next > p:not(.diagram-label):not(.diagram-note) { font-size:13px; line-height:1.8; }
 .profile-outcomes { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; margin:25px 0 12px; padding-top:20px; border-top:1px solid var(--rule); }

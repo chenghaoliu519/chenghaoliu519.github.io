@@ -1,34 +1,42 @@
 <section class="research-panel native-research method-page" id="spirit-method" aria-labelledby="method-heading">
+  <div class="method-foundations">
   <div class="method-overview-header">
     <div class="method-intro">
   <header class="research-section-header">
     <p class="method-eyebrow">The method</p>
-    <h4 id="method-heading">Search while decoding. Reuse when workloads recur.</h4>
+    <h4 id="method-heading">Search while decoding. <span>Reuse when workloads recur.</span></h4>
   </header>
-  <p class="research-intro">SPIRIT adapts a self-draft configuration <i>c</i> = (<i>r</i>, <i>L</i>): how much computation to skip, and which sublayers to skip. It needs neither offline profiling nor a separately trained draft model. Full-target verification preserves the target model’s output distribution.</p>
+  <p class="research-intro">SPIRIT uses <strong>window-level throughput</strong> to tune how much of the target model its self-draft skips and which sublayers it executes. It does this during generation, without offline profiling or a separately trained draft model. Full-target verification preserves the target model’s output distribution.</p>
 
     </div>
     <aside class="configuration-card" aria-label="Self-draft configuration">
-      <p class="method-eyebrow">The self-draft configuration</p>
+      <p class="method-eyebrow">Self-draft configuration</p>
       <div class="configuration-equation" role="math" aria-label="c equals the pair r and L."><i>c</i> = (<i>r</i>, <i>L</i>)</div>
       <dl class="configuration-key">
-        <div><dt><i>r</i></dt><dd>Skip ratio<span>How much computation to skip</span></dd></div>
-        <div><dt><i>L</i></dt><dd>Layer pattern<span>Which sublayers to skip</span></dd></div>
+        <div><dt><i>r</i></dt><dd>Skip ratio<span>Fraction of eligible sublayers skipped</span></dd></div>
+        <div><dt><i>L</i></dt><dd>Layer pattern<span>Which attention (A) and MLP (M) sublayers to skip</span></dd></div>
       </dl>
     </aside>
   </div>
 
   <div class="objective-strip">
     <div>
-      <p class="diagram-label">The serving objective</p>
+      <p class="diagram-label">Serving objective</p>
       <div class="native-equation" role="math" aria-label="S sub w equals G sub w divided by T sub w, equals alpha sub w plus beta sub w, multiplied by nu sub w."><i>S</i><sub>w</sub> = <span class="fraction"><span><i>G</i><sub>w</sub></span><span><i>T</i><sub>w</sub></span></span> = (<i>α</i><sub>w</sub> + <i>β</i><sub>w</sub>) <i>ν</i><sub>w</sub></div>
       <p class="diagram-note">Committed tokens / elapsed decode time</p>
     </div>
     <dl class="native-symbols"><div><dt><i>α</i><sub>w</sub></dt><dd>Accepted / proposed draft tokens</dd></div><div><dt><i>β</i><sub>w</sub></dt><dd>Extra verifier tokens per proposed draft token</dd></div><div><dt><i>ν</i><sub>w</sub></dt><dd>Proposed draft tokens / total decode time</dd></div></dl>
   </div>
 
-  <section class="method-loop" aria-labelledby="window-loop-heading">
-    <header class="evidence-heading method-phase-heading"><span class="method-section-number" aria-hidden="true">01</span><div><p class="method-eyebrow">Within a request</p><h5 id="window-loop-heading">Measure the draft path while it serves tokens.</h5></div></header>
+  </div>
+
+  <div class="method-workflows"{{standalone_views}}>
+    <div class="chart-view-controls method-view-controls" role="group" aria-label="Adaptation scope" hidden>
+      <button type="button" data-chart-select="optimize" aria-controls="method-within-request" aria-pressed="true">Within a request</button>
+      <button type="button" data-chart-select="reuse" aria-controls="spirit-reuse" aria-pressed="false">Across requests</button>
+    </div>
+  <section class="method-loop" id="method-within-request" data-chart-view="optimize" aria-labelledby="window-loop-heading">
+    <header class="evidence-heading method-phase-heading"><span class="method-section-number" aria-hidden="true">01</span><div><p class="method-eyebrow">Within a request</p><h5 id="window-loop-heading">Optimize the draft from window to window.</h5></div></header>
     <div class="window-loop" id="method-figure-details">
       <section class="decode-window" aria-label="Current decoding window">
         <div class="window-step-heading"><span class="window-step-number" aria-hidden="true">1</span><div><p class="window-context">Window <i>w</i></p><h6>Serve &amp; measure</h6></div></div>
@@ -70,8 +78,10 @@
           <p class="method-eyebrow">Stage I · Skip ratio</p>
           <h6 id="ratio-search-heading">How much should the draft skip?</h6>
           <p>Compare confidence bounds on window scores. The leader has the highest mean <i>Q</i>; a rival’s upper bound still reaches the leader’s lower bound.</p>
+          <div class="stage-figure">
           <div class="chart-legend"><span><i class="legend-dot teal"></i>Leader</span><span><i class="legend-dot"></i>Rival</span><span><i class="legend-hollow muted"></i>Ruled out</span></div>
           {{ratio_schematic}}
+          </div>
           <ol class="algorithm-steps"><li>Zoom into the unresolved bracket; probe the midpoint of its wider side.</li><li>Decode, update confidence, and compare the bounds again.</li><li>Confirm the leader and validate the edges before locking <i>r</i><sup>★</sup>.</li></ol>
           <p class="research-source">Algorithm schematic; positions and intervals are illustrative.</p>
         </section>
@@ -79,11 +89,13 @@
           <p class="method-eyebrow">Stage II · Layer pattern</p>
           <h6 id="layer-search-heading">Which sublayers should it skip?</h6>
           <p>Keep the skip count fixed. Mix broad coverage with proposals informed by configurations already scored at this ratio.</p>
+          <div class="stage-figure">
           <div class="proposal-pair">
             <div><p class="proposal-label">Random <span>96%</span></p><div class="layer-strip" role="img" aria-label="Random proposal: four illustrative sublayers skipped."><span class="layer-slot" aria-hidden="true">A</span><span class="layer-slot skipped" aria-hidden="true">M</span><span class="layer-slot skipped" aria-hidden="true">A</span><span class="layer-slot" aria-hidden="true">M</span><span class="layer-slot skipped" aria-hidden="true">A</span><span class="layer-slot skipped" aria-hidden="true">M</span><span class="layer-slot" aria-hidden="true">A</span><span class="layer-slot" aria-hidden="true">M</span></div><p class="diagram-note">Explore layer positions.</p></div>
             <div><p class="proposal-label prior-proposal">GP-UCB <span>4%</span></p><div class="layer-strip" role="img" aria-label="Bayesian proposal: the same skip count, at different positions."><span class="layer-slot" aria-hidden="true">A</span><span class="layer-slot" aria-hidden="true">M</span><span class="layer-slot skipped" aria-hidden="true">A</span><span class="layer-slot" aria-hidden="true">M</span><span class="layer-slot skipped" aria-hidden="true">A</span><span class="layer-slot skipped" aria-hidden="true">M</span><span class="layer-slot skipped" aria-hidden="true">A</span><span class="layer-slot" aria-hidden="true">M</span></div><p class="diagram-note">Use prior scores.</p></div>
           </div>
           <div class="proposal-evaluation"><span>Run in the next productive window</span><strong>Observe <i>Q</i><sub>w+1</sub></strong></div>
+          </div>
           <ol class="algorithm-steps"><li>Record the candidate pattern and observed score.</li><li>Retain the best observed pattern if it improves.</li><li>Stop when stable or the request’s search budget is spent.</li></ol>
           <p class="research-source">Both proposals keep the skip count fixed; the illustrated masks each skip four of eight sublayers.</p>
         </section>
@@ -91,9 +103,9 @@
     </details>
   </section>
 
-  <section class="method-loop profile-loop" id="spirit-reuse" aria-labelledby="reuse-heading">
-    <header class="evidence-heading method-phase-heading"><span class="method-section-number" aria-hidden="true">02</span><div><p class="method-eyebrow">Across requests</p><h5 id="reuse-heading">Recognize a returning workload.</h5></div></header>
-    <p class="research-intro compact-intro">A profile pairs a skip ratio and layer pattern with its request-head history: the mean and standard deviation of <strong>raw throughput <i>S</i></strong> and <strong>draft acceptance <i>α</i></strong>. Matching uses runtime evidence; no task labels are required.</p>
+  <section class="method-loop profile-loop" id="spirit-reuse" data-chart-view="reuse" aria-labelledby="reuse-heading">
+    <header class="evidence-heading method-phase-heading"><span class="method-section-number" aria-hidden="true">02</span><div><p class="method-eyebrow">Across requests</p><h5 id="reuse-heading">Match a request to a tuned draft.</h5></div></header>
+    <p class="research-intro compact-intro">Each profile pairs a tuned ratio and layer pattern with the historical mean and standard deviation of two request-head measurements, <strong>raw throughput <i>S</i></strong> and <strong>draft acceptance <i>α</i></strong>. These measurements let SPIRIT match workloads without task labels.</p>
     <div class="profile-overview">
       <div class="profile-record"><p class="diagram-label">Stored configuration</p><div class="layer-strip" role="img" aria-label="Stored ratio and pattern; four of eight illustrative sublayers skipped."><span class="layer-slot" aria-hidden="true">A</span><span class="layer-slot" aria-hidden="true">M</span><span class="layer-slot skipped" aria-hidden="true">A</span><span class="layer-slot skipped" aria-hidden="true">M</span><span class="layer-slot" aria-hidden="true">A</span><span class="layer-slot skipped" aria-hidden="true">M</span><span class="layer-slot skipped" aria-hidden="true">A</span><span class="layer-slot" aria-hidden="true">M</span></div><p class="diagram-note">Ratio <i>r</i><sup>★</sup> + layer pattern <i>L</i><sup>★</sup></p></div>
       <div class="profile-signature" role="img" aria-label="Schematic signature comparison: the current request-head throughput and acceptance depart from the stored ranges.">
@@ -102,13 +114,13 @@
         <div class="head-signature-row" aria-hidden="true"><span>Acceptance <i>α</i></span><div><b></b><i></i></div></div>
         <p class="diagram-note">Stored mean ± SD <span class="signature-divider">·</span> <span class="current-head-key">Current head</span></p>
       </div>
-      <div class="profile-next"><p class="diagram-label">Continue or compare</p><p>Compatible heads keep serving.<br>Supported deviations trigger probes of the active and stored profiles.</p><p class="diagram-note">Every trial uses the same request head. Trial outputs are not committed.</p></div>
+      <div class="profile-next"><p class="diagram-label">Continue or compare</p><p>SPIRIT keeps the active profile when the request head fits its history. When it detects drift, it probes the active and stored profiles.</p><p class="diagram-note">Every trial uses the same request head. Trial outputs are not committed.</p></div>
     </div>
     <p class="profile-outcomes-label">Choose how to continue</p>
     <dl class="profile-outcomes">
       <div><dt>Stay</dt><dd>Keep the active profile when it fits or trials are inconclusive.</dd></div>
       <div><dt>Switch</dt><dd>Reuse an eligible stored configuration.</dd></div>
-      <div><dt>Switch + refine</dt><dd>Reuse its ratio; refine the layer pattern.</dd></div>
+      <div><dt>Switch + refine</dt><dd>Keep its ratio and refine the layer pattern.</dd></div>
       <div><dt>Restart</dt><dd>Search again when drift persists and no profile fits.</dd></div>
     </dl>
     <details class="method-detail native-detail" id="profile-reuse-details">
@@ -119,4 +131,5 @@
       </div>
     </details>
   </section>
+  </div>
 </section>
