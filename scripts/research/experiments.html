@@ -3,11 +3,11 @@
     <div class="experiment-intro">
       <header class="research-section-header"><p class="method-eyebrow">The results</p><h4 id="experiments-heading">Sustained speedups <span>with online adaptation.</span></h4></header>
       <div class="result-intro-copy">
-        <p class="experiment-context">Both evaluations use full-target verification and report decode speedup over a matched autoregressive (AR) baseline. The maxima come from separate settings.</p>
-        <aside class="experiment-measurement" aria-label="Online measurement scope"><strong>Measured during serving</strong><p>Online decode timings include search and profile updates and exclude prefill.</p></aside>
+        <p class="experiment-context">Across eight runs of the same 1,000-request stream, SPIRIT with NF4 self-drafts achieved a <strong>{{pooled_speedup}}× pooled speedup</strong> over matched autoregressive (AR) decoding.</p>
+        <aside class="experiment-measurement" aria-label="Online measurement scope"><strong>Measured during serving</strong><p>Decode timings include full-target verification, search, and profile updates. Prefill is excluded.</p></aside>
       </div>
     </div>
-    <dl class="experiment-metrics" aria-label="Maximum measured decoding speedup">
+    <dl class="experiment-metrics" aria-label="Peak decode speedups over matched autoregressive baselines">
       <div><dt>FP16 self-draft</dt><dd><span class="metric-prefix">Up to</span><strong>1.74×</strong><span class="metric-setting">LLaMA-2-70B · TinyStories</span></dd></div>
       <div><dt>NF4 self-draft</dt><dd><span class="metric-prefix">Up to</span><strong>2.48x</strong><span class="metric-setting">LLaMA-2-13B · best run on 1,000 TinyStories requests</span></dd></div>
     </dl>
@@ -81,7 +81,7 @@
 <header class="evidence-heading experiment-page-heading"><div><p class="method-eyebrow">Sustained NF4 acceleration</p><h5 id="sustained-heading">Speedups persist across 1,000 requests.</h5></div><p>The stream measures performance over time. A separate paired comparison isolates the effect of changing draft precision.</p></header>
 <figure class="evidence-figure result-card result-study experiment-feature stream-evidence" aria-labelledby="stream-heading">
 <div class="experiment-feature-summary result-finding">
-          <div class="experiment-evidence-label"><span class="experiment-section-number" aria-hidden="true">01</span><p class="method-eyebrow">1,000-request stream</p></div><h6 id="stream-heading"><span class="inline-gain">2.46×</span> pooled decode speedup.</h6>
+          <div class="experiment-evidence-label"><span class="experiment-section-number" aria-hidden="true">01</span><p class="method-eyebrow">1,000-request stream</p></div><h6 id="stream-heading"><span class="inline-gain">{{pooled_speedup}}×</span> pooled decode speedup.</h6>
 <p class="evidence-intro">Cumulative throughput stays above AR in all eight runs as later requests amortize the initial search. The pooled estimate uses each method’s token and time totals across runs. The best individual run reaches 2.48x.</p></div>
 <div class="experiment-feature-chart result-plot"><div class="chart-legend"><span><i class="legend-line"></i>Pooled throughput</span><span><i class="legend-line runs"></i>Eight runs</span></div>
           <div class="chart-views" data-chart-views>
@@ -117,8 +117,8 @@
 <figure class="evidence-figure result-card result-study" id="result-discovery" data-chart-view="discovery" aria-labelledby="discovery-heading">
       <div class="result-finding">
           <div class="experiment-evidence-label"><span class="experiment-section-number" aria-hidden="true">01</span><p class="method-eyebrow">Configuration discovery</p></div>
-<h6 id="discovery-heading">The final draft reaches <span class="inline-gain">1.61×</span> on replay.</h6>
-          <p class="evidence-intro">This matches SPIRIT’s best observed speedup. SWIFT peaks at 1.52× and finishes at 1.41×. D&amp;V finishes at 1.22×.</p>
+<h6 id="discovery-heading">SPIRIT finishes with its fastest observed draft.</h6>
+          <p class="evidence-intro">On the shared replay, SPIRIT’s final choice delivers <strong>1.61×</strong>. SWIFT finds a 1.52× draft but finishes at 1.41×. D&amp;V finishes at 1.22×.</p>
           <p class="selection-note">Agreement-based scores can misrank configurations by decode throughput.</p>
       </div>
       <div class="result-plot">

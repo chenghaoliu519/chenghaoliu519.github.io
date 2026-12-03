@@ -134,7 +134,7 @@ def specbench():
     return svg('specbench-tasks','Post-adaptation SpecBench results', 'Speedup over AR, three-seed means with standard deviations. '+'; '.join(descriptions),body,270)
 
 def discovery():
-    X,Y,body=axes(0,310,.98,1.73,[(v,str(v)) for v in [0,100,200,300]],[(v,f'{v:.1f}') for v in [1,1.2,1.4,1.6]])
+    X,Y,body=axes(0,310,.98,1.68,[(v,str(v)) for v in [0,100,200,300]],[(v,f'{v:.1f}') for v in [1,1.2,1.4,1.6]], top=31, bottom=251)
     body+=line(X(0),Y(1),X(310),Y(1),'ar-reference')
     descriptions=[]
     for method,cls in [('D&V','third-line'),('SWIFT','neutral-line'),('SPIRIT','')]:
@@ -145,9 +145,24 @@ def discovery():
             body+=circle(X(t),Y(current),2.4,'series-point '+cls,f'{method}: {t:.2f} seconds, current {current:.3f}×, best {best:.3f}×')
         t,current,best=rows[-1]
         descriptions.append(f'{method}: final {current:.3f}×, best {best:.3f}×')
-    body+=text(X(294.905922)-3,Y(1.61)-12,'1.61×','plot-value accent-value',anchor='end')
+    swift = DATA['discovery']['SWIFT']
+    swift_peak = max(swift, key=lambda row: row[1])
+    annotations = [
+        (swift_peak, 'SWIFT peak', 'swift', -32, -26, 'start'),
+        (swift[-1], 'SWIFT final', 'swift', 62, 26, 'end'),
+        (DATA['discovery']['SPIRIT'][-1], 'SPIRIT final', 'spirit', 12, -22, 'end'),
+    ]
+    for row, label, series, dx, dy, anchor in annotations:
+        elapsed, speed, _ = row
+        x, y = X(elapsed), Y(speed)
+        label_y = y + dy
+        body += f'<g class="trace-annotation {series}">'
+        body += line(x, y, x, label_y + (5 if dy < 0 else -17), 'trace-leader')
+        body += circle(x, y, 4, 'trace-marker')
+        body += text(x + dx, label_y, f'{label} {speed:.2f}×', 'trace-label', anchor)
+        body += '</g>'
     return svg('discovery-trace','Published configuration-discovery trace',
-               'Paper Figure 3a. Shared 20-request replay probes, LLaMA-2-13B, CNN/DM, FP16. Solid lines show the selected configuration, dashed lines the best replay speedup found so far. '+'; '.join(descriptions),body)
+               'Paper Figure 3a. Shared 20-request replay probes, LLaMA-2-13B, CNN/DM, FP16. Solid lines show the selected configuration, dashed lines the best replay speedup found so far. '+'; '.join(descriptions),body,291)
 
 def ablation_table():
     result='<table class="compact-evidence-table"><caption>Mean speedup / AR · three tasks per model</caption><thead><tr><th scope="col">Variant</th><th scope="col">13B</th><th scope="col">70B</th></tr></thead><tbody>'
@@ -217,7 +232,7 @@ def sustained(early=False):
         body+=text(X(20)+10,Y(value)+23,f'{value:.2f}×','plot-value accent-value',anchor='start')
     else:
         body+=circle(X(1000),Y(values['pooled'][-1]),4,'plot-emphasis')
-        body+=text(416,43,'2.46× pooled','plot-value accent-value',anchor='end')
+        body+=text(416,43,f"{values['pooled'][-1]:.2f}× pooled",'plot-value accent-value',anchor='end')
     return svg('sustained-'+('early' if early else 'full'),'Cumulative decode speedup, '+('first 50 requests' if early else '1,000 requests'),
                'Eight runs with distinct controller seeds, each starting from an empty controller on the same ordered 1,000-request TinyStories stream. LLaMA-2-13B uses fused NF4 self-drafts with full FP16 verification. Gray lines show individual runs; the blue curve uses each method’s token and time totals pooled across runs. Cumulative throughput stays above AR throughout adaptation in all eight runs. Full-stream speedup is 2.46× pooled and 2.48× for the best run. '+('Search and reuse phases in the first 50 requests.' if early else ''),body)
 
@@ -239,6 +254,7 @@ def batch_strip():
 def build(*, standalone=False):
     substitutions={
         'standalone_views': ' data-chart-views' if standalone else '',
+        'pooled_speedup': f"{DATA['sustained']['pooled'][-1]:.2f}",
         'motivation_scatter':motivation_scatter(),'motivation_frontier':motivation_frontier(),
         'ratio_schematic':ratio_schematic(),'fp16_tables':fp16_tables(),'specbench':specbench(),
         'discovery':discovery(),'ablation_table':ablation_table(),'cost':cost(),'reuse':reuse(),

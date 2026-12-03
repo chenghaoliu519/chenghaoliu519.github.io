@@ -39,6 +39,11 @@
 .plot-emphasis, .series-point { fill:var(--accent); stroke:var(--paper); stroke-width:1; }
 .series-point.neutral-line { fill:var(--plot-neutral); stroke:var(--paper); }
 .series-point.third-line { fill:var(--plot-third); stroke:var(--paper); }
+.trace-annotation { color:var(--muted); }
+.trace-annotation.spirit { color:var(--accent); }
+.trace-annotation .trace-label { fill:currentColor; font-weight:550; }
+.trace-leader { stroke:currentColor; stroke-width:1; }
+.trace-marker { fill:currentColor; stroke:var(--paper); stroke-width:1.4; }
 .plot-hollow { fill:var(--paper); stroke:var(--ink); stroke-width:1.8; }
 .plot-iqr { fill:var(--plot-cloud); fill-opacity:.18; stroke:none; }
 .run-line { fill:none; stroke:var(--plot-third); stroke-width:1; opacity:.7; }
