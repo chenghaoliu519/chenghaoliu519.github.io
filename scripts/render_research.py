@@ -139,7 +139,14 @@ def discovery():
     descriptions=[]
     for method,cls in [('D&V','third-line'),('SWIFT','neutral-line'),('SPIRIT','')]:
         rows=DATA['discovery'][method]
-        body+=path(((X(t),Y(best)) for t,current,best in rows),'plot-line best-line '+cls)
+        first_time, _, previous_best = rows[0]
+        best_points = [(X(first_time), Y(previous_best))]
+        for elapsed, _, best in rows[1:]:
+            best_points.append((X(elapsed), Y(previous_best)))
+            if best != previous_best:
+                best_points.append((X(elapsed), Y(best)))
+                previous_best = best
+        body += path(best_points, 'plot-line best-line ' + cls)
         body+=path(((X(t),Y(current)) for t,current,best in rows),'plot-line '+cls)
         for t,current,best in rows:
             body+=circle(X(t),Y(current),2.4,'series-point '+cls,f'{method}: {t:.2f} seconds, current {current:.3f}×, best {best:.3f}×')
@@ -162,7 +169,7 @@ def discovery():
         body += text(x + dx, label_y, f'{label} {speed:.2f}×', 'trace-label', anchor)
         body += '</g>'
     return svg('discovery-trace','Published configuration-discovery trace',
-               'Paper Figure 3a. Shared 20-request replay probes, LLaMA-2-13B, CNN/DM, FP16. Solid lines show the selected configuration, dashed lines the best replay speedup found so far. '+'; '.join(descriptions),body,291)
+               'Paper Figure 3a. Shared 20-request replay probes, LLaMA-2-13B, CNN/DM, FP16. Solid lines connect measured speedups of the selected drafts. Dashed steps rise when a replay probe establishes a new best speedup. '+'; '.join(descriptions),body,291)
 
 def ablation_table():
     result='<table class="compact-evidence-table"><caption>Mean speedup / AR · three tasks per model</caption><thead><tr><th scope="col">Variant</th><th scope="col">13B</th><th scope="col">70B</th></tr></thead><tbody>'

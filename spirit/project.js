@@ -35,19 +35,21 @@ function revealProjectTarget() {
   if (target.id === "main" && topics.length) selectTopic(topics[0]);
   const experiment = target.closest(".experiment-panel")
     || (target.id === "spirit-experiments" ? document.getElementById("experiment-models") : null);
+  resolvingHash = true;
   if (experiment) {
     const tab = document.querySelector('.experiment-tabs a[href="#' + experiment.id + '"]');
-    resolvingHash = true;
     if (tab?.getAttribute("aria-selected") !== "true") tab?.click();
-    resolvingHash = false;
   }
+  // A parent experiment URL opens its first study, including on Back.
+  const chartView = target.closest("[data-chart-view]")
+    || (target === experiment ? experiment.querySelector("[data-chart-view]") : null);
+  if (chartView?.hidden) {
+    chartView.closest("[data-chart-views]")?.querySelector('[aria-controls="' + chartView.id + '"]')?.click();
+  }
+  resolvingHash = false;
   if (target.id === "citation") document.getElementById("citation-bibtex").open = true;
   for (let detail = target.closest("details"); detail; detail = detail.parentElement?.closest("details")) {
     detail.open = true;
-  }
-  const chartView = target.closest("[data-chart-view]");
-  if (chartView?.hidden) {
-    chartView.closest("[data-chart-views]")?.querySelector('[data-chart-select="' + chartView.dataset.chartView + '"]')?.click();
   }
   const scrollTarget = target === topic?.panel ? topic.panel.querySelector("h2") || reader : target === experiment ? resultsStart : target;
   requestAnimationFrame(() => scrollTarget.scrollIntoView({ block: "start", behavior: "instant" }));
@@ -85,20 +87,28 @@ window.addEventListener("hashchange", revealProjectTarget);
 window.addEventListener("pageshow", revealProjectTarget);
 if (location.hash) revealProjectTarget();
 
-// research.js owns the experiment controls; add shareable history here.
+// research.js owns selection. Record the visible study when revisiting an experiment.
+function recordExperiment(tab, replace = false) {
+  const panel = document.getElementById(tab.getAttribute("aria-controls"));
+  const selected = panel.querySelector('[data-chart-select][aria-pressed="true"]');
+  const first = panel.querySelector("[data-chart-select]");
+  const hash = selected && selected !== first ? "#" + selected.getAttribute("aria-controls") : tab.hash;
+  setFragment(hash, replace);
+  resultsStart.scrollIntoView({ block: "start", behavior: "instant" });
+}
+resultsStart?.addEventListener("click", event => {
+  const button = event.target.closest("button[data-chart-select]");
+  if (button && !resolvingHash) setFragment("#" + button.getAttribute("aria-controls"));
+});
 document.querySelector(".experiment-tabs")?.addEventListener("click", event => {
   const tab = event.target.closest("a[role='tab']");
   if (!tab || resolvingHash || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  setFragment(tab.hash);
-  resultsStart.scrollIntoView({ block: "start", behavior: "instant" });
+  recordExperiment(tab);
 });
 document.querySelector(".experiment-tabs")?.addEventListener("keydown", event => {
   if (!["ArrowRight", "ArrowLeft", "Home", "End", " "].includes(event.key)) return;
   const tab = event.currentTarget.querySelector('[aria-selected="true"]');
-  if (tab) {
-    setFragment(tab.hash, true);
-    resultsStart.scrollIntoView({ block: "start", behavior: "instant" });
-  }
+  if (tab) recordExperiment(tab, true);
 });
 
 const copyCitation = document.getElementById("copy-citation");
