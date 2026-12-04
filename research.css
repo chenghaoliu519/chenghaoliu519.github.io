@@ -481,7 +481,6 @@
 .serving-summary .batch-metrics > div:first-child { padding-top:0; }
 .serving-summary .batch-metrics dt { margin:0; font-size:13px; }
 .serving-summary .batch-metrics dd { font-size:30px; }
-.serving-summary .research-source { font-size:12px; line-height:1.8; }
 .reuse-evidence { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 36px; margin-top:24px; }
 .experiment-panel .reuse-evidence { border-color:color-mix(in srgb,var(--research-teal) 22%,var(--rule)); background:color-mix(in srgb,var(--research-teal-soft) 30%,var(--paper)); }
 .reuse-evidence > div { min-width:0; }
@@ -568,7 +567,6 @@
   .experiment-panel .research-chart text { font-size:18px; }
   .experiment-panel .research-chart .plot-value { font-size:20px; }
   .model-table-card { padding:18px 16px 8px; }
-  .serving-summary .research-source { font-size:13px; }
   .evidence-figure figcaption, .native-research .research-source { font-size:13px; line-height:1.8; }
   .evidence-heading h5, .batch-evidence h5 { font-size:21px; } .evidence-figure h5, .evidence-figure h6 { font-size:19px; }
   .evidence-figure .evidence-intro { font-size:13px; } .inline-gain { font-size:26px; }
@@ -764,7 +762,6 @@
 .adaptation-checks > div { min-width:0; }
 .adaptation-checks h6 { margin:0; color:var(--ink); font-weight:550; letter-spacing:-.3px; }
 .adaptation-checks .evidence-intro { margin:12px 0; font-size:13px; line-height:1.8; }
-.adaptation-checks .research-source { margin:0; }
 .experiment-panel .adaptation-checks .adaptation-support { margin:0; padding:0; border:0; background:none; }
 @media (max-width:850px) {
   .experiment-panel .adaptation-checks { grid-template-columns:minmax(0,1fr); gap:22px; }

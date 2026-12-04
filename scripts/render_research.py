@@ -168,7 +168,7 @@ def discovery():
         body += text(x + dx, label_y, f'{label} {speed:.2f}×', 'trace-label', anchor)
         body += '</g>'
     return svg('discovery-trace','Published configuration-discovery trace',
-               'Paper Figure 3a. Shared 20-request replay probes, LLaMA-2-13B, CNN/DM, FP16. Solid lines connect measured speedups of the selected drafts. The optional dashed steps mark improvements in each method’s best observed replay speedup. '+'; '.join(descriptions),body,291)
+               'Shared 20-request replay probes, LLaMA-2-13B, CNN/DM, FP16. Solid lines connect measured speedups of the selected drafts. The optional dashed steps mark improvements in each method’s best observed replay speedup. '+'; '.join(descriptions),body,291)
 
 def ablation_table():
     result='<table class="compact-evidence-table"><caption>Mean speedup / AR · three tasks per model</caption><thead><tr><th scope="col">Variant</th><th scope="col">13B</th><th scope="col">70B</th></tr></thead><tbody>'
@@ -204,7 +204,7 @@ def cost():
         body+=text(center,Y(total)-10,f'{total:.1f}','plot-value '+('accent-value' if row['method']=='SPIRIT' else ''))
         body+=text(center,243,row['method'])
         desc.append(f'{row["method"]}: {total:.1f} normalized milliseconds; {row["update_share"]:.1f}% update share')
-    return svg('controller-cost','Normalized adaptation-window cost', '; '.join(desc)+'. Paper Figure 3b: step-normalized window timing on LLaMA-2-13B, CNN/DM, FP16; 13 requests, one seed. SPIRIT window means are divided by six speculative steps; SWIFT uses window means.',body)
+    return svg('controller-cost','Normalized adaptation-window cost', '; '.join(desc)+'. Step-normalized window timing on LLaMA-2-13B, CNN/DM, FP16; 13 requests, one seed. SPIRIT window means are divided by six speculative steps; SWIFT uses window means.',body)
 
 def reuse():
     X,Y,body=axes(0,3,0,1.9,[],[(v,f'{v:.1f}') for v in [0,1,1.5]])
@@ -305,8 +305,6 @@ def layout_project_panels(panels):
     original_tables = fp16_tables()
     assert panels.count(original_tables) == 1
     panels = panels.replace(original_tables, project_fp16_table(), 1)
-    panels = panels.replace('Each table uses the matching autoregressive baseline.',
-                            'Each setting uses the matching autoregressive baseline.', 1)
 
     def method_step(match):
         opening, body, closing = match.groups()

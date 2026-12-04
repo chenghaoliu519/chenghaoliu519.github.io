@@ -188,7 +188,6 @@
 .project-research .experiment-panel .experiment-page-heading > p { margin:6px 0 0; font-size:14px; line-height:1.75; }
 .project-research .experiment-panel .evidence-grid, .project-research .experiment-panel .model-tables { display:block; }
 .project-research .model-evidence { padding:16px 20px; border:1px solid var(--rule); border-radius:16px; }
-.project-research .model-evidence .research-source { margin-top:9px; font-size:11px; }
 .project-research .fp16-comparison { width:100%; border-collapse:collapse; font-size:13px; font-variant-numeric:tabular-nums; line-height:1.6; }
 .project-research .fp16-comparison caption { margin-bottom:8px; text-align:left; color:var(--muted); font-size:12px; }
 .project-research .fp16-comparison th, .project-research .fp16-comparison td { padding:7px 10px; text-align:right; border-bottom:1px solid var(--rule); }
@@ -225,7 +224,6 @@
 .project-research .serving-summary .batch-metrics > div { display:block; padding:5px 9px; border:0; border-left:1px solid var(--rule); }
 .project-research .serving-summary .batch-metrics dt { margin:0 0 4px; font-size:12px; }
 .project-research .serving-summary .batch-metrics dd { margin:0; font-size:25px; font-weight:550; }
-.project-research .experiment-panel .serving-summary > .research-source { margin:10px 0 0; font-size:11px; }
 .project-research .adaptation-view-controls:not([hidden]) { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); width:fit-content; max-width:100%; gap:4px; margin:0 0 12px; padding:0; border:0; border-bottom:1px solid var(--rule); border-radius:0; background:none; }
 .project-research .adaptation-view-controls button { min-height:40px; padding:5px 12px; border:0; border-radius:5px 5px 0 0; border-bottom:2px solid transparent; }
 .project-research .adaptation-view-controls button[aria-pressed="true"] { border-bottom-color:var(--accent); color:var(--accent); background:var(--accent-soft); box-shadow:none; }
