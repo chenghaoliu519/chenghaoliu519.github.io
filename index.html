@@ -396,7 +396,7 @@
 <section class="experiment-evidence-section model-evidence" aria-labelledby="model-comparison-heading">
   <header class="experiment-section-heading"><span class="experiment-section-number" aria-hidden="true">01</span><div><p class="method-eyebrow">Matched comparisons</p><h6 id="model-comparison-heading">Three models. Three tasks.</h6></div></header>
   <div class="model-tables"><div class="model-table-card"><table class="model-table"><caption>LLaMA-2-13B-Chat</caption><thead><tr><th scope="col">Task</th><th scope="col">SWIFT</th><th scope="col">D&amp;V</th><th scope="col">SPIRIT</th></tr></thead><tbody><tr><th scope="row">CNN/DM</th><td>1.19</td><td>1.33</td><td><strong>1.37</strong></td></tr><tr><th scope="row">GSM8K</th><td>1.21</td><td>1.20</td><td><strong>1.27</strong></td></tr><tr><th scope="row">TinyStories</th><td>1.10</td><td>1.16</td><td><strong>1.20</strong></td></tr></tbody></table></div><div class="model-table-card"><table class="model-table"><caption>LLaMA-2-13B</caption><thead><tr><th scope="col">Task</th><th scope="col">SWIFT</th><th scope="col">D&amp;V</th><th scope="col">SPIRIT</th></tr></thead><tbody><tr><th scope="row">CNN/DM</th><td>1.46</td><td>1.54</td><td><strong>1.67</strong></td></tr><tr><th scope="row">GSM8K</th><td>1.40</td><td>1.39</td><td><strong>1.49</strong></td></tr><tr><th scope="row">TinyStories</th><td>1.36</td><td>1.46</td><td><strong>1.68</strong></td></tr></tbody></table></div><div class="model-table-card"><table class="model-table"><caption>LLaMA-2-70B</caption><thead><tr><th scope="col">Task</th><th scope="col">SWIFT</th><th scope="col">D&amp;V</th><th scope="col">SPIRIT</th></tr></thead><tbody><tr><th scope="row">CNN/DM</th><td>1.29</td><td>1.41</td><td><strong>1.50</strong></td></tr><tr><th scope="row">GSM8K</th><td>1.39</td><td>1.42</td><td><strong>1.57</strong></td></tr><tr><th scope="row">TinyStories</th><td>1.45</td><td>1.49</td><td><strong>1.74</strong></td></tr></tbody></table></div></div>
-  <p class="research-source">Speedup / AR · FP16 self-drafts · paper Table 1. Each table uses the matching autoregressive baseline.</p>
+  <p class="research-source">Speedup / AR · FP16 self-drafts · <a href="assets/papers/NeurIPS2026_SPIRIT_CameraReady.pdf#page=7" type="application/pdf" target="_blank" rel="noopener">paper Table 1</a>. Each table uses the matching autoregressive baseline.</p>
 </section>
 <div class="evidence-grid experiment-comparisons">
 <figure class="evidence-figure result-card result-study" aria-labelledby="specbench-heading">
@@ -417,7 +417,7 @@
       <div><div class="experiment-evidence-label"><span class="experiment-section-number" aria-hidden="true">03</span><p class="method-eyebrow">Batched serving</p></div><h6 id="batch-heading">The gains persist with batching.</h6><p>LLaMA-2-13B uses full-model verification at every batch size.</p></div>
       <dl class="batch-metrics"><div><dt>Batch 1</dt><dd>1.44×</dd></div><div><dt>Batch 2</dt><dd>1.42×</dd></div><div><dt>Batch 4</dt><dd>1.23×</dd></div></dl>
     </section>
-<p class="research-source">Each batch size uses its own autoregressive baseline.</p>
+<p class="research-source">Each speedup uses AR at the same batch size. Larger batches improve GPU utilization for AR, narrowing SPIRIT’s relative gain in this study.</p>
         </div>
 </div>
 <section class="broader-validation" aria-labelledby="broader-validation-heading">
@@ -455,7 +455,7 @@
           <p class="plot-axis-caption">Requests served</p></div>
 <figcaption class="caption-notes">
             <p><span class="caption-label">Setup</span>LLaMA-2-13B · TinyStories · fused NF4 self-draft / full FP16 verifier · one RTX A6000 per run.</p>
-            <p><span class="caption-label">Across runs</span>Eight distinct controller seeds, empty initial controllers, and the same ordered 1,000-request stream.</p>
+            <p><span class="caption-label">Across runs</span>Eight distinct controller seeds, empty initial controllers, and the same ordered 1,000-request stream. <a href="assets/papers/NeurIPS2026_SPIRIT_CameraReady.pdf#page=24" type="application/pdf" target="_blank" rel="noopener">Paper Fig. 4</a> also shows per-request speedups.</p>
             <p><span class="caption-label">Decode timing</span>Includes online search and profile updates; excludes prefill, model loading, and one-time draft setup.</p>
           </figcaption>
         </figure>
@@ -491,7 +491,7 @@
           <p class="plot-axis-caption">Online configuration-discovery time (s)</p>
           <label class="trace-option"><input type="checkbox" autocomplete="off"> Show best so far</label>
       </div>
-          <figcaption><p>Paper Fig. 3a · 13B · CNN/DM · FP16 · the same 20-request replay probe for all choices.</p></figcaption>
+          <figcaption><p><a href="assets/papers/NeurIPS2026_SPIRIT_CameraReady.pdf#page=9" type="application/pdf" target="_blank" rel="noopener">Paper Fig. 3a</a> · 13B · CNN/DM · FP16 · the same 20-request replay probe for all choices.</p></figcaption>
         </figure>
 <figure class="evidence-figure result-card result-study" id="result-updates" data-chart-view="updates" aria-labelledby="cost-heading">
       <div class="result-finding">
@@ -504,7 +504,7 @@
           <p class="plot-unit">Mean total time · normalized ms</p>
           <svg class="research-chart" viewBox="0 0 440 260" role="img" aria-labelledby="controller-cost-title controller-cost-desc"><title id="controller-cost-title">Normalized adaptation-window cost</title><desc id="controller-cost-desc">SPIRIT: 105.8 normalized milliseconds; 8.2% update share; SWIFT: 704.7 normalized milliseconds; 76.6% update share. Paper Figure 3b: step-normalized window timing on LLaMA-2-13B, CNN/DM, FP16; 13 requests, one seed. SPIRIT window means are divided by six speculative steps; SWIFT uses window means.</desc><line x1="45.00" y1="218.00" x2="421.00" y2="218.00" class="plot-grid"/><text x="35.00" y="222.00" class="axis-label" text-anchor="end">0</text><line x1="45.00" y1="170.86" x2="421.00" y2="170.86" class="plot-grid"/><text x="35.00" y="174.86" class="axis-label" text-anchor="end">200</text><line x1="45.00" y1="123.71" x2="421.00" y2="123.71" class="plot-grid"/><text x="35.00" y="127.71" class="axis-label" text-anchor="end">400</text><line x1="45.00" y1="76.57" x2="421.00" y2="76.57" class="plot-grid"/><text x="35.00" y="80.57" class="axis-label" text-anchor="end">600</text><line x1="45.00" y1="29.43" x2="421.00" y2="29.43" class="plot-grid"/><text x="35.00" y="33.43" class="axis-label" text-anchor="end">800</text><line x1="45.00" y1="218.00" x2="421.00" y2="218.00" class="plot-axis"/><rect x="107" y="207.07" width="70" height="10.93" class="cost-draft"><title>SPIRIT draft: 46.356 normalized ms</title></rect><rect x="107" y="195.34" width="70" height="11.73" class="cost-verify"><title>SPIRIT verify: 49.761 normalized ms</title></rect><rect x="107" y="195.12" width="70" height="0.23" class="cost-other"><title>SPIRIT other: 0.955 normalized ms</title></rect><rect x="107" y="193.07" width="70" height="2.05" class="cost-update"><title>SPIRIT update: 8.697 normalized ms</title></rect><text x="142.00" y="183.07" class="plot-value accent-value" text-anchor="middle">105.8</text><text x="142.00" y="243.00" class="axis-label" text-anchor="middle">SPIRIT</text><rect x="287" y="193.51" width="70" height="24.49" class="cost-draft"><title>SWIFT draft: 103.918 normalized ms</title></rect><rect x="287" y="179.54" width="70" height="13.97" class="cost-verify"><title>SWIFT verify: 59.261 normalized ms</title></rect><rect x="287" y="179.13" width="70" height="0.41" class="cost-other"><title>SWIFT other: 1.718 normalized ms</title></rect><rect x="287" y="51.90" width="70" height="127.23" class="cost-update"><title>SWIFT update: 539.783 normalized ms</title></rect><text x="322.00" y="41.90" class="plot-value " text-anchor="middle">704.7</text><text x="322.00" y="243.00" class="axis-label" text-anchor="middle">SWIFT</text></svg>
       </div>
-          <figcaption><p>Paper Fig. 3b · 13B · CNN/DM · FP16 · step-normalized window timing · 13 requests, one seed.</p><p>Stacks include the &lt;1% residual execution time.</p></figcaption>
+          <figcaption><p><a href="assets/papers/NeurIPS2026_SPIRIT_CameraReady.pdf#page=9" type="application/pdf" target="_blank" rel="noopener">Paper Fig. 3b</a> · 13B · CNN/DM · FP16 · step-normalized window timing · 13 requests, one seed.</p><p>Stacks include the &lt;1% residual execution time.</p></figcaption>
         </figure>
 </div>
 <section class="result-card adaptation-checks" id="result-ablations" data-chart-view="ablations" aria-labelledby="ablation-heading">

@@ -33,7 +33,7 @@
 <section class="experiment-evidence-section model-evidence" aria-labelledby="model-comparison-heading">
   <header class="experiment-section-heading"><span class="experiment-section-number" aria-hidden="true">01</span><div><p class="method-eyebrow">Matched comparisons</p><h6 id="model-comparison-heading">Three models. Three tasks.</h6></div></header>
   <div class="model-tables">{{fp16_tables}}</div>
-  <p class="research-source">Speedup / AR · FP16 self-drafts · paper Table 1. Each table uses the matching autoregressive baseline.</p>
+  <p class="research-source">Speedup / AR · FP16 self-drafts · <a href="assets/papers/NeurIPS2026_SPIRIT_CameraReady.pdf#page=7" type="application/pdf" target="_blank" rel="noopener">paper Table 1</a>. Each table uses the matching autoregressive baseline.</p>
 </section>
 <div class="evidence-grid experiment-comparisons">
 <figure class="evidence-figure result-card result-study" aria-labelledby="specbench-heading">
@@ -54,7 +54,7 @@
       <div><div class="experiment-evidence-label"><span class="experiment-section-number" aria-hidden="true">03</span><p class="method-eyebrow">Batched serving</p></div><h6 id="batch-heading">The gains persist with batching.</h6><p>LLaMA-2-13B uses full-model verification at every batch size.</p></div>
       <dl class="batch-metrics">{{batch_strip}}</dl>
     </section>
-<p class="research-source">Each batch size uses its own autoregressive baseline.</p>
+<p class="research-source">Each speedup uses AR at the same batch size. Larger batches improve GPU utilization for AR, narrowing SPIRIT’s relative gain in this study.</p>
         </div>
 </div>
 <section class="broader-validation" aria-labelledby="broader-validation-heading">
@@ -92,7 +92,7 @@
           <p class="plot-axis-caption">Requests served</p></div>
 <figcaption class="caption-notes">
             <p><span class="caption-label">Setup</span>LLaMA-2-13B · TinyStories · fused NF4 self-draft / full FP16 verifier · one RTX A6000 per run.</p>
-            <p><span class="caption-label">Across runs</span>Eight distinct controller seeds, empty initial controllers, and the same ordered 1,000-request stream.</p>
+            <p><span class="caption-label">Across runs</span>Eight distinct controller seeds, empty initial controllers, and the same ordered 1,000-request stream. <a href="assets/papers/NeurIPS2026_SPIRIT_CameraReady.pdf#page=24" type="application/pdf" target="_blank" rel="noopener">Paper Fig. 4</a> also shows per-request speedups.</p>
             <p><span class="caption-label">Decode timing</span>Includes online search and profile updates; excludes prefill, model loading, and one-time draft setup.</p>
           </figcaption>
         </figure>
@@ -128,7 +128,7 @@
           <p class="plot-axis-caption">Online configuration-discovery time (s)</p>
           <label class="trace-option"><input type="checkbox" autocomplete="off"> Show best so far</label>
       </div>
-          <figcaption><p>Paper Fig. 3a · 13B · CNN/DM · FP16 · the same 20-request replay probe for all choices.</p></figcaption>
+          <figcaption><p><a href="assets/papers/NeurIPS2026_SPIRIT_CameraReady.pdf#page=9" type="application/pdf" target="_blank" rel="noopener">Paper Fig. 3a</a> · 13B · CNN/DM · FP16 · the same 20-request replay probe for all choices.</p></figcaption>
         </figure>
 <figure class="evidence-figure result-card result-study" id="result-updates" data-chart-view="updates" aria-labelledby="cost-heading">
       <div class="result-finding">
@@ -141,7 +141,7 @@
           <p class="plot-unit">Mean total time · normalized ms</p>
           {{cost}}
       </div>
-          <figcaption><p>Paper Fig. 3b · 13B · CNN/DM · FP16 · step-normalized window timing · 13 requests, one seed.</p><p>Stacks include the &lt;1% residual execution time.</p></figcaption>
+          <figcaption><p><a href="assets/papers/NeurIPS2026_SPIRIT_CameraReady.pdf#page=9" type="application/pdf" target="_blank" rel="noopener">Paper Fig. 3b</a> · 13B · CNN/DM · FP16 · step-normalized window timing · 13 requests, one seed.</p><p>Stacks include the &lt;1% residual execution time.</p></figcaption>
         </figure>
 </div>
 <section class="result-card adaptation-checks" id="result-ablations" data-chart-view="ablations" aria-labelledby="ablation-heading">

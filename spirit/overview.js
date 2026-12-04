@@ -35,13 +35,15 @@
   let duration = chapterDuration(0);
   let chapterFrame = null;
   const supported = typeof Element.prototype.animate === "function";
-  let requested = supported && !motion.matches;
+  const flowDiagram = model.querySelector(".ov-demo-graph");
+  const topicNav = document.querySelector(".project-topic-tabs");
+  let playback = supported && !motion.matches ? "waiting" : "paused";
   let inView = false;
   let printing = false;
   let selected = 0;
   let tracks = [];
   let clock;
-  let snapshot = !requested;
+  let snapshot = true;
 
   function stageAt(stages, progress) {
     let current = stages[0];
@@ -330,13 +332,14 @@
       tracks.push(clock);
       tracks.forEach(track => { track.currentTime = position; });
       clock.onfinish = () => {
-        if (requested && !printing && !snapshot) present((selected + 1) % views.length, 0);
+        if (playback === "playing" && !printing && !snapshot) present((selected + 1) % views.length, 0);
       };
     }
     sync();
   }
 
   function sync() {
+    const requested = playback === "playing";
     const running = requested && inView && !printing && !document.hidden && !figure.closest(".research-panel").hidden;
     tracks.forEach(track => {
       if (running && track.playState === "paused") track.play();
@@ -352,16 +355,35 @@
   }
 
   function choose(index) {
-    snapshot = !requested;
+    snapshot = playback !== "playing";
     present(index, snapshot ? 1 : 0);
   }
 
-  play.addEventListener("click", () => {
-    requested = !requested;
-    if (requested && snapshot) {
+  function startPlayback() {
+    playback = "playing";
+    if (snapshot) {
       snapshot = false;
       present(selected, 0);
     } else sync();
+  }
+
+  function maybeAutoplay() {
+    if (playback !== "waiting" || !inView || window.scrollY <= 0 || document.hidden || printing) return;
+    const bounds = (example ? views[selected] : flowDiagram).getBoundingClientRect();
+    const top = Math.max(0, topicNav?.getBoundingClientRect().bottom ?? 0);
+    const available = window.innerHeight - top;
+    const visible = Math.min(bounds.bottom, window.innerHeight) - Math.max(bounds.top, top);
+    // Show the whole diagram before starting, or fill the reading area on short screens.
+    if (bounds.height > 0 && available > 0 && visible >= Math.min(bounds.height, available * .9) - 1) {
+      startPlayback();
+    }
+  }
+
+  play.addEventListener("click", () => {
+    if (playback === "playing") {
+      playback = "paused";
+      sync();
+    } else startPlayback();
   });
   buttons.forEach((button, index) => {
     button.addEventListener("click", () => choose(index));
@@ -378,23 +400,31 @@
     const fraction = clock ? clock.currentTime / duration : 1;
     example = input.value === "example";
     present(selected, Math.min(1, fraction));
+    maybeAutoplay();
   }));
   figure.querySelector(".film-chapters").hidden = false;
   play.hidden = !supported;
   figure.dataset.enhanced = "";
   if (supported) figure.dataset.choreography = "";
-  present(0, snapshot ? 1 : 0);
+  present(0, 1);
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(([entry]) => {
-      inView = entry.intersectionRatio >= .15;
+      inView = entry.isIntersecting;
+      maybeAutoplay();
       sync();
-    }, {threshold:[0,.15]}).observe(figure);
-  } else { inView = true; sync(); }
+    }).observe(figure);
+  } else { inView = true; maybeAutoplay(); }
+  window.addEventListener("scroll", maybeAutoplay, {passive:true});
+  window.addEventListener("resize", maybeAutoplay);
   new MutationObserver(sync).observe(figure.closest(".research-panel"), {attributes:true, attributeFilter:["hidden"]});
-  document.addEventListener("visibilitychange", sync);
+  document.addEventListener("visibilitychange", () => {
+    maybeAutoplay();
+    sync();
+  });
   motion.addEventListener("change", () => {
-    requested = supported && !motion.matches;
+    playback = supported && !motion.matches ? "waiting" : "paused";
     choose(selected);
+    maybeAutoplay();
   });
   let savedPosition = 0;
   window.addEventListener("beforeprint", () => {
