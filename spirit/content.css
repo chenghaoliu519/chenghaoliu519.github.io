@@ -31,6 +31,11 @@
 .project-research .problem-section-heading { margin:0; }
 .project-research .problem-section-heading h3 { margin:5px 0 0; font-size:23px; line-height:1.3; font-weight:550; letter-spacing:-.45px; }
 .project-research .problem-mechanism { margin-top:32px; }
+.project-research .problem-mechanism > .research-intro { margin:10px 0 0; font-size:14px; line-height:1.75; }
+/* Keep the entire two-column introduction and direct-link controls below the sticky navigation. */
+.project-research > .research-panel > :first-child,
+.project-research :is(.problem-view-controls,.method-view-controls) { scroll-margin-top:calc(var(--project-header-offset) + 14px); }
+.project-research .problem-evidence-card figcaption .chart-legend { margin:0 0 9px; }
 .project-research .problem-page .mechanism-band { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:0 48px; margin-top:15px; padding:0 24px 20px; border:1px solid var(--rule); border-radius:16px; background:linear-gradient(180deg,var(--surface),var(--paper) 67%); }
 .project-research .problem-page .mechanism-band > div { padding:0; border:0; border-radius:0; background:none; }
 .project-research .problem-page .mechanism-band .diagram-label { margin:0 0 9px; color:var(--ink); font-size:13px; font-weight:550; }
@@ -64,10 +69,6 @@
 .project-research .problem-plot .plot-axis-caption { font-size:11px; }
 .project-research .problem-plot .chart-legend { justify-content:center; gap:4px 12px; margin:7px 0 0; font-size:11px; }
 .project-research .problem-page .problem-evidence-card figcaption { margin:0; padding:2px 0 2px 18px; border:0; border-left:1px solid var(--rule); align-self:center; font-size:12px; line-height:1.65; }
-.project-research .problem-page .measurement-pair { display:grid; grid-template-columns:1fr; gap:12px; margin:0 0 14px; }
-.project-research .problem-page .measurement-pair > div { display:block; padding:0; border:0; background:none; }
-.project-research .problem-page .measurement-pair dt { font-size:11px; }
-.project-research .problem-page .measurement-pair dd { margin:2px 0 0; font-size:15px; }
 .project-research .problem-page .problem-caption-notes .caption-label { font-size:12px; }
 .project-research .problem-page .problem-source { grid-column:1/-1; margin:0; font-size:11px; line-height:1.65; }
 .project-research .problem-source strong { margin-right:7px; }
@@ -77,10 +78,9 @@
 .project-research .problem-page .research-implication .problem-design-copy p { margin:0; color:var(--muted); font-size:13px; line-height:1.75; }
 .project-research .problem-design-copy .caption-label { margin-bottom:5px; color:var(--ink); font-size:16px; }
 
-/* A draft and its objective stay in view above the two adaptation scopes. */
+/* Configuration and scoring notation accompany the within-request search details. */
 .project-research .method-foundations { display:grid; grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr); }
-.project-research .method-overview-header { display:contents; }
-.project-research .method-intro { grid-column:1/-1; margin-bottom:23px; }
+.project-research .method-detail .method-foundations { padding:16px 18px 0; }
 .project-research .method-page :is(.configuration-card,.objective-strip) { display:block; min-width:0; margin:0; padding:18px 22px; border:1px solid var(--rule); background:var(--paper); }
 .project-research .method-page .configuration-card { border-radius:16px 0 0 16px; background:linear-gradient(140deg,var(--surface),var(--paper)); }
 .project-research .method-page .objective-strip { border-left:0; border-radius:0 16px 16px 0; }
@@ -96,8 +96,8 @@
 .project-research .method-page .native-symbols dt { color:var(--ink); font-size:15px; }
 .project-research .method-page .native-symbols dd { font-size:11px; }
 
-.project-research .method-workflows { margin-top:34px; }
-.project-research .method-view-controls { float:right; margin:0 0 12px 18px; }
+.project-research .method-workflows { margin-top:24px; }
+.project-research .method-view-controls { margin:0 0 17px; }
 .project-research .method-page .method-loop { margin:0; padding:0; border:0; }
 .project-research .method-page .method-loop + .method-loop:not([hidden]) { margin-top:28px; }
 .project-research .method-page .method-loop[hidden] + .method-loop { margin-top:0; }
@@ -147,7 +147,7 @@
 .project-research .method-page .algorithm-steps { margin:5px 0 0; }
 .project-research .method-page .search-stages .research-source { margin-top:10px; }
 
-.project-research .profile-loop > .research-intro { clear:both; margin:0; max-width:80ch; font-size:14px; line-height:1.75; }
+.project-research .method-loop > .research-intro { margin:0 0 13px; max-width:80ch; font-size:14px; line-height:1.75; }
 .project-research .method-page .profile-overview { display:grid; grid-template-columns:1fr 1fr; gap:16px 22px; margin-top:15px; padding:18px 20px; border:1px solid var(--rule); border-radius:16px; }
 .project-research .method-page .profile-overview > div { padding:0; border:0; border-radius:0; background:none; }
 .project-research .method-page .profile-overview .diagram-label { margin:0 0 10px; font-size:13px; font-weight:550; }
@@ -253,7 +253,6 @@
   .project-research :is(.problem-view-controls,.method-view-controls) { justify-self:start; }
   .project-research .problem-evidence-card:not([hidden]) { grid-template-columns:1fr; }
   .project-research .problem-page .problem-evidence-card figcaption { margin-top:14px; padding:13px 0 0; border:0; border-top:1px solid var(--rule); }
-  .project-research .problem-page .measurement-pair { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .project-research .method-page .window-loop > section { grid-template-columns:130px minmax(0,1fr); gap:14px; }
   .project-research .method-step-body { grid-template-columns:1fr; gap:7px; }
   .project-research .method-step-body .layer-pipeline, .project-research .window-boundary .method-step-body > p, .project-research .window-boundary .boundary-selection { grid-area:auto; }
@@ -282,7 +281,6 @@
   .project-research .problem-page .mechanism-objective .diagram-note { grid-row:2; margin:4px 0 0; }
   .project-research .problem-page .mechanism-objective .plain-fraction { grid-column:2; grid-row:1/3; font-size:12px; }
   .project-research .problem-design-copy { grid-template-columns:1fr; }
-  .project-research .problem-page .measurement-pair dd { font-size:13px; }
   .project-research .method-foundations { grid-template-columns:1fr; }
   .project-research .method-page .configuration-card { display:grid; grid-template-columns:auto minmax(0,1fr); gap:4px 15px; align-items:start; padding:14px; border-radius:14px 14px 0 0; }
   .project-research .method-page .configuration-card > .method-eyebrow { grid-area:1/1; }
@@ -318,8 +316,6 @@
 }
 @media (max-width:360px) {
   .project-research :is(.problem-overview,.method-intro,.experiment-intro) .research-section-header h2 { font-size:27px; }
-  .project-research .problem-page .measurement-pair { grid-template-columns:1fr; gap:6px; }
-  .project-research .problem-page .measurement-pair > div { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:2px 7px; }
   .project-research .method-page .configuration-card { gap:4px 9px; }
   .project-research .fp16-comparison th, .project-research .fp16-comparison td { padding-inline:3px; }
   .project-research .fp16-comparison [scope="rowgroup"] { font-size:10px; }

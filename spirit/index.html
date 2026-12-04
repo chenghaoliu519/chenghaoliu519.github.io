@@ -38,13 +38,13 @@
   <script src="/theme.js?v=3efb3f2dd9f7"></script>
   <link rel="stylesheet" href="/styles.css?v=f1f653503638">
   <link rel="stylesheet" href="/theme.css?v=99513c42055d">
-  <link rel="stylesheet" href="/research.css?v=54d1cd39335c">
+  <link rel="stylesheet" href="/research.css?v=9e14c66de225">
   <link rel="stylesheet" href="/spirit/project.css?v=b6ce107a2c1c">
-  <link rel="stylesheet" href="/spirit/content.css?v=f40d56ae6ddc">
+  <link rel="stylesheet" href="/spirit/content.css?v=2a2c72ee3ba8">
   <link rel="stylesheet" href="/spirit/model-flow.css?v=11b22f8495bb">
-  <link rel="stylesheet" href="/spirit/overview.css?v=d149792ef6df">
+  <link rel="stylesheet" href="/spirit/overview.css?v=146f335da628">
   <script src="/research.js?v=d45f4a188da7" defer></script>
-  <script src="/spirit/project.js?v=e9d63de1d555" defer></script>
+  <script src="/spirit/project.js?v=040fdf685310" defer></script>
   <script src="/spirit/overview.js?v=e29472b80ba7" defer></script>
 </head>
 <body class="project-page">
@@ -90,7 +90,7 @@
     <section class="project-overview research-panel" id="overview" aria-labelledby="overview-heading">
       <div class="overview-intro">
         <div><p class="ov-eyebrow">Speed-driven adaptation</p><h2 id="overview-heading">Turn runtime feedback into <span>faster decoding.</span></h2></div>
-        <div class="ov-intro-copy"><p class="ov-lead">In speculative decoding, optimizing for draft–target agreement alone can reduce throughput when a closer match comes at the expense of intrinsic draft speed. SPIRIT optimizes as it decodes, using <strong>window-level realized throughput</strong> to steer the search for a faster self-draft. Beyond a single request, SPIRIT <strong>adapts across workloads</strong> by recognizing familiar decoding patterns and reusing a saved draft configuration when a short probe confirms its speed advantage.</p><ul class="ov-properties" aria-label="Deployment advantages"><li>No retraining</li><li>No offline profiling</li><li>No auxiliary draft model</li></ul></div>
+        <div class="ov-intro-copy"><p class="ov-lead">SPIRIT optimizes as it decodes, using <strong>window-level realized throughput</strong> to steer the search for a faster self-draft.</p></div>
       </div>
 
       <figure class="ov-film" data-overview-demo aria-label="How SPIRIT adapts a self-draft">
@@ -209,7 +209,7 @@
           <div class="ov-step-stories" data-overview-stories hidden>
             <p data-overview-copy="decode">In each decoding window, the self-draft proposes how the response might continue, and the full target decides which tokens to commit. The window’s throughput captures the joint effect of draft speed and target agreement, guiding the next refinement of SPIRIT’s self-draft.</p>
             <p data-overview-copy="adapt" aria-hidden="true">SPIRIT normalizes throughput for prefix length so scores are comparable across decoding windows. Those scores guide the search across skip ratios to balance draft speed and agreement, then within the chosen ratio to optimize the sublayer pattern for higher decode throughput.</p>
-            <p data-overview-copy="reuse" aria-hidden="true">Opening throughput and draft acceptance define a two-dimensional feature space for matching requests to tuned drafts. When a request departs from the active profile’s historical signature, SPIRIT probes the active and saved drafts on the same prefix. It restores a closer match when the probe score improves and throughput clears the threshold.</p>
+            <p data-overview-copy="reuse" aria-hidden="true">Beyond a single request, SPIRIT <strong>adapts across workloads</strong>. Request-head throughput and acceptance locate each request in a two-dimensional feature space. When those measurements depart from the active profile’s historical range, SPIRIT probes the active and saved drafts on the same prefix. It restores a closer match if the probe score improves and throughput meets the threshold.</p>
           </div>
           </div>
         </div>
@@ -393,6 +393,7 @@
           </div>
         <figcaption class="film-footer">Illustrative tokens, sublayers and runtime signals</figcaption>
       </figure>
+      <ul class="ov-properties" aria-label="Deployment advantages"><li>No retraining</li><li>No offline profiling</li><li>No auxiliary draft model</li></ul>
 
       <section class="ov-impact" aria-labelledby="ov-impact-heading">
         <header class="ov-section-heading"><p class="ov-eyebrow">What SPIRIT delivers</p><h3 id="ov-impact-heading">Higher throughput with adaptive self-drafts</h3></header>
@@ -432,12 +433,20 @@
     <p class="method-eyebrow">The problem</p>
     <h2 id="motivation-heading">Agreement alone misses <span>the execution cost.</span></h2>
   </header>
-  <p class="research-intro">Skipping attention or MLP sublayers changes both <strong>draft–target consistency</strong> and <strong>the cost of each draft–verify round</strong>. Acceptance measures agreement. Realized throughput counts every committed token, including the verifier’s contribution, against the time spent drafting and verifying.</p>
+  <table class="problem-comparison">
+    <caption>LLaMA-2-13B · CNN/DM · FP16 · same 24 prompts</caption>
+    <thead><tr><th scope="col">Self-draft</th><th scope="col">Acceptance</th><th scope="col">Tokens/s</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Highest acceptance</th><td><strong>99.41%</strong></td><td>24.36</td></tr>
+      <tr><th scope="row">Highest throughput</th><td>98.02%</td><td><strong>26.39</strong></td></tr>
+    </tbody>
+  </table>
 
   </div>
 
   <section class="problem-mechanism" aria-labelledby="problem-mechanism-heading">
     <header class="problem-section-heading"><span class="problem-section-number" aria-hidden="true">01</span><div><p class="method-eyebrow">The mechanism</p><h3 id="problem-mechanism-heading">Throughput combines yield and execution rate.</h3></div></header>
+    <p class="research-intro">In speculative decoding, optimizing for <strong>draft–target agreement</strong> alone can reduce throughput when a closer match comes at the expense of intrinsic draft speed. Skipping attention or MLP sublayers changes both agreement and the cost of each draft–verify round. Realized throughput counts every committed token, including the verifier’s contribution, against the time spent drafting and verifying.</p>
   <div class="mechanism-band" role="group" aria-label="How layer skipping changes throughput">
     <div class="mechanism-choice">
       <p class="diagram-label">Draft configuration</p>
@@ -473,10 +482,7 @@
         <p class="plot-axis-caption">Draft acceptance (%)</p>
       </div>
       <figcaption>
-        <dl class="measurement-pair">
-          <div><dt><i class="legend-hollow" aria-hidden="true"></i>Highest acceptance</dt><dd>99.41% <span>·</span> 24.36 tok/s</dd></div>
-          <div><dt><i class="legend-dot" aria-hidden="true"></i>Highest throughput</dt><dd>98.02% <span>·</span> <strong>26.39 tok/s</strong></dd></div>
-        </dl>
+        <div class="chart-legend"><span><i class="legend-hollow"></i>Highest acceptance</span><span><i class="legend-dot"></i>Highest throughput</span></div>
         <p>Even within the highlighted ≈96–98% acceptance band, throughput spans <strong>21.99–26.39 tokens/s</strong>.</p>
         <p>The plot shows 400 configurations with acceptance ≥70%.</p>
       </figcaption>
@@ -497,35 +503,12 @@
   <div class="research-implication"><div class="problem-implication-heading"><span class="problem-section-number" aria-hidden="true">03</span><span>Design implication</span></div><div class="problem-design-copy"><p><strong class="caption-label">Within a request</strong>Use realized throughput to localize a promising skip ratio, then refine the layer pattern at that ratio. Evaluate within-request candidates through the same decoding that produces output tokens.</p><p><strong class="caption-label">Across requests</strong>Effective configurations also depend on the workload. When request behavior changes, runtime feedback guides whether to keep, reuse, refine, or rebuild the serving configuration.</p></div></div>
 </section>
 <section class="research-panel native-research method-page" id="spirit-method" aria-labelledby="method-heading">
-  <div class="method-foundations">
-  <div class="method-overview-header">
-    <div class="method-intro">
-  <header class="research-section-header">
-    <p class="method-eyebrow">The method</p>
-    <h2 id="method-heading">Search while decoding. <span>Reuse when workloads recur.</span></h2>
-  </header>
-  <p class="research-intro">SPIRIT uses <strong>window-level throughput</strong> to tune how much of the target model its self-draft skips and which sublayers it executes. It does this during generation, without offline profiling or a separately trained draft model. Full-target verification preserves the target model’s output distribution.</p>
-
-    </div>
-    <aside class="configuration-card" aria-label="Self-draft configuration">
-      <p class="method-eyebrow">Self-draft configuration</p>
-      <div class="configuration-equation" role="math" aria-label="c equals the pair r and L."><i>c</i> = (<i>r</i>, <i>L</i>)</div>
-      <dl class="configuration-key">
-        <div><dt><i>r</i></dt><dd>Skip ratio<span>Fraction of eligible sublayers skipped</span></dd></div>
-        <div><dt><i>L</i></dt><dd>Layer pattern<span>Which attention (A) and MLP (M) sublayers to skip</span></dd></div>
-      </dl>
-    </aside>
-  </div>
-
-  <div class="objective-strip">
-    <div>
-      <p class="diagram-label">Serving objective</p>
-      <div class="native-equation" role="math" aria-label="S sub w equals G sub w divided by T sub w, equals alpha sub w plus beta sub w, multiplied by nu sub w."><i>S</i><sub>w</sub> = <span class="fraction"><span><i>G</i><sub>w</sub></span><span><i>T</i><sub>w</sub></span></span> = (<i>α</i><sub>w</sub> + <i>β</i><sub>w</sub>) <i>ν</i><sub>w</sub></div>
-      <p class="diagram-note">Committed tokens / elapsed decode time</p>
-    </div>
-    <dl class="native-symbols"><div><dt><i>α</i><sub>w</sub></dt><dd>Accepted / proposed draft tokens</dd></div><div><dt><i>β</i><sub>w</sub></dt><dd>Extra verifier tokens per proposed draft token</dd></div><div><dt><i>ν</i><sub>w</sub></dt><dd>Proposed draft tokens / total decode time</dd></div></dl>
-  </div>
-
+  <div class="method-intro">
+    <header class="research-section-header">
+      <p class="method-eyebrow">The method</p>
+      <h2 id="method-heading">Search while decoding. <span>Reuse when workloads recur.</span></h2>
+    </header>
+    <p class="research-intro">SPIRIT adapts how much of the target model to skip and which sublayers to run, without offline profiling or a separately trained draft model. Full-target verification preserves the target’s output distribution.</p>
   </div>
 
   <div class="method-workflows" data-chart-views>
@@ -535,6 +518,7 @@
     </div>
   <section class="method-loop" id="method-within-request" data-chart-view="optimize" aria-labelledby="window-loop-heading">
     <header class="evidence-heading method-phase-heading"><span class="method-section-number" aria-hidden="true">01</span><div><p class="method-eyebrow">Within a request</p><h3 id="window-loop-heading">Optimize the draft from window to window.</h3></div></header>
+    <p class="research-intro compact-intro">SPIRIT corrects each window’s throughput for prefix length and smooths the result. This <strong>calibrated score</strong> guides the choice of skip ratio and then the search for a faster sublayer pattern at that ratio.</p>
     <div class="window-loop" id="method-figure-details">
       <section class="decode-window" aria-label="Current decoding window">
 <div class="window-step-heading"><span class="window-step-number" aria-hidden="true">1</span><div><p class="window-context">Window <i>w</i></p><h4>Serve &amp; measure</h4></div></div>
@@ -560,6 +544,24 @@
     <p class="feedback-return"><span aria-hidden="true">↺</span> Observe, update, and decode again until the request ends.</p>
     <details class="method-detail native-detail" id="within-request-details">
       <summary><span class="detail-summary-copy"><span>Search details</span><small aria-hidden="true">Calibration · ratio · pattern</small></span><span class="figure-toggle-icon" aria-hidden="true"></span></summary>
+      <div class="method-foundations">
+        <aside class="configuration-card" aria-label="Self-draft configuration">
+          <p class="method-eyebrow">Self-draft configuration</p>
+          <div class="configuration-equation" role="math" aria-label="c equals the pair r and L."><i>c</i> = (<i>r</i>, <i>L</i>)</div>
+          <dl class="configuration-key">
+            <div><dt><i>r</i></dt><dd>Skip ratio<span>Fraction of eligible sublayers skipped</span></dd></div>
+            <div><dt><i>L</i></dt><dd>Layer pattern<span>Which attention (A) and MLP (M) sublayers to skip</span></dd></div>
+          </dl>
+        </aside>
+        <div class="objective-strip">
+          <div>
+            <p class="diagram-label">Serving objective</p>
+            <div class="native-equation" role="math" aria-label="S sub w equals G sub w divided by T sub w, equals alpha sub w plus beta sub w, multiplied by nu sub w."><i>S</i><sub>w</sub> = <span class="fraction"><span><i>G</i><sub>w</sub></span><span><i>T</i><sub>w</sub></span></span> = (<i>α</i><sub>w</sub> + <i>β</i><sub>w</sub>) <i>ν</i><sub>w</sub></div>
+            <p class="diagram-note">Committed tokens / elapsed decode time</p>
+          </div>
+          <dl class="native-symbols"><div><dt><i>α</i><sub>w</sub></dt><dd>Accepted / proposed draft tokens</dd></div><div><dt><i>β</i><sub>w</sub></dt><dd>Extra verifier tokens per proposed draft token</dd></div><div><dt><i>ν</i><sub>w</sub></dt><dd>Proposed draft tokens / total decode time</dd></div></dl>
+        </div>
+      </div>
       <section class="calibration-detail" aria-labelledby="calibration-heading">
         <p class="method-eyebrow">Comparable window feedback</p>
         <h4 id="calibration-heading">Separate configuration quality from prefix growth.</h4>

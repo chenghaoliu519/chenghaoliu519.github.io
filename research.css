@@ -91,10 +91,6 @@
 .plain-fraction { display:grid; width:fit-content; max-width:100%; color:var(--accent); font-size:15px; line-height:1.5; text-align:center; }
 .plain-fraction span:first-child { border-bottom:1px solid var(--accent); padding:0 4px 4px; }
 .plain-fraction span:last-child { padding-top:4px; }
-.measurement-pair { display:grid; gap:10px; margin:18px 0 0; padding-top:16px; border-top:1px solid var(--rule); font-size:12px; line-height:1.6; }
-.measurement-pair > div { display:flex; flex-wrap:wrap; justify-content:space-between; gap:3px 12px; }
-.measurement-pair dt { color:var(--muted); } .measurement-pair dd { margin:0; color:var(--ink); font-variant-numeric:tabular-nums; }
-.measurement-pair dd span { margin:0 4px; color:var(--muted); } .measurement-pair strong { color:var(--accent); }
 .research-implication { display:grid; grid-template-columns:150px minmax(0,1fr); gap:24px; margin-top:27px; padding:22px 0 0; border-top:1px solid var(--rule); }
 .research-implication > span { color:var(--accent); font-size:12px; line-height:1.8; font-weight:500; }
 .research-implication p { max-width:80ch; margin:0; font-size:14px; line-height:1.85; }
@@ -109,6 +105,14 @@
 .problem-section-heading > div { min-width:0; }
 .problem-section-number { display:flex; align-items:center; justify-content:center; flex:0 0 38px; width:38px; height:38px; border:1px solid color-mix(in srgb,var(--accent) 20%,var(--rule)); border-radius:12px; background:var(--accent-soft); color:var(--accent); font-size:12px; font-weight:550; font-variant-numeric:tabular-nums; }
 .problem-section-heading .method-eyebrow { margin:0; font-size:11px; letter-spacing:.025em; }
+.problem-comparison { width:100%; border-collapse:collapse; color:var(--ink); font-size:13px; line-height:1.55; font-variant-numeric:tabular-nums; }
+.problem-comparison caption { margin-bottom:8px; color:var(--muted); font-size:11px; text-align:left; }
+.problem-comparison :is(th,td) { padding:8px 5px; text-align:right; border-bottom:1px solid var(--rule); }
+.problem-comparison th:first-child { padding-left:0; text-align:left; }
+.problem-comparison thead th { color:var(--muted); font-size:11px; font-weight:500; }
+.problem-comparison tbody th { font-weight:500; }
+.problem-comparison tr:last-child td:last-child strong { color:var(--accent); }
+.method-detail .method-foundations { padding:16px; }
 .problem-section-heading h5 { margin:5px 0 0; color:var(--ink); font-size:23px; line-height:1.4; font-weight:550; letter-spacing:-.4px; text-wrap:pretty; }
 
 .problem-page .mechanism-band { grid-template-columns:1fr 1.08fr 1fr; gap:18px; margin:0; padding:0; border:0; align-items:stretch; }
@@ -131,13 +135,6 @@
 .problem-page .problem-evidence-card > .method-eyebrow { margin:0 0 10px; font-size:11px; letter-spacing:.025em; }
 .problem-page .problem-evidence-card h6 { margin:0; font-size:20px; line-height:1.45; font-weight:550; letter-spacing:-.3px; }
 .problem-page .problem-evidence-card .plot-unit { margin-top:18px; }
-.problem-page .measurement-pair { gap:8px; margin:19px 0 0; padding:0; border:0; }
-.problem-page .measurement-pair > div { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 12px; align-items:center; padding:12px 14px; border:1px solid var(--rule); border-radius:11px; background:color-mix(in srgb,var(--surface) 55%,var(--paper)); }
-.problem-page .measurement-pair > div:last-child { border-color:color-mix(in srgb,var(--accent) 18%,var(--rule)); background:color-mix(in srgb,var(--accent-soft) 45%,var(--paper)); }
-.problem-page .measurement-pair dt { color:var(--muted); font-size:12px; }
-.problem-page .measurement-pair dt i { display:inline-block; vertical-align:middle; margin-right:6px; }
-.problem-page .measurement-pair dd { margin:0; color:var(--ink); font-size:13px; white-space:nowrap; }
-.problem-page .measurement-pair strong { color:var(--accent); }
 .problem-page .problem-evidence-card figcaption { margin-top:20px; padding-top:15px; border-top:1px solid var(--rule); line-height:1.85; }
 .problem-page .problem-evidence-card figcaption > p + p { margin-top:11px; }
 .problem-page .problem-caption-notes .caption-label { font-size:12px; font-weight:550; }
@@ -151,7 +148,6 @@
   .problem-page .mechanism-band > div { padding:18px; }
   .problem-page .mechanism-band .diagram-label { font-size:13px; }
   .problem-page .problem-evidence-card { padding:21px; }
-  .problem-page .measurement-pair > div { grid-template-columns:minmax(0,1fr); gap:4px; }
 }
 @media (max-width:850px) {
   .problem-overview { grid-template-columns:minmax(0,1fr); gap:18px; }
@@ -161,7 +157,6 @@
   .problem-page .mechanism-objective .plain-fraction { grid-column:2; grid-row:1 / 3; }
   .problem-page .mechanism-objective .diagram-note { margin:0; }
   .problem-page .motivation-charts { grid-template-columns:minmax(0,1fr); }
-  .problem-page .measurement-pair > div { grid-template-columns:minmax(0,1fr) auto; }
   .problem-page .research-implication { grid-template-columns:minmax(0,1fr); gap:15px; }
 }
 @media (max-width:600px) {
@@ -183,8 +178,6 @@
   .problem-page .research-chart { width:calc(100% + 12px); max-width:none; margin-left:-6px; }
   .problem-page .research-chart text { font-size:18px; }
   .problem-page .research-chart .plot-value { font-size:20px; }
-  .problem-page .measurement-pair > div { grid-template-columns:minmax(0,1fr); padding:11px 12px; }
-  .problem-page .measurement-pair dd { font-size:14px; }
   .problem-page .problem-evidence-card figcaption { font-size:13px; }
   .problem-page .problem-caption-notes .caption-label { font-size:13px; }
   .problem-page .research-implication { padding:18px; border-radius:15px; }
@@ -261,7 +254,6 @@
 .eligibility-list { padding-left:18px; display:grid; gap:9px; margin:17px 0; font-size:13px; line-height:1.7; } .eligibility-list li::marker { color:var(--research-teal); }
 
 /* Method has one objective and two distinct control loops. */
-.method-overview-header { display:grid; grid-template-columns:1.65fr 1fr; gap:36px; align-items:center; }
 .method-intro { min-width:0; }
 .method-intro .research-section-header { margin-bottom:0; }
 .method-intro .research-section-header h4 { max-width:620px; font-size:29px; }
@@ -357,7 +349,6 @@
   .method-page .head-signature-row { grid-template-columns:74px minmax(0,1fr); font-size:10px; }
 }
 @media (max-width:900px) {
-  .method-overview-header { grid-template-columns:minmax(0,1fr); gap:24px; }
   .configuration-card { display:grid; grid-template-columns:160px minmax(0,1fr); gap:14px 24px; align-items:center; padding:20px 24px; }
   .configuration-card > .method-eyebrow { grid-column:1 / -1; }
   .configuration-equation { margin:0; }
@@ -377,7 +368,6 @@
   .method-page .search-stages > section + section { padding:24px 0 0; border-left:0; border-top:1px solid var(--rule); }
 }
 @media (max-width:600px) {
-  .method-overview-header { gap:20px; }
   .method-intro .research-section-header h4 { font-size:25px; }
   .method-intro .research-intro { margin-top:15px; font-size:14px; }
   .configuration-card { grid-template-columns:110px minmax(0,1fr); gap:12px 16px; padding:18px; border-radius:15px; }
@@ -436,7 +426,6 @@
   .method-page .native-detail > summary { transition:none; }
 }
 @media print {
-  .method-overview-header { display:block; }
   .configuration-card { margin-top:20px; }
   .method-page .configuration-card, .method-page .objective-strip, .method-page .window-loop > section, .method-page .profile-overview > div, .method-page .profile-outcomes > div { background:none; box-shadow:none; break-inside:avoid; }
 }

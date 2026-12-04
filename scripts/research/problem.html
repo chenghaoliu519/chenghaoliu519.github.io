@@ -4,12 +4,20 @@
     <p class="method-eyebrow">The problem</p>
     <h4 id="motivation-heading">Agreement alone misses <span>the execution cost.</span></h4>
   </header>
-  <p class="research-intro">Skipping attention or MLP sublayers changes both <strong>draft–target consistency</strong> and <strong>the cost of each draft–verify round</strong>. Acceptance measures agreement. Realized throughput counts every committed token, including the verifier’s contribution, against the time spent drafting and verifying.</p>
+  <table class="problem-comparison">
+    <caption>LLaMA-2-13B · CNN/DM · FP16 · same 24 prompts</caption>
+    <thead><tr><th scope="col">Self-draft</th><th scope="col">Acceptance</th><th scope="col">Tokens/s</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Highest acceptance</th><td><strong>99.41%</strong></td><td>24.36</td></tr>
+      <tr><th scope="row">Highest throughput</th><td>98.02%</td><td><strong>26.39</strong></td></tr>
+    </tbody>
+  </table>
 
   </div>
 
   <section class="problem-mechanism" aria-labelledby="problem-mechanism-heading">
     <header class="problem-section-heading"><span class="problem-section-number" aria-hidden="true">01</span><div><p class="method-eyebrow">The mechanism</p><h5 id="problem-mechanism-heading">Throughput combines yield and execution rate.</h5></div></header>
+    <p class="research-intro">In speculative decoding, optimizing for <strong>draft–target agreement</strong> alone can reduce throughput when a closer match comes at the expense of intrinsic draft speed. Skipping attention or MLP sublayers changes both agreement and the cost of each draft–verify round. Realized throughput counts every committed token, including the verifier’s contribution, against the time spent drafting and verifying.</p>
   <div class="mechanism-band" role="group" aria-label="How layer skipping changes throughput">
     <div class="mechanism-choice">
       <p class="diagram-label">Draft configuration</p>
@@ -45,10 +53,7 @@
         <p class="plot-axis-caption">Draft acceptance (%)</p>
       </div>
       <figcaption>
-        <dl class="measurement-pair">
-          <div><dt><i class="legend-hollow" aria-hidden="true"></i>Highest acceptance</dt><dd>99.41% <span>·</span> 24.36 tok/s</dd></div>
-          <div><dt><i class="legend-dot" aria-hidden="true"></i>Highest throughput</dt><dd>98.02% <span>·</span> <strong>26.39 tok/s</strong></dd></div>
-        </dl>
+        <div class="chart-legend"><span><i class="legend-hollow"></i>Highest acceptance</span><span><i class="legend-dot"></i>Highest throughput</span></div>
         <p>Even within the highlighted ≈96–98% acceptance band, throughput spans <strong>21.99–26.39 tokens/s</strong>.</p>
         <p>The plot shows 400 configurations with acceptance ≥70%.</p>
       </figcaption>

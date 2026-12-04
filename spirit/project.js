@@ -40,9 +40,10 @@ function revealProjectTarget() {
     const tab = document.querySelector('.experiment-tabs a[href="#' + experiment.id + '"]');
     if (tab?.getAttribute("aria-selected") !== "true") tab?.click();
   }
-  // A parent experiment URL opens its first study, including on Back.
+  // Parent topic and experiment URLs restore their default view, including on Back.
+  const parentView = target === experiment || (target === topic?.panel && !experiment);
   const chartView = target.closest("[data-chart-view]")
-    || (target === experiment ? experiment.querySelector("[data-chart-view]") : null);
+    || (parentView ? target.querySelector("[data-chart-view]") : null);
   if (chartView?.hidden) {
     chartView.closest("[data-chart-views]")?.querySelector('[aria-controls="' + chartView.id + '"]')?.click();
   }
@@ -51,7 +52,12 @@ function revealProjectTarget() {
   for (let detail = target.closest("details"); detail; detail = detail.parentElement?.closest("details")) {
     detail.open = true;
   }
-  const scrollTarget = target === topic?.panel ? topic.panel.querySelector("h2") || reader : target === experiment ? resultsStart : target;
+  let scrollTarget = target;
+  if (target === topic?.panel) scrollTarget = target.firstElementChild || target;
+  else if (target === experiment) scrollTarget = resultsStart;
+  else if (target === chartView && !experiment) {
+    scrollTarget = target.closest("[data-chart-views]")?.querySelector(".chart-view-controls") || target;
+  }
   requestAnimationFrame(() => scrollTarget.scrollIntoView({ block: "start", behavior: "instant" }));
 }
 if (topicTabs && topics.length) {
@@ -96,7 +102,7 @@ function recordExperiment(tab, replace = false) {
   setFragment(hash, replace);
   resultsStart.scrollIntoView({ block: "start", behavior: "instant" });
 }
-resultsStart?.addEventListener("click", event => {
+reader?.addEventListener("click", event => {
   const button = event.target.closest("button[data-chart-select]");
   if (button && !resolvingHash) setFragment("#" + button.getAttribute("aria-controls"));
 });

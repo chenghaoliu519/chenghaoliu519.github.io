@@ -1,33 +1,10 @@
 <section class="research-panel native-research method-page" id="spirit-method" aria-labelledby="method-heading">
-  <div class="method-foundations">
-  <div class="method-overview-header">
-    <div class="method-intro">
-  <header class="research-section-header">
-    <p class="method-eyebrow">The method</p>
-    <h4 id="method-heading">Search while decoding. <span>Reuse when workloads recur.</span></h4>
-  </header>
-  <p class="research-intro">SPIRIT uses <strong>window-level throughput</strong> to tune how much of the target model its self-draft skips and which sublayers it executes. It does this during generation, without offline profiling or a separately trained draft model. Full-target verification preserves the target model’s output distribution.</p>
-
-    </div>
-    <aside class="configuration-card" aria-label="Self-draft configuration">
-      <p class="method-eyebrow">Self-draft configuration</p>
-      <div class="configuration-equation" role="math" aria-label="c equals the pair r and L."><i>c</i> = (<i>r</i>, <i>L</i>)</div>
-      <dl class="configuration-key">
-        <div><dt><i>r</i></dt><dd>Skip ratio<span>Fraction of eligible sublayers skipped</span></dd></div>
-        <div><dt><i>L</i></dt><dd>Layer pattern<span>Which attention (A) and MLP (M) sublayers to skip</span></dd></div>
-      </dl>
-    </aside>
-  </div>
-
-  <div class="objective-strip">
-    <div>
-      <p class="diagram-label">Serving objective</p>
-      <div class="native-equation" role="math" aria-label="S sub w equals G sub w divided by T sub w, equals alpha sub w plus beta sub w, multiplied by nu sub w."><i>S</i><sub>w</sub> = <span class="fraction"><span><i>G</i><sub>w</sub></span><span><i>T</i><sub>w</sub></span></span> = (<i>α</i><sub>w</sub> + <i>β</i><sub>w</sub>) <i>ν</i><sub>w</sub></div>
-      <p class="diagram-note">Committed tokens / elapsed decode time</p>
-    </div>
-    <dl class="native-symbols"><div><dt><i>α</i><sub>w</sub></dt><dd>Accepted / proposed draft tokens</dd></div><div><dt><i>β</i><sub>w</sub></dt><dd>Extra verifier tokens per proposed draft token</dd></div><div><dt><i>ν</i><sub>w</sub></dt><dd>Proposed draft tokens / total decode time</dd></div></dl>
-  </div>
-
+  <div class="method-intro">
+    <header class="research-section-header">
+      <p class="method-eyebrow">The method</p>
+      <h4 id="method-heading">Search while decoding. <span>Reuse when workloads recur.</span></h4>
+    </header>
+    <p class="research-intro">SPIRIT adapts how much of the target model to skip and which sublayers to run, without offline profiling or a separately trained draft model. Full-target verification preserves the target’s output distribution.</p>
   </div>
 
   <div class="method-workflows"{{standalone_views}}>
@@ -37,6 +14,7 @@
     </div>
   <section class="method-loop" id="method-within-request" data-chart-view="optimize" aria-labelledby="window-loop-heading">
     <header class="evidence-heading method-phase-heading"><span class="method-section-number" aria-hidden="true">01</span><div><p class="method-eyebrow">Within a request</p><h5 id="window-loop-heading">Optimize the draft from window to window.</h5></div></header>
+    <p class="research-intro compact-intro">SPIRIT corrects each window’s throughput for prefix length and smooths the result. This <strong>calibrated score</strong> guides the choice of skip ratio and then the search for a faster sublayer pattern at that ratio.</p>
     <div class="window-loop" id="method-figure-details">
       <section class="decode-window" aria-label="Current decoding window">
         <div class="window-step-heading"><span class="window-step-number" aria-hidden="true">1</span><div><p class="window-context">Window <i>w</i></p><h6>Serve &amp; measure</h6></div></div>
@@ -62,6 +40,24 @@
     <p class="feedback-return"><span aria-hidden="true">↺</span> Observe, update, and decode again until the request ends.</p>
     <details class="method-detail native-detail" id="within-request-details">
       <summary><span class="detail-summary-copy"><span>Search details</span><small aria-hidden="true">Calibration · ratio · pattern</small></span><span class="figure-toggle-icon" aria-hidden="true"></span></summary>
+      <div class="method-foundations">
+        <aside class="configuration-card" aria-label="Self-draft configuration">
+          <p class="method-eyebrow">Self-draft configuration</p>
+          <div class="configuration-equation" role="math" aria-label="c equals the pair r and L."><i>c</i> = (<i>r</i>, <i>L</i>)</div>
+          <dl class="configuration-key">
+            <div><dt><i>r</i></dt><dd>Skip ratio<span>Fraction of eligible sublayers skipped</span></dd></div>
+            <div><dt><i>L</i></dt><dd>Layer pattern<span>Which attention (A) and MLP (M) sublayers to skip</span></dd></div>
+          </dl>
+        </aside>
+        <div class="objective-strip">
+          <div>
+            <p class="diagram-label">Serving objective</p>
+            <div class="native-equation" role="math" aria-label="S sub w equals G sub w divided by T sub w, equals alpha sub w plus beta sub w, multiplied by nu sub w."><i>S</i><sub>w</sub> = <span class="fraction"><span><i>G</i><sub>w</sub></span><span><i>T</i><sub>w</sub></span></span> = (<i>α</i><sub>w</sub> + <i>β</i><sub>w</sub>) <i>ν</i><sub>w</sub></div>
+            <p class="diagram-note">Committed tokens / elapsed decode time</p>
+          </div>
+          <dl class="native-symbols"><div><dt><i>α</i><sub>w</sub></dt><dd>Accepted / proposed draft tokens</dd></div><div><dt><i>β</i><sub>w</sub></dt><dd>Extra verifier tokens per proposed draft token</dd></div><div><dt><i>ν</i><sub>w</sub></dt><dd>Proposed draft tokens / total decode time</dd></div></dl>
+        </div>
+      </div>
       <section class="calibration-detail" aria-labelledby="calibration-heading">
         <p class="method-eyebrow">Comparable window feedback</p>
         <h6 id="calibration-heading">Separate configuration quality from prefix growth.</h6>
