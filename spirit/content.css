@@ -212,7 +212,6 @@
 .project-research .experiment-panel .result-plot { align-self:center; width:100%; max-width:none; margin:0; padding:0; border:0; border-radius:0; background:none; }
 .project-research .result-plot :is(.chart-legend,.plot-subheading,.plot-unit) { margin:0 0 5px; padding:0; border:0; font-size:11px; }
 .project-research .result-plot .chart-legend { gap:4px 13px; }
-.project-research .result-plot .line-style-key { justify-content:center; margin:5px 0 0; }
 .project-research .result-plot .plot-axis-caption { margin:2px 0 0; font-size:11px; }
 .project-research .stream-evidence .chart-view-controls { margin:7px 0; border-radius:9px; }
 .project-research .stream-evidence .chart-view-controls button { min-height:34px; padding:4px 9px; border-radius:6px; }

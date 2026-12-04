@@ -35,7 +35,8 @@
 .plot-line { fill:none; stroke:var(--accent); stroke-width:2.2; stroke-linejoin:round; stroke-linecap:round; }
 .neutral-line { stroke:var(--plot-neutral); }
 .third-line { stroke:var(--plot-third); }
-.best-line { stroke-width:1.5; stroke-dasharray:5 4; opacity:.8; }
+.best-line { display:none; stroke-width:1.4; stroke-dasharray:5 4; opacity:.7; }
+.result-plot:has(.trace-option input:checked) .best-line { display:inline; }
 .plot-emphasis, .series-point { fill:var(--accent); stroke:var(--paper); stroke-width:1; }
 .series-point.neutral-line { fill:var(--plot-neutral); stroke:var(--paper); }
 .series-point.third-line { fill:var(--plot-third); stroke:var(--paper); }
@@ -66,11 +67,12 @@
 .legend-dot.teal { background:var(--research-teal); border-color:var(--research-teal); }
 .legend-line { width:20px; height:0; border-top:2px solid var(--accent); }
 .legend-line.neutral { border-color:var(--plot-neutral); } .legend-line.third, .legend-line.runs { border-color:var(--plot-third); }
-.legend-line.runs { border-top-width:1px; } .legend-line.ink { border-color:var(--ink); } .legend-line.dashed { border-top-style:dashed; }
+.legend-line.runs { border-top-width:1px; }
 .legend-area, .legend-block { width:10px; height:10px; background:var(--accent); }
 .legend-area { background:var(--plot-cloud); opacity:.25; } .legend-block.neutral { background:var(--plot-third); } .legend-block.teal { background:var(--research-teal); }
 .legend-block.draft { background:var(--plot-draft); } .legend-block.verify { background:var(--plot-verify); } .legend-block.update { background:var(--research-warm); }
-.line-style-key { margin-top:12px; }
+.trace-option { display:flex; align-items:center; gap:7px; width:fit-content; min-height:32px; margin:4px auto 0; color:var(--muted); font-size:12px; line-height:1.4; cursor:pointer; }
+.trace-option input { width:14px; height:14px; margin:0; accent-color:var(--accent); }
 .inline-gain { color:var(--accent); font-size:28px; font-weight:550; letter-spacing:-.7px; white-space:nowrap; }
 
 /* Causal explanation, then measured evidence. */
@@ -616,6 +618,7 @@
   .research-tabs a, .experiment-tabs a, .chart-view-controls button { transition:none; }
 }
 @media print {
+  .trace-option:not(:has(input:checked)) { display:none; }
   .experiment-overview { display:block; }
   .experiment-overview .experiment-metrics { max-width:480px; margin-top:20px; }
   .experiment-panel .result-card, .model-table-card { background:none; box-shadow:none; break-inside:avoid; }

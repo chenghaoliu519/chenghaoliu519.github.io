@@ -135,7 +135,6 @@ def specbench():
 
 def discovery():
     X,Y,body=axes(0,310,.98,1.68,[(v,str(v)) for v in [0,100,200,300]],[(v,f'{v:.1f}') for v in [1,1.2,1.4,1.6]], top=31, bottom=251)
-    body+=line(X(0),Y(1),X(310),Y(1),'ar-reference')
     descriptions=[]
     for method,cls in [('D&V','third-line'),('SWIFT','neutral-line'),('SPIRIT','')]:
         rows=DATA['discovery'][method]
@@ -169,7 +168,7 @@ def discovery():
         body += text(x + dx, label_y, f'{label} {speed:.2f}×', 'trace-label', anchor)
         body += '</g>'
     return svg('discovery-trace','Published configuration-discovery trace',
-               'Paper Figure 3a. Shared 20-request replay probes, LLaMA-2-13B, CNN/DM, FP16. Solid lines connect measured speedups of the selected drafts. Dashed steps rise when a replay probe establishes a new best speedup. '+'; '.join(descriptions),body,291)
+               'Paper Figure 3a. Shared 20-request replay probes, LLaMA-2-13B, CNN/DM, FP16. Solid lines connect measured speedups of the selected drafts. The optional dashed steps mark improvements in each method’s best observed replay speedup. '+'; '.join(descriptions),body,291)
 
 def ablation_table():
     result='<table class="compact-evidence-table"><caption>Mean speedup / AR · three tasks per model</caption><thead><tr><th scope="col">Variant</th><th scope="col">13B</th><th scope="col">70B</th></tr></thead><tbody>'
