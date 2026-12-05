@@ -259,6 +259,9 @@ def batch_strip():
 
 def build(*, standalone=False):
     substitutions={
+        'homepage_results_peaks': '' if standalone else (
+            ROOT / 'scripts/research/homepage-results-peaks.html'
+        ).read_text().rstrip(),
         'standalone_views': ' data-chart-views' if standalone else '',
         'pooled_speedup': f"{DATA['sustained']['pooled'][-1]:.2f}",
         'motivation_scatter':motivation_scatter(),'motivation_frontier':motivation_frontier(),

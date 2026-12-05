@@ -161,20 +161,11 @@
 .project-research .method-page .reuse-rules > div + div { padding:0 0 0 18px; border:0; border-left:1px solid var(--rule); }
 
 /* Each headline stays with its own baseline and evaluation setting. */
-.project-research .experiment-overview { display:block; margin:0; }
+.project-research .experiment-overview { display:block; margin:0 0 24px; }
 .project-research .experiment-intro .experiment-context { margin:0; font-size:14px; line-height:1.8; }
 .project-research .experiment-intro .experiment-measurement { display:block; margin:6px 0 0; padding:0; border:0; background:none; }
 .project-research .experiment-measurement strong { display:none; }
 .project-research .experiment-measurement p { margin:0; font-size:13px; line-height:1.65; }
-.project-research .experiment-overview .experiment-metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0; max-width:none; padding:0; margin:22px 0 25px; border:1px solid var(--rule); border-radius:16px; background:linear-gradient(120deg,var(--surface),var(--paper) 68%); }
-.project-research .experiment-overview .experiment-metrics > div { min-width:0; padding:16px 22px; border:0; border-radius:0; background:none; }
-.project-research .experiment-overview .experiment-metrics > div + div { border-left:1px solid var(--rule); }
-.project-research .experiment-overview .experiment-metrics dt { order:0; margin:0; color:var(--ink); font-size:13px; font-weight:550; }
-.project-research .experiment-overview .experiment-metrics dd { margin-top:5px; }
-.project-research .experiment-overview .experiment-metrics strong { display:inline; margin:0; color:var(--ink); font-size:34px; font-weight:550; letter-spacing:-1px; }
-.project-research .experiment-overview .experiment-metrics > div:last-child strong { color:var(--accent); }
-.project-research .experiment-metrics .metric-prefix { display:inline-block; margin-right:6px; font-size:11px; }
-.project-research .experiment-metrics .metric-setting { margin-top:4px; }
 .project-research .experiment-tabs { position:static; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3px; margin:0 0 22px; padding:4px; border:1px solid var(--rule); border-radius:12px; background:var(--surface); }
 .project-research .experiment-tabs a { justify-content:center; min-height:42px; padding:7px; border:0; border-radius:8px; background:none; box-shadow:none; }
 .project-research .experiment-tabs a[aria-selected="true"] { color:var(--ink); background:var(--paper); box-shadow:0 1px 4px rgb(20 39 67 / 13%); }
@@ -298,9 +289,6 @@
   .project-research .method-page .profile-overview > .profile-next { display:block; }
   .project-research .method-page .profile-outcomes, .project-research .method-page .reuse-rules { grid-template-columns:1fr; }
   .project-research .method-page .reuse-rules > div + div { padding:12px 0 0; border:0; border-top:1px solid var(--rule); }
-  .project-research .experiment-overview .experiment-metrics { margin:16px 0 18px; border-radius:13px; }
-  .project-research .experiment-overview .experiment-metrics > div { padding:12px; }
-  .project-research .experiment-overview .experiment-metrics strong { font-size:28px; }
   .project-research .experiment-panel .result-card, .project-research .model-evidence { padding:15px; border-radius:13px; }
   .project-research .adaptation-view-controls:not([hidden]) { width:100%; gap:2px; }
   .project-research .adaptation-view-controls button { padding:5px 2px; font-size:11px; }
