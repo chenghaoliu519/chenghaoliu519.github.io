@@ -56,6 +56,7 @@
 .comparison-spirit { stroke:var(--accent); stroke-width:1.4; }
 .comparison-baseline { stroke:var(--plot-neutral); stroke-width:1.4; }
 .bar-spirit { fill:var(--accent); } .bar-baseline { fill:var(--plot-third); } .bar-reuse { fill:var(--research-teal); }
+.cost-share-tick { stroke:var(--research-warm); stroke-width:1.5; }
 .cost-draft { fill:var(--plot-draft); } .cost-verify { fill:var(--plot-verify); } .cost-other { fill:var(--plot-other); } .cost-update { fill:var(--research-warm); }
 .precision-interval { stroke:var(--ink); stroke-width:1.3; }
 .search-region { fill:var(--accent-soft); opacity:.65; } .reuse-region { fill:var(--research-teal-soft); opacity:.8; }

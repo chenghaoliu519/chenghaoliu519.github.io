@@ -203,18 +203,42 @@ def code_table():
     return result+'</tbody></table>'
 
 def cost():
-    X,Y,body=axes(0,3,0,840,[],[(v,str(v)) for v in [0,200,400,600,800]])
-    desc=[]
-    for center,row in zip([142,322],DATA['cost']):
-        total=0
-        for key in ['draft','verify','other','update']:
-            value=row[key]
-            body+=f'<rect x="{center-35}" y="{Y(total+value):.2f}" width="70" height="{Y(total)-Y(total+value):.2f}" class="cost-{key}"><title>{row["method"]} {key}: {value:.3f} normalized ms</title></rect>'
-            total+=value
-        body+=text(center,Y(total)-10,f'{total:.1f}','plot-value '+('accent-value' if row['method']=='SPIRIT' else ''))
-        body+=text(center,243,row['method'])
-        desc.append(f'{row["method"]}: {total:.1f} normalized milliseconds; {row["update_share"]:.1f}% update share')
-    return svg('controller-cost','Normalized adaptation-window cost', '; '.join(desc)+'. Step-normalized window timing on LLaMA-2-13B, CNN/DM, FP16; 13 requests, one seed. SPIRIT window means are divided by six speculative steps; SWIFT uses window means.',body)
+    components = ('update', 'draft', 'verify', 'other')
+    left, width, height = 4, 432, 15
+    row_height = 96
+    body = ''
+    descriptions = []
+    for index, row in enumerate(DATA['cost']):
+        method = row['method']
+        unit = {'SPIRIT': 'ms/step', 'SWIFT': 'ms/window'}[method]
+        total = sum(row[key] for key in components)
+        top = 39 + index * row_height
+        body += text(left, top - 13, method, 'plot-value', anchor='start')
+        body += text(left + width, top - 13, f'{total:.1f} {unit}', anchor='end')
+        shares = []
+        elapsed = 0
+        for key in components:
+            value = row[key]
+            x = left + width * elapsed / total
+            share = 100 * value / total
+            shares.append(f'{share:.1f}% {key}')
+            segment_width = width * value / total
+            body += (f'<rect x="{x:.3f}" y="{top}" width="{segment_width:.3f}" height="{height}" '
+                     f'class="cost-{key}"><title>{method} {key}: {value:.3f} {unit} '
+                     f'({share:.1f}%)</title></rect>')
+            elapsed += value
+
+        update_end = left + width * row['update'] / total
+        body += line(update_end, top + height, update_end, top + height + 6, 'cost-share-tick')
+        body += text(update_end, top + height + 28, f'{row["update_share"]:.1f}% update',
+                     'plot-value', anchor='start' if row['update_share'] < 50 else 'end')
+        descriptions.append(f'{method}: {total:.1f} {unit}, ' + ', '.join(shares))
+    description = ('. '.join(descriptions) + '. Each bar is 100% of its method’s adaptation-window time. '
+                   'Measured over 13 requests on LLaMA-2-13B with CNN/DM in FP16, using one seed. '
+                   'SPIRIT window means are divided by six speculative steps. SWIFT uses window means.')
+    return svg('controller-cost', 'Controller update share and normalized total time',
+               description, body, height=row_height * len(DATA['cost']))
+
 
 def reuse():
     X,Y,body=axes(0,3,0,1.9,[],[(v,f'{v:.1f}') for v in [0,1,1.5]])

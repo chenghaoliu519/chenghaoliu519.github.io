@@ -126,11 +126,11 @@
       <div class="result-finding">
           <div class="experiment-evidence-label"><span class="experiment-section-number" aria-hidden="true">02</span><p class="method-eyebrow">Controller update cost</p></div>
 <h6 id="cost-heading">Productive decoding doubles as evaluation.</h6>
-          <p class="evidence-intro">Controller updates account for <strong>8.2%</strong> of measured adaptation time in SPIRIT, versus <strong>76.6%</strong> in SWIFT.</p>
+          <p class="evidence-intro">SPIRIT scores the draft from each window’s committed token count and elapsed time. A SWIFT update clones the KV cache and runs an extra forward pass.</p>
       </div>
       <div class="result-plot">
-          <div class="chart-legend"><span><i class="legend-block draft"></i>Draft</span><span><i class="legend-block verify"></i>Verify</span><span><i class="legend-block update"></i>Update</span></div>
-          <p class="plot-unit">Mean total time · normalized ms</p>
+          <div class="chart-legend"><span><i class="legend-block update"></i>Update</span><span><i class="legend-block draft"></i>Draft</span><span><i class="legend-block verify"></i>Verify</span></div>
+          <p class="plot-unit">Share of mean adaptation-window time</p>
           {{cost}}
       </div>
         </figure>
