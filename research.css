@@ -30,6 +30,8 @@
 .research-chart .teal-value, .native-research .teal-value { fill:var(--research-teal); color:var(--research-teal); }
 .plot-grid { stroke:var(--rule); stroke-width:1; }
 .plot-axis { stroke:var(--rule-strong); stroke-width:1; }
+.scatter-unit { font-size:.85em; }
+.scatter-leader { fill:none; stroke:var(--muted); stroke-width:1; }
 .plot-cloud { fill:var(--plot-cloud); opacity:.58; }
 .plot-band { fill:var(--accent-soft); fill-opacity:.55; stroke:var(--accent); stroke-opacity:.6; stroke-width:1; stroke-dasharray:4 4; }
 .plot-line { fill:none; stroke:var(--accent); stroke-width:2.2; stroke-linejoin:round; stroke-linecap:round; }

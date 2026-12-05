@@ -35,7 +35,6 @@
 /* Keep the entire two-column introduction and direct-link controls below the sticky navigation. */
 .project-research > .research-panel > :first-child,
 .project-research :is(.problem-view-controls,.method-view-controls) { scroll-margin-top:calc(var(--project-header-offset) + 14px); }
-.project-research .problem-evidence-card figcaption .chart-legend { margin:0 0 9px; }
 .project-research .problem-page .mechanism-band { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:0 48px; margin-top:15px; padding:0 24px 20px; border:1px solid var(--rule); border-radius:16px; background:linear-gradient(180deg,var(--surface),var(--paper) 67%); }
 .project-research .problem-page .mechanism-band > div { padding:0; border:0; border-radius:0; background:none; }
 .project-research .problem-page .mechanism-band .diagram-label { margin:0 0 9px; color:var(--ink); font-size:13px; font-weight:550; }

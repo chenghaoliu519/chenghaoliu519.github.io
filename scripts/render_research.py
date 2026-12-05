@@ -56,7 +56,9 @@ def quantile(values, q):
 
 def motivation_scatter():
     configs = DATA['motivation']['configurations']
-    X, Y, body = axes(0.695, 1.005, 19.3, 27.4, [(v, str(round(v*100))) for v in [.7,.8,.9,1]], [(v,str(v)) for v in [20,22,24,26]])
+    X, Y, body = axes(0.695, 1.005, 19.3, 27.4,
+                      [(v, str(round(v * 100))) for v in [.7, .8, .9, 1]],
+                      [(v, str(v)) for v in [20, 22, 24, 26]], top=32, bottom=230)
     low, high = DATA['motivation']['band']
     band = [c for c in configs if low <= c[1] <= high]
     bottom, top = min(c[2] for c in band), max(c[2] for c in band)
@@ -67,12 +69,20 @@ def motivation_scatter():
                            f'Acceptance {acceptance:.2%}; {throughput:.3f} tokens/s; skip ratio {ratio:.3f}')
     agreement = max(configs, key=lambda c:c[1])
     fastest = max(configs, key=lambda c:c[2])
-    body += circle(X(agreement[1]),Y(agreement[2]),5.5,'plot-hollow',f'Highest acceptance: {agreement[1]:.2%}, {agreement[2]:.2f} tokens/s')
-    body += circle(X(fastest[1]),Y(fastest[2]),5.5,'plot-emphasis',f'Highest throughput: {fastest[1]:.2%}, {fastest[2]:.2f} tokens/s')
-    body += text(X(agreement[1])-10,Y(agreement[2])+5,f'{agreement[2]:.2f}','plot-value',anchor='end')
-    body += text(X(fastest[1])-8,Y(fastest[2])-12,f'{fastest[2]:.2f}','plot-value accent-value',anchor='end')
+    # Keep both labels in the open space above the measured configurations.
+    for config, label, mark, value_style, label_y in [
+        (fastest, 'Peak throughput', 'plot-emphasis', 'plot-value accent-value', 25),
+        (agreement, 'Peak acceptance', 'plot-hollow', 'plot-value', 57),
+    ]:
+        _, acceptance, throughput = config
+        x, y = X(acceptance), Y(throughput)
+        body += line(365, label_y - 4, x, y, 'scatter-leader')
+        body += circle(x, y, 5.5, mark, f'{label}: {acceptance:.2%}, {throughput:.2f} tokens/s')
+        body += (f'<text x="359" y="{label_y}" text-anchor="end" class="scatter-label">'
+                 f'{label} <tspan dx="3" class="{value_style}">{throughput:.2f}</tspan>'
+                 '<tspan class="scatter-unit"> tokens/s</tspan></text>')
     return svg('acceptance-throughput','Acceptance does not uniquely determine throughput',
-               '400 of 504 measured configurations with at least 70% acceptance. The highest acceptance is 99.41% at 24.36 tokens per second; the highest throughput is 26.39 tokens per second at 98.02% acceptance. In the highlighted approximately 96–98% acceptance band, throughput spans 21.99–26.39 tokens per second.',body)
+               '400 of 504 measured configurations with at least 70% acceptance. The highest acceptance is 99.41% at 24.36 tokens per second; the highest throughput is 26.39 tokens per second at 98.02% acceptance. In the highlighted approximately 96–98% acceptance band, throughput spans 21.99–26.39 tokens per second.', body, height=272)
 
 def motivation_frontier():
     configs=DATA['motivation']['configurations']
