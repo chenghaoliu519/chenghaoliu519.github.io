@@ -450,7 +450,6 @@
 .ov-performance strong { color:inherit; font-size:76px; font-weight:550; line-height:1.05; letter-spacing:-3px; font-variant-numeric:tabular-nums; }
 .ov-performance strong > span { font-size:.65em; letter-spacing:-1px; margin-left:2px; }
 .ov-achievement-fp16 .ov-performance { color:var(--ink); }
-.ov-performance-label { margin:5px 0 0; color:var(--muted); font-size:11px; line-height:1.7; }
 .ov-achievement h4 { margin:25px 0 8px; color:var(--ink); font-size:15px; font-weight:500; line-height:1.5; letter-spacing:-.1px; }
 .ov-achievement-copy { margin:0; color:var(--muted); font-size:12px; line-height:1.85; }
 .ov-achievement-copy strong { color:var(--ink); font-weight:500; }
@@ -474,14 +473,14 @@
  .ov-impact { margin-top:34px; }
  .ov-section-heading h3 { font-size:26px; }
  .ov-impact-panel { border-radius:12px; }
- .ov-achievement { padding:19px 16px; }
- .ov-performance { display:block; margin-top:12px; }
- .ov-up-to { display:block; margin-bottom:3px; font-size:9px; }
- .ov-performance strong { font-size:52px; letter-spacing:-2px; }
- .ov-achievement-type { font-size:10px; }
- .ov-performance-label { font-size:10px; }
- .ov-achievement h4 { font-size:13px; margin-top:20px; }
- .ov-achievement-copy { font-size:11px; line-height:1.8; }
+ .ov-impact-grid { grid-template-columns:1fr; }
+ .ov-achievement { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); align-items:center; gap:16px; padding:20px 16px; }
+ .ov-achievement-fp16 { border-left:0; border-top:1px solid var(--rule); }
+ .ov-performance { display:block; margin-top:8px; }
+ .ov-up-to { display:block; }
+ .ov-performance strong { font-size:clamp(42px,12vw,56px); letter-spacing:-2px; }
+ .ov-achievement h4 { margin:0 0 6px; font-size:14px; line-height:1.35; }
+ .ov-achievement-copy { font-size:13px; line-height:1.55; }
  .ov-contributions { grid-template-columns:1fr; gap:12px; padding:16px; }
  .ov-contributions article + article { border-top:1px solid var(--rule); padding-top:12px; }
  .ov-contributions h4 { font-size:12px; margin:0 0 4px; }
@@ -490,7 +489,6 @@
 @media (max-width:360px) {
  .overview-intro h2 { font-size:27px; }
  .ov-achievement { padding-inline:12px; }
- .ov-performance strong { font-size:46px; }
 }
 @media print {
  .overview-intro { display:block; }

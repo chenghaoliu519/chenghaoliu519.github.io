@@ -42,7 +42,7 @@
   <link rel="stylesheet" href="/spirit/project.css?v=b6ce107a2c1c">
   <link rel="stylesheet" href="/spirit/content.css?v=4b5dc6e5068e">
   <link rel="stylesheet" href="/spirit/model-flow.css?v=11b22f8495bb">
-  <link rel="stylesheet" href="/spirit/overview.css?v=146f335da628">
+  <link rel="stylesheet" href="/spirit/overview.css?v=5fa084b2ecad">
   <script src="/research.js?v=d45f4a188da7" defer></script>
   <script src="/spirit/project.js?v=040fdf685310" defer></script>
   <script src="/spirit/overview.js?v=39be40dba9cb" defer></script>
@@ -396,16 +396,28 @@
       <ul class="ov-properties" aria-label="Deployment advantages"><li>No retraining</li><li>No offline profiling</li><li>No auxiliary draft model</li></ul>
 
       <section class="ov-impact" aria-labelledby="ov-impact-heading">
-        <header class="ov-section-heading"><p class="ov-eyebrow">What SPIRIT delivers</p><h3 id="ov-impact-heading">Higher throughput with adaptive self-drafts</h3></header>
+        <header class="ov-section-heading"><p class="ov-eyebrow">Speedup over autoregressive decoding</p><h3 id="ov-impact-heading">Higher throughput with adaptive self-drafts</h3></header>
         <div class="ov-impact-panel">
           <div class="ov-impact-grid">
             <article class="ov-achievement ov-achievement-nf4">
-              <p class="ov-achievement-type">NF4 self-drafts</p><p class="ov-performance"><span class="ov-up-to">Up to</span><strong>2.48<span>x</span></strong></p><p class="ov-performance-label">decode throughput over AR</p>
-              <h4>Acceleration that includes adaptation.</h4><p class="ov-achievement-copy">Measured over a 1,000-request stream, including online search and profile updates.</p>
+              <div>
+                <p class="ov-achievement-type">NF4 self-drafts</p>
+                <p class="ov-performance"><span class="ov-up-to">Up to</span><strong>2.48<span>x</span></strong></p>
+              </div>
+              <div>
+                <h4>Acceleration that includes adaptation.</h4>
+                <p class="ov-achievement-copy">Measured over a 1,000-request stream, including online search and profile updates.</p>
+              </div>
             </article>
             <article class="ov-achievement ov-achievement-fp16">
-              <p class="ov-achievement-type">FP16 self-drafts</p><p class="ov-performance"><span class="ov-up-to">Up to</span><strong>1.74<span>×</span></strong></p><p class="ov-performance-label">decode throughput over AR</p>
-              <h4>Gains across models and tasks.</h4><p class="ov-achievement-copy">Ahead of SWIFT and D&amp;V in all 9 LLaMA-2 model–task settings evaluated.</p>
+              <div>
+                <p class="ov-achievement-type">FP16 self-drafts</p>
+                <p class="ov-performance"><span class="ov-up-to">Up to</span><strong>1.74<span>×</span></strong></p>
+              </div>
+              <div>
+                <h4>Gains across models and tasks.</h4>
+                <p class="ov-achievement-copy">Ahead of SWIFT and D&amp;V in all 9 LLaMA-2 model–task settings evaluated.</p>
+              </div>
             </article>
           </div>
           <div class="ov-contributions">
