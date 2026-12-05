@@ -6,6 +6,11 @@
 
       <figure class="ov-film" data-overview-demo aria-label="How SPIRIT adapts a self-draft">
         <div class="film-toolbar">
+          <div class="film-chapters" hidden role="group" aria-label="Animation chapters">
+            <button type="button" data-chapter="decode" aria-controls="overview-animation film-decode" aria-pressed="true">Decode<i class="film-progress" aria-hidden="true"></i></button>
+            <button type="button" data-chapter="adapt" aria-controls="overview-animation film-adapt" aria-pressed="false">Optimize<i class="film-progress" aria-hidden="true"></i></button>
+            <button type="button" data-chapter="reuse" aria-controls="overview-animation film-reuse" aria-pressed="false">Adapt<i class="film-progress" aria-hidden="true"></i></button>
+          </div>
           <fieldset class="animation-views">
             <legend>Animation view</legend>
             <input type="radio" name="overview-view" id="show-model" value="model" aria-controls="model-flow" autocomplete="off" checked><label for="show-model">Flow</label>
@@ -209,11 +214,6 @@
             </p>
           </section>
         </div>
-          <div class="film-chapters" hidden role="group" aria-label="Animation chapters">
-            <button type="button" data-chapter="decode" aria-controls="overview-animation film-decode" aria-pressed="true">Decode<i class="film-progress" aria-hidden="true"></i></button>
-            <button type="button" data-chapter="adapt" aria-controls="overview-animation film-adapt" aria-pressed="false">Optimize<i class="film-progress" aria-hidden="true"></i></button>
-            <button type="button" data-chapter="reuse" aria-controls="overview-animation film-reuse" aria-pressed="false">Adapt<i class="film-progress" aria-hidden="true"></i></button>
-          </div>
         <figcaption class="film-footer">Illustrative tokens, sublayers and runtime signals</figcaption>
       </figure>
       <ul class="ov-properties" aria-label="Deployment advantages"><li>No retraining</li><li>No offline profiling</li><li>No auxiliary draft model</li></ul>
