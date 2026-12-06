@@ -119,13 +119,11 @@
 .project-research .method-step-body .layer-pipeline { grid-column:1; grid-row:1/4; gap:9px; }
 .project-research .method-step-body .layer-strip { max-width:320px; }
 .project-research .method-page .layer-pipeline > div > span { margin-bottom:4px; }
-.project-research .method-step-body :is(.committed-output,.window-stat,.round-sequence,.boundary-selection,.boundary-equation), .project-research .method-step-body > p { margin:0; }
+.project-research .method-step-body :is(.committed-output,.window-stat,.round-sequence,.boundary-selection), .project-research .method-step-body > p { margin:0; }
 .project-research .method-step-body .window-stat { padding:0; border:0; }
 .project-research .method-step-body > p, .project-research .method-step-body .boundary-selection span { font-size:13px; line-height:1.65; }
 .project-research .method-page .method-step-body .diagram-note { margin:0; color:var(--muted); font-size:11px; }
-.project-research .method-step-body .boundary-equation { font-size:18px; white-space:nowrap; }
-.project-research .window-boundary .method-step-body > p:not(.diagram-note) { grid-column:1; grid-row:2; }
-.project-research .window-boundary .boundary-selection { grid-column:2; grid-row:1; }
+.project-research .window-boundary .boundary-selection .diagram-note { margin-top:6px; }
 .project-research .method-page .feedback-return { margin:8px 0 0; padding:0; border:0; background:none; color:var(--muted); font-size:12px; }
 
 .project-research .method-page .native-detail { clear:both; margin-top:16px; border:1px solid var(--rule); border-radius:12px; background:var(--paper); }
@@ -243,7 +241,8 @@
   .project-research .problem-page .problem-evidence-card figcaption { margin-top:14px; padding:13px 0 0; border:0; border-top:1px solid var(--rule); }
   .project-research .method-page .window-loop > section { grid-template-columns:130px minmax(0,1fr); gap:14px; }
   .project-research .method-step-body { grid-template-columns:1fr; gap:7px; }
-  .project-research .method-step-body .layer-pipeline, .project-research .window-boundary .method-step-body > p, .project-research .window-boundary .boundary-selection { grid-area:auto; }
+  .project-research .method-step-body .layer-pipeline { grid-area:auto; }
+  .project-research .window-boundary .boundary-selection + .boundary-selection { margin-top:5px; }
   .project-research .method-page .search-stages > section { display:block; }
   .project-research .stage-figure .proposal-pair { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .project-research .method-page .algorithm-steps { margin-top:14px; }
