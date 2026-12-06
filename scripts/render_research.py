@@ -205,16 +205,18 @@ def code_table():
 def cost():
     components = ('update', 'draft', 'verify', 'other')
     left, width, height = 4, 432, 15
-    row_height = 96
+    row_height = 65
     body = ''
     descriptions = []
     for index, row in enumerate(DATA['cost']):
         method = row['method']
         unit = {'SPIRIT': 'ms/step', 'SWIFT': 'ms/window'}[method]
         total = sum(row[key] for key in components)
-        top = 39 + index * row_height
-        body += text(left, top - 13, method, 'plot-value', anchor='start')
-        body += text(left + width, top - 13, f'{total:.1f} {unit}', anchor='end')
+        top = 34 + index * row_height
+        label_y = top - 11
+        body += (f'<text x="{left}" y="{label_y}"><tspan class="plot-value">{esc(method)}</tspan>'
+                 f' <tspan dx="8">{total:.1f} {unit}</tspan></text>')
+        body += text(left + width, label_y, f'{row["update_share"]:.1f}% update', 'plot-value', anchor='end')
         shares = []
         elapsed = 0
         for key in components:
@@ -228,10 +230,6 @@ def cost():
                      f'({share:.1f}%)</title></rect>')
             elapsed += value
 
-        update_end = left + width * row['update'] / total
-        body += line(update_end, top + height, update_end, top + height + 6, 'cost-share-tick')
-        body += text(update_end, top + height + 28, f'{row["update_share"]:.1f}% update',
-                     'plot-value', anchor='start' if row['update_share'] < 50 else 'end')
         descriptions.append(f'{method}: {total:.1f} {unit}, ' + ', '.join(shares))
     description = ('. '.join(descriptions) + '. Each bar is 100% of its method’s adaptation-window time. '
                    'Measured over 13 requests on LLaMA-2-13B with CNN/DM in FP16, using one seed. '
