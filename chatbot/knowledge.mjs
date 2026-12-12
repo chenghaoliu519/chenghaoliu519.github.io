@@ -12,10 +12,10 @@ export const sources = {
   adaptation_results: { href: '#experiment-adaptation', en: 'Online adaptation', zh: '在线适应实验' },
   poster: { href: '/assets/figures/spirit-poster-neurips2026.png', en: 'Research poster (PNG)', zh: '完整研究海报 PNG' },
   slides: { href: '/assets/slides/SPIRIT-NeurIPS2026.pdf?v=0f0e927df69d', en: 'Slides (PDF)', zh: '幻灯片 PDF' },
-  paper: { href: '/assets/papers/NeurIPS2026_SPIRIT_CameraReady.pdf', en: 'SPIRIT paper (PDF)', zh: 'SPIRIT 论文 PDF' },
+  paper: { href: 'https://arxiv.org/pdf/2612.08211', en: 'SPIRIT paper (PDF)', zh: 'SPIRIT 论文 PDF' },
   contact: { href: '#contact', en: 'Get in touch', zh: '联系方式' },
   measurement: {
-    href: '/assets/papers/NeurIPS2026_SPIRIT_CameraReady.pdf#page=24',
+    href: 'https://arxiv.org/pdf/2612.08211#page=24',
     en: 'Measurement context', zh: '实验口径'
   }
 };
