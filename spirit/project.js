@@ -55,8 +55,11 @@ function revealProjectTarget() {
   let scrollTarget = target;
   if (target === topic?.panel) scrollTarget = target.firstElementChild || target;
   else if (target === experiment) scrollTarget = resultsStart;
-  else if (target === chartView && !experiment) {
-    scrollTarget = target.closest("[data-chart-views]")?.querySelector(".chart-view-controls") || target;
+  else if (target === chartView) {
+    // A request-range link opens the plot with its legend and range selector.
+    scrollTarget = experiment
+      ? target.closest(".result-plot") || target
+      : target.closest("[data-chart-views]")?.querySelector(".chart-view-controls") || target;
   }
   requestAnimationFrame(() => scrollTarget.scrollIntoView({ block: "start", behavior: "instant" }));
 }
