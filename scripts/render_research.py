@@ -91,13 +91,14 @@ def motivation_frontier():
     X,Y,body=axes(.295,.615,14,28,[(v,f'{v:.1f}') for v in [.3,.4,.5,.6]],[(v,str(v)) for v in [15,20,25]])
     area=[(X(r),Y(quantile(groups[r],.25))) for r in ratios]+[(X(r),Y(quantile(groups[r],.75))) for r in reversed(ratios)]
     body+=path(area,'plot-iqr',True)
-    for ratio,acceptance,throughput in configs:
-        body+=circle(X(ratio),Y(throughput),2.2,'plot-cloud')
+    for ratio, _, throughput in configs:
+        radius, style = (3.2, 'fixed-ratio-point') if ratio == 0.5 else (2.2, 'plot-cloud')
+        body += circle(X(ratio), Y(throughput), radius, style)
     body+=path(((X(r),Y(quantile(groups[r],.5))) for r in ratios),'plot-line neutral-line')
     body+=path(((X(r),Y(max(groups[r]))) for r in ratios))
     for r in ratios:body+=circle(X(r),Y(max(groups[r])),2.6,'plot-emphasis')
     return svg('ratio-frontier','Skip ratio structures the throughput landscape',
-               'All 504 configurations: 21 skip ratios and 24 layer patterns per ratio. The blue line is the best measured throughput at each ratio, the gray line is the median, and the shaded band is the middle 50% of configurations, not a confidence interval.',body)
+               'All 504 configurations: 21 skip ratios and 24 layer patterns per ratio. The highlighted column shows patterns that skip half the sublayers. The blue line is the best measured throughput at each ratio, the gray line is the median, and the shaded band is the middle 50% of configurations, not a confidence interval.',body)
 
 def ratio_schematic():
     body=line(30,177,420,177,'plot-axis')+text(424,181,'r','axis-label',anchor='start')
@@ -290,7 +291,10 @@ def batch_strip():
     return ''.join(f'<div><dt>Batch {r["size"]}</dt><dd>{r["speedup"]:.2f}×</dd></div>' for r in DATA['batch'])
 
 def build(*, standalone=False):
+    half_skip_scores = [score for ratio, _, score in DATA['motivation']['configurations'] if ratio == 0.5]
     substitutions={
+        'half_skip_count': str(len(half_skip_scores)),
+        'half_skip_range': f'{min(half_skip_scores):.2f}–{max(half_skip_scores):.2f}',
         'homepage_results_peaks': '' if standalone else (
             ROOT / 'scripts/research/homepage-results-peaks.html'
         ).read_text().rstrip(),

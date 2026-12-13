@@ -65,7 +65,10 @@
         <p class="plot-axis-caption">Skip ratio, <i>r</i></p>
         <div class="chart-legend"><span><i class="legend-line"></i>Best per ratio</span><span><i class="legend-line neutral"></i>Median</span><span><i class="legend-area"></i>Middle 50%</span></div>
       </div>
-      <figcaption class="problem-caption-notes"><p><span class="caption-label">Skip ratio</span>The skip ratio organizes the dominant consistency–speed trade-off.</p><p><span class="caption-label">Layer pattern</span>At each ratio, different attention/MLP patterns still produce different throughput.</p><p><span class="caption-label">Spread across configurations</span>The shaded band shows the middle 50% of measured configurations at each ratio.</p></figcaption>
+      <figcaption>
+        <p>The skip ratio sets the trade-off between draft speed and agreement.</p>
+        <p>The highlighted column compares {{half_skip_count}} ways to skip half the sublayers. Decode throughput spans <strong class="keep-together">{{half_skip_range}} tokens/s</strong>.</p>
+      </figcaption>
     </figure>
   </div>
   <p class="research-source problem-source"><strong>Configuration sweep</strong> LLaMA-2-13B · CNN/DM · FP16<br>21 skip ratios × 24 patterns, evaluated on the same 24 prompts per configuration. Decode time only.</p>

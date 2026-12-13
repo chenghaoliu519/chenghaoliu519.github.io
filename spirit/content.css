@@ -69,7 +69,6 @@
 .project-research .problem-plot .plot-axis-caption { font-size:11px; }
 .project-research .problem-plot .chart-legend { justify-content:center; gap:4px 12px; margin:7px 0 0; font-size:11px; }
 .project-research .problem-page .problem-evidence-card figcaption { margin:0; padding:2px 0 2px 18px; border:0; border-left:1px solid var(--rule); align-self:center; font-size:12px; line-height:1.65; }
-.project-research .problem-page .problem-caption-notes .caption-label { font-size:12px; }
 .project-research .problem-page .problem-source { grid-column:1/-1; margin:0; font-size:11px; line-height:1.65; }
 .project-research .problem-source strong { margin-right:7px; }
 

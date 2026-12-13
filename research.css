@@ -33,6 +33,7 @@
 .scatter-unit { font-size:.85em; }
 .scatter-leader { fill:none; stroke:var(--muted); stroke-width:1; }
 .plot-cloud { fill:var(--plot-cloud); opacity:.58; }
+.fixed-ratio-point { fill:var(--ink); }
 .plot-band { fill:var(--accent-soft); fill-opacity:.55; stroke:var(--accent); stroke-opacity:.6; stroke-width:1; stroke-dasharray:4 4; }
 .plot-line { fill:none; stroke:var(--accent); stroke-width:2.2; stroke-linejoin:round; stroke-linecap:round; }
 .neutral-line { stroke:var(--plot-neutral); }
@@ -139,7 +140,6 @@
 .problem-page .problem-evidence-card .plot-unit { margin-top:18px; }
 .problem-page .problem-evidence-card figcaption { margin-top:20px; padding-top:15px; border-top:1px solid var(--rule); line-height:1.85; }
 .problem-page .problem-evidence-card figcaption > p + p { margin-top:11px; }
-.problem-page .problem-caption-notes .caption-label { font-size:12px; font-weight:550; }
 .problem-page .problem-source { margin-top:16px; line-height:1.85; }
 
 .problem-page .research-implication { grid-template-columns:210px minmax(0,1fr); gap:22px; align-items:start; margin-top:24px; padding:24px; border:1px solid color-mix(in srgb,var(--accent) 22%,var(--rule)); border-radius:18px; background:color-mix(in srgb,var(--accent-soft) 25%,var(--paper)); }
@@ -181,7 +181,6 @@
   .problem-page .research-chart text { font-size:18px; }
   .problem-page .research-chart .plot-value { font-size:20px; }
   .problem-page .problem-evidence-card figcaption { font-size:13px; }
-  .problem-page .problem-caption-notes .caption-label { font-size:13px; }
   .problem-page .research-implication { padding:18px; border-radius:15px; }
 }
 @media (max-width:360px) {
