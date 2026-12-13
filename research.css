@@ -214,7 +214,6 @@
 .boundary-equation { color:var(--accent); margin:13px 0; font-size:20px; line-height:1.65; letter-spacing:-.3px; }
 .boundary-selection { margin-top:20px; } .boundary-selection strong { display:block; color:var(--accent); font-size:14px; line-height:1.6; }
 .boundary-selection span { display:block; margin-top:5px; font-size:12px; line-height:1.7; }
-.next-window .layer-slot:not(.skipped) { border-color:var(--accent); background:var(--accent); }
 .next-window > p:not(.diagram-label):not(.diagram-note) { margin:16px 0 0; font-size:13px; line-height:1.8; }
 .round-sequence { display:flex; flex-wrap:wrap; gap:13px; margin-top:18px; color:var(--ink); font-size:12px; }
 .round-sequence b { color:var(--accent); font-size:17px; font-weight:400; }
@@ -294,6 +293,8 @@
 .window-step-heading h6 { margin:4px 0 0; color:var(--ink); font-size:16px; line-height:1.4; letter-spacing:-.2px; font-weight:550; }
 .method-page .layer-slot { border-radius:3px; font-size:10px; }
 .method-page .layer-slot.skipped { color:var(--muted); border-color:var(--rule-strong); background:var(--surface); }
+.next-window .layer-slot.restored { border-color:var(--accent); background:var(--accent); }
+.next-window .layer-slot.newly-skipped { border-color:var(--accent); background:var(--accent-soft); color:var(--accent); }
 .method-page .layer-pipeline { gap:16px; }
 .method-page .boundary-equation { font-size:19px; }
 .method-page .boundary-selection { margin-top:18px; }
