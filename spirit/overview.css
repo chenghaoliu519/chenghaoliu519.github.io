@@ -469,6 +469,12 @@
  .ov-performance strong { font-size:66px; }
  .ov-contributions { gap:18px; }
 }
+@media (max-width:720px) {
+ .ov-contributions { grid-template-columns:1fr; gap:12px; padding:18px 24px; }
+ .ov-contributions article + article { border-top:1px solid var(--rule); padding-top:12px; }
+ .ov-contributions h4 { font-size:14px; margin:0 0 4px; }
+ .ov-contributions p { font-size:13px; line-height:1.6; }
+}
 @media (max-width:520px) {
  .overview-intro h2 { font-size:29px; letter-spacing:-.6px; }
  .ov-lead { font-size:14px; }
@@ -483,10 +489,7 @@
  .ov-performance strong { font-size:clamp(42px,12vw,56px); letter-spacing:-2px; }
  .ov-achievement h4 { margin:0 0 6px; font-size:14px; line-height:1.35; }
  .ov-achievement-copy { font-size:13px; line-height:1.55; }
- .ov-contributions { grid-template-columns:1fr; gap:12px; padding:16px; }
- .ov-contributions article + article { border-top:1px solid var(--rule); padding-top:12px; }
- .ov-contributions h4 { font-size:12px; margin:0 0 4px; }
- .ov-contributions p { font-size:11px; }
+ .ov-contributions { padding:16px; }
 }
 @media (max-width:360px) {
  .overview-intro h2 { font-size:27px; }
