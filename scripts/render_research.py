@@ -292,7 +292,9 @@ def batch_strip():
 
 def build(*, standalone=False):
     half_skip_scores = [score for ratio, _, score in DATA['motivation']['configurations'] if ratio == 0.5]
+    fp16_speedups = [row['speedup'] for row in DATA['fp16'] if row['method'] == 'SPIRIT']
     substitutions={
+        'fp16_speedup_range': f'{min(fp16_speedups):.2f}–{max(fp16_speedups):.2f}',
         'half_skip_count': str(len(half_skip_scores)),
         'half_skip_range': f'{min(half_skip_scores):.2f}–{max(half_skip_scores):.2f}',
         'homepage_results_peaks': '' if standalone else (
