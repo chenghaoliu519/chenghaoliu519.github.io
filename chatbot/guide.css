@@ -55,14 +55,24 @@
 .guide-dialog button:focus-visible, .guide-dialog a:focus-visible { outline-offset: 3px; }
 .guide-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 html.guide-is-open { overflow: hidden; }
-@media (max-width: 600px) {
-  .guide-dock { right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); }
-  .guide-launcher { padding: 2px; min-height: 58px; }
+@media (max-width: 1375px) {
+  .guide-launcher { padding: 2px; }
   .guide-launcher span { display: none; }
+}
+@media (max-width: 1199px) {
+  .guide-dock { right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); }
   .guide-minimize { position: absolute; right: -4px; top: -13px; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 5px; border-radius: 50%; }
   .guide-dock[data-minimized] { right: 0; }
   .guide-dock[data-minimized] .guide-launcher, .guide-dock[data-minimized] .guide-minimize { display: none; }
-  .guide-dock[data-minimized] .guide-restore { display: flex; align-items: center; justify-content: center; width: 24px; height: 48px; padding: 3px; border-right: 0; border-radius: 12px 0 0 12px; }
+  .guide-dock[data-minimized] .guide-restore {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    width: 32px; height: 52px; padding: 0; border-right: 0; border-radius: 12px 0 0 12px;
+  }
+  .guide-restore::before { content: ""; width: 100%; aspect-ratio: 1; background: url("../assets/mochi.svg") center / contain no-repeat; }
+  .guide-restore svg { width: 13px; height: 13px; }
+}
+@media (max-width: 600px) {
+  .guide-dock[data-minimized] .guide-restore { width: 24px; height: 48px; }
   .guide-dialog { inset: auto 12px max(12px, env(safe-area-inset-bottom)) 12px; width: auto; max-width: none; height: min(628px, calc(100dvh - 24px)); max-height: calc(100dvh - 24px); border-radius: 20px; }
   .guide-dialog:not(.has-conversation) { height: auto; }
   .guide-input { font-size: 16px; }
@@ -71,6 +81,6 @@ html.guide-is-open { overflow: hidden; }
   .guide-scroll { padding: 18px 16px 14px; }
   .guide-composer { padding: 10px 12px 12px; }
 }
-@media (max-width: 1250px) { body:has(.guide-dock:not([hidden])) .site-footer { padding-bottom: 90px; } }
+@media (max-width: 1199px) { body:has(.guide-dock:not([hidden], [data-minimized])) .site-footer { padding-bottom: 90px; } }
 @media (prefers-reduced-motion: reduce) { .guide-launcher { transition: none; } .guide-scroll { scroll-behavior: auto; } }
 @media print { .guide-dock, .guide-dialog { display: none !important; } }

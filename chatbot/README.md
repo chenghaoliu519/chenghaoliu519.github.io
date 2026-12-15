@@ -40,9 +40,8 @@ origin or place any secret in the client configuration.
   Answers have a copy control, with text selection as a fallback if clipboard
   access fails.
   On mobile, the welcome panel fits its content and expands for conversation.
-- On mobile, opening research details automatically minimizes the cat to a
-  small edge tab; closing details restores it. Explicit minimize/restore choices
-  take precedence for the current page visit, without losing the conversation.
+- On narrow screens, Mochi starts in the page margin. Readers can expand
+  or minimize the launcher during a visit without losing the conversation.
   The input grows to four lines before scrolling internally. New replies open
   at their beginning; readers who scroll back while waiting keep their position
   and can use the new-answer button to jump to the reply.

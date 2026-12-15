@@ -65,7 +65,7 @@ h2 { font-size: 28px; font-weight: 550; letter-spacing: -.65px; line-height: 1.2
 .publication-topline { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 26px; }
 .publication-topline > .eyebrow { font-size: 13px; font-weight: 500; letter-spacing: .1px; margin: 0; }
 .publication-feature { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 52px; align-items: center; }
-.publication-content { min-width: 0; }
+.publication-content { min-width: 0; container-type: inline-size; }
 .publication-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 14px; }
 .venue { font-size: 13px; font-weight: 600; color: var(--accent); white-space: nowrap; }
 .publication-status { color: var(--muted); font-size: 13px; white-space: nowrap; }
@@ -385,7 +385,9 @@ h4 { font-size: 16px; line-height: 1.5; font-weight: 600; letter-spacing: -.2px;
   .preview-flow li:not(:last-child)::before { top: 34px; right: -17px; }
   .preview-flow li > span { font-size: 12px; }
   .preview-feedback { width: 85%; }
-  .hero-links { gap: 20px; }
+  .hero .hero-links { justify-content: space-between; gap: 3px 8px; }
+  .hero-links .primary-link { gap: 3px; }
+  .hero-links .text-link span { margin-left: 2px; }
   .method-canvas { padding: 20px 15px; }
   .objective-equation { font-size: 21px; }
 }
@@ -566,6 +568,11 @@ h4 { font-size: 16px; line-height: 1.5; font-weight: 600; letter-spacing: -.2px;
 .experiment-summary > .experiment-note { max-width: 880px; color: var(--muted); font-size: 12px; line-height: 1.8; }
 .experiment-summary > .figure-disclosure { margin-top: 24px; }
 .resource-format { color: var(--muted); font-size: 10px; letter-spacing: .03em; }
+@container (max-width: 405px) {
+  .publication-links { justify-content: space-between; gap: 2px 9px; }
+  .publication-links .primary-link { gap: 3px; }
+  .publication-links .resource-format { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
 @media (max-width: 900px) {
   .research-panel > .motivation-evidence { grid-template-columns: minmax(0, 1fr); }
   .research-panel .motivation-copy { max-width: 78ch; }

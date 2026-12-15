@@ -22,18 +22,6 @@ let generation = 0;
 let cooldownUntil = 0;
 let unreadAnswer = null;
 
-// Keep reading space clear on small screens, while respecting an explicit choice.
-const mobileViewport = matchMedia('(max-width: 600px)');
-const researchDetails = document.querySelector('.paper-summary');
-let dockPreference = null;
-function syncDock() {
-  const minimized = dockPreference ?? (mobileViewport.matches && Boolean(researchDetails?.open));
-  dock.toggleAttribute('data-minimized', minimized);
-}
-researchDetails?.addEventListener('toggle', syncDock);
-mobileViewport.addEventListener('change', syncDock);
-syncDock();
-
 const copy = {
   subtitle: 'Chenghao’s research guide', greeting: 'A little guide. A closer look.',
   description: 'Hi, I’m Mochi. Ask me about Chenghao’s background, research, or the ideas behind SPIRIT.',
@@ -90,17 +78,17 @@ function open() {
 function close() { dialog.close(); }
 launcher.addEventListener('click', open);
 get('minimize').addEventListener('click', () => {
-  dockPreference = true; syncDock();
+  dock.setAttribute('data-minimized', '');
   get('restore').focus({ preventScroll: true });
 });
 get('restore').addEventListener('click', () => {
-  dockPreference = false; syncDock();
+  dock.removeAttribute('data-minimized');
   launcher.focus({ preventScroll: true });
 });
 get('close').addEventListener('click', close);
 dialog.addEventListener('close', () => {
   document.documentElement.classList.remove('guide-is-open');
-  const control = mobileViewport.matches && dock.hasAttribute('data-minimized') ? get('restore') : launcher;
+  const control = launcher.getClientRects().length ? launcher : get('restore');
   control.focus({ preventScroll: true });
 });
 dialog.addEventListener('click', event => {
