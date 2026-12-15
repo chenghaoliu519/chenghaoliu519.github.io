@@ -139,8 +139,19 @@
 .project-research .method-page :is(.calibration-detail,.search-stages,.reuse-rules) h4 { font-size:18px; font-weight:550; margin:5px 0 10px; }
 .project-research .method-page .stage-figure { min-width:0; }
 .project-research .stage-figure .chart-legend { margin:5px 0; }
-.project-research .stage-figure .proposal-pair { gap:8px; margin:5px 0 10px; }
-.project-research .stage-figure .layer-slot { height:22px; line-height:20px; }
+.project-research .stage-figure .proposal-pair {
+  grid-template-columns:minmax(0,1fr); gap:0; margin:5px 0 10px; padding:0 12px;
+  border:1px solid var(--rule); border-radius:12px; background:var(--paper);
+}
+.project-research .proposal-pair > div {
+  display:grid; grid-template-columns:auto minmax(0,1fr); align-items:baseline; gap:6px 8px;
+  padding:10px 0; border:0; border-radius:0; background:none;
+}
+.project-research .proposal-pair > div + div { border-top:1px solid var(--rule); }
+.project-research .proposal-pair .proposal-label { margin:0; justify-content:start; }
+.project-research .proposal-pair .diagram-note { grid-area:1/2; margin:0; text-align:right; }
+.project-research .proposal-pair .layer-strip { grid-column:1/-1; max-width:none; gap:4px; }
+.project-research .stage-figure .layer-slot { height:22px; font-size:11px; line-height:20px; }
 .project-research .method-page .algorithm-steps { margin:5px 0 0; }
 .project-research .method-page .search-stages .research-source { margin-top:10px; }
 
@@ -244,7 +255,6 @@
   .project-research .method-step-body .layer-pipeline { grid-area:auto; }
   .project-research .window-boundary .boundary-selection + .boundary-selection { margin-top:5px; }
   .project-research .method-page .search-stages > section { display:block; }
-  .project-research .stage-figure .proposal-pair { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .project-research .method-page .algorithm-steps { margin-top:14px; }
   .project-research .experiment-panel .result-study:not([hidden]), .project-research .experiment-panel .adaptation-checks:not([hidden]), .project-research .experiment-panel .serving-summary .batch-evidence { grid-template-columns:1fr; gap:13px; }
   .project-research .result-plot .research-chart { max-width:510px; }
