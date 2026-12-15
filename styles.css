@@ -300,6 +300,15 @@ h4 { font-size: 16px; line-height: 1.5; font-weight: 600; letter-spacing: -.2px;
   .method-header { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .objective { padding-left: 0; border-left: 0; }
 }
+@media screen and (min-width: 601px) and (max-width: 820px) {
+  .research-list { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .research-item + .research-item { padding-left: 0; border-left: 0; }
+  .research-item > div { display: grid; align-items: baseline; }
+  .research-item h3 { min-height: 0; margin-bottom: 0; }
+  .research-item p { max-width: none; }
+  .section-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .research-item > div, .timeline li, .experience { grid-template-columns: 175px minmax(0, 1fr); gap: 30px; }
+}
 @media (max-width: 700px) {
   .publication-feature { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .publication h3 { font-size: 28px; }
