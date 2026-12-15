@@ -305,6 +305,7 @@
   function present(index, fraction) {
     dispose();
     selected = index;
+    figure.toggleAttribute("data-snapshot", snapshot);
     duration = chapterDuration(index);
     const position = fraction * duration;
     renderChapter(fraction);

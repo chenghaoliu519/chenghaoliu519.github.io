@@ -235,6 +235,10 @@
 .film-scene .optimize-result .film-caption { margin:0; }
 #film-adapt[data-build] .optimize-result .film-caption,
 #film-adapt:not([data-build]) .optimize-result .profile-build { visibility:hidden; }
+@media screen {
+  .ov-film[data-snapshot] #film-adapt[data-build][aria-hidden="false"] .optimize-result { display:block; }
+  .ov-film[data-snapshot] #film-adapt[data-build][aria-hidden="false"] .optimize-result .film-caption { visibility:inherit; margin-bottom:12px; }
+}
 @media (max-width:660px) {
   .profile-build { grid-template-columns:minmax(0,.8fr) minmax(0,1fr); padding:8px 12px; gap:10px; }
   .build-signature { grid-template-columns:minmax(0,1fr); gap:1px; padding-inline-start:12px; }
