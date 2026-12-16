@@ -80,8 +80,9 @@ the full CV, private manuscripts, raw experimental records, research
 source code, phone numbers, and personal photographs. Do not copy private
 project archives or credentials into this repository.
 
-The author-provided NeurIPS 2026 camera-ready is published at
-`assets/papers/NeurIPS2026_SPIRIT_CameraReady.pdf`. The publication summary and project page link to the [arXiv PDF](https://arxiv.org/pdf/2612.08211).
+The publication summary and project page link to the [arXiv PDF](https://arxiv.org/pdf/2612.08211).
+The site does not host a separate copy of the paper. The research data retains
+the SHA-256 of the original camera-ready PDF for provenance.
 The three approved poster components are integrated into Problem, Method, and
 Experiments as responsive HTML and inline SVG. Readers see the measured
 motivation landscape, the control loops, and the experimental evidence directly.
