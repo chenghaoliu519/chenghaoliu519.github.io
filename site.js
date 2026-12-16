@@ -125,12 +125,18 @@ let navigationFrame = null;
 function updateActiveNavigation() {
   navigationFrame = null;
   const root = document.documentElement;
-  const activationLine = (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0) + 2;
+  const anchorTop = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
   const atBottom = window.scrollY > 0 && window.scrollY + window.innerHeight >= root.scrollHeight - 2;
-  let current = atBottom ? navigationItems[navigationItems.length - 1] : undefined;
-  if (!atBottom) {
+  let current;
+  if (atBottom) {
+    // On tall screens, several links can land at the same scroll limit.
+    // Honor the anchor only if its section hasn't passed the header.
+    current = navigationItems.find(({ link, section }) =>
+      link.hash === location.hash && section.getBoundingClientRect().top >= anchorTop - 1
+    ) || navigationItems[navigationItems.length - 1];
+  } else {
     for (const item of navigationItems) {
-      if (item.section.getBoundingClientRect().top <= activationLine) current = item;
+      if (item.section.getBoundingClientRect().top <= anchorTop + 2) current = item;
     }
   }
   for (const item of navigationItems) {
