@@ -28,7 +28,7 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <script src="theme.js?v=3efb3f2dd9f7"></script>
-    <link rel="stylesheet" href="styles.css?v=2646d2e86a4f">
+    <link rel="stylesheet" href="styles.css?v=38164c7595be">
     <link rel="stylesheet" href="theme.css?v=99513c42055d">
     <script src="site.js?v=5b36da7f0e32" defer></script>
     <link rel="stylesheet" href="chatbot/guide.css?v=e11a6c08d868">
@@ -560,12 +560,10 @@
         </div>
       </section>
 
-      <section id="background" class="section-grid page-shell" aria-labelledby="background-heading">
-        <div class="section-label">
-          <h2 id="background-heading">Background</h2>
-        </div>
-        <div class="section-body">
-          <h3 class="group-label">Education</h3>
+      <section id="background" class="background-section page-shell" aria-labelledby="background-heading">
+        <h2 id="background-heading" class="sr-only">Background</h2>
+        <div class="background-group">
+          <h3>Education</h3>
           <ol class="timeline">
             <li>
               <div class="timeline-date">2024 — Present</div>
@@ -590,7 +588,9 @@
               </div>
             </li>
           </ol>
-          <h3 class="group-label experience-label">Experience</h3>
+        </div>
+        <div class="background-group">
+          <h3>Experience</h3>
           <div class="experience">
             <div class="timeline-date">Jul — Dec 2021</div>
             <div>
