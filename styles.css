@@ -605,6 +605,13 @@ h4 { font-size: 16px; line-height: 1.5; font-weight: 600; letter-spacing: -.2px;
 .experiment-summary > .experiment-note { max-width: 880px; color: var(--muted); font-size: 12px; line-height: 1.8; }
 .experiment-summary > .figure-disclosure { margin-top: 24px; }
 .resource-format { color: var(--muted); font-size: 10px; letter-spacing: .03em; }
+/* Size the paper title to its text column while allowing natural wrapping. */
+@media screen and (min-width: 960px) {
+  .publication-content > h3 { font-size: clamp(24px, 5.5cqi, 28px); }
+}
+@media screen and (max-width: 600px) {
+  .publication-content > h3 { font-size: clamp(22px, 8cqi, 26px); }
+}
 @container (max-width: 405px) {
   .result-context { font-size: 13px; }
   .publication-links { justify-content: space-between; gap: 2px 9px; }
