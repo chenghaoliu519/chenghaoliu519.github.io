@@ -604,6 +604,18 @@ h4 { font-size: 16px; line-height: 1.5; font-weight: 600; letter-spacing: -.2px;
 .experiment-findings p { margin: 0; font-size: 14px; line-height: 1.85; }
 .experiment-summary > .experiment-note { max-width: 880px; color: var(--muted); font-size: 12px; line-height: 1.8; }
 .experiment-summary > .figure-disclosure { margin-top: 24px; }
+/* Align each adaptation finding with its evidence, including the shorter update chart. */
+@media screen and (min-width: 851px) {
+  .paper-summary .experiment-panel .adaptation-comparisons { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .paper-summary .adaptation-comparisons .result-study,
+  .paper-summary .experiment-panel .adaptation-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; align-items: center; }
+  .paper-summary .adaptation-comparisons .evidence-intro:last-child { margin-bottom: 0; }
+  .paper-summary .adaptation-comparisons .chart-legend { margin: 0; column-gap: clamp(10px, 1.4vw, 18px); }
+  .paper-summary .adaptation-comparisons .plot-unit { margin-top: 8px; }
+  .paper-summary #result-discovery .result-plot { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: center; }
+  .paper-summary #result-discovery .trace-option { grid-area: 1 / 2; margin: 0; }
+  .paper-summary #result-discovery :is(.plot-unit, .research-chart, .plot-axis-caption) { grid-column: 1 / -1; }
+}
 .resource-format { color: var(--muted); font-size: 10px; letter-spacing: .03em; }
 /* Size the paper title to its text column while allowing natural wrapping. */
 @media screen and (min-width: 960px) {
