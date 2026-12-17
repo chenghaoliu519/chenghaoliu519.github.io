@@ -28,7 +28,7 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <script src="theme.js?v=3efb3f2dd9f7"></script>
-    <link rel="stylesheet" href="styles.css?v=1fee927a364c">
+    <link rel="stylesheet" href="styles.css?v=51fdfb1af113">
     <link rel="stylesheet" href="theme.css?v=99513c42055d">
     <script src="site.js?v=9c3977242231" defer></script>
     <link rel="stylesheet" href="chatbot/guide.css?v=e11a6c08d868">
@@ -609,7 +609,13 @@
         </div>
         <div class="contact-actions">
           <a class="contact-email" href="mailto:liuchenghao97@gmail.com">liuchenghao97@gmail.com <span aria-hidden="true">↗</span></a>
-          <button id="copy-email" class="copy-button" type="button" hidden>Copy email address</button>
+          <button id="copy-email" class="copy-button" type="button" aria-label="Copy email address" hidden>
+            <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <rect x="7" y="7" width="11" height="11" rx="2"/>
+              <path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/>
+            </svg>
+            Copy
+          </button>
           <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>
         </div>
         </div>
