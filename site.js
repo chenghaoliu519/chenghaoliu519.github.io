@@ -48,6 +48,22 @@ if (researchTabs && researchViews.length) {
     panel.tabIndex = 0;
   }
 
+  // Reveal a clipped topic on user expansion, keeping the collapse control in view.
+  detailsSummary?.addEventListener("click", () => {
+    if (researchDetails.open) return;
+    requestAnimationFrame(() => {
+      if (!researchDetails.open) return;
+      const heading = researchDetails.querySelector(".research-panel:not([hidden]) .research-section-header");
+      if (!heading || heading.getBoundingClientRect().bottom <= window.innerHeight) return;
+
+      const intro = heading.closest(".problem-overview") || heading;
+      const distance = intro.getBoundingClientRect().bottom - window.innerHeight + 24;
+      const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      const room = detailsSummary.getBoundingClientRect().top - inset;
+      if (room > 0) window.scrollBy({ top: Math.min(distance, room) });
+    });
+  });
+
   function selectResearchView(view, { focus = false, scroll = false } = {}) {
     for (const item of researchViews) {
       const active = item === view;
