@@ -26,6 +26,15 @@
 .research-chart text { font-family:inherit; font-size:13px; fill:var(--muted); font-variant-numeric:tabular-nums; }
 .research-chart .plot-value { fill:var(--ink); font-size:15px; font-weight:550; }
 .research-chart .schematic-note { font-size:13px; }
+/* Keep labels near 12px as a 440-unit SVG shrinks into a narrow homepage column. */
+@media screen and (min-width:851px) {
+  .paper-summary :is(.problem-evidence-card, .search-stages > section,
+                     .experiment-comparisons > figure, .adaptation-comparisons .result-plot,
+                     .reuse-chart) { container-type:inline-size; }
+  .paper-summary .research-chart { --chart-label:max(13px, 29.5px - 4cqi); }
+  .paper-summary .research-chart text { font-size:var(--chart-label); }
+  .paper-summary .research-chart .plot-value { font-size:calc(var(--chart-label) + 2px); }
+}
 .research-chart .accent-value, .native-research .accent-value { fill:var(--accent); color:var(--accent); }
 .research-chart .teal-value, .native-research .teal-value { fill:var(--research-teal); color:var(--research-teal); }
 .plot-grid { stroke:var(--rule); stroke-width:1; }
@@ -594,6 +603,9 @@
   .experiment-panel .inline-gain { font-size:32px; }
   .experiment-panel .research-chart text { font-size:21px; }
   .experiment-panel .research-chart .plot-value { font-size:23px; }
+  /* Separate paired values on small phones without shrinking the numbers. */
+  .paper-summary .reuse-chart .plot-value { transform:translateX(-4px); }
+  .paper-summary .reuse-chart .plot-value.teal-value { transform:translateX(4px); }
   .model-table-card { padding-right:12px; padding-left:12px; }
   .research-chart text { font-size:19px; } .research-chart .plot-value { font-size:21px; } .research-chart .schematic-note { font-size:16px; }
   .native-equation { font-size:23px; } .proposal-pair { grid-template-columns:minmax(0,1fr); } .proposal-pair .layer-strip { max-width:270px; gap:4px; }

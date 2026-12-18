@@ -100,13 +100,18 @@ def motivation_frontier():
     return svg('ratio-frontier','Skip ratio structures the throughput landscape',
                'All 504 configurations: 21 skip ratios and 24 layer patterns per ratio. The highlighted column shows patterns that skip half the sublayers. The blue line is the best measured throughput at each ratio, the gray line is the median, and the shaded band is the middle 50% of configurations, not a confidence interval.',body)
 
-def ratio_schematic():
+def ratio_schematic(*, standalone):
     body=line(30,177,420,177,'plot-axis')+text(424,181,'r','axis-label',anchor='start')
     body+=line(30,104,416,104,'leader-bound')
     for x,mean,upper,lower,role in [(54,143,121,163,'ruled'),(132,119,78,151,'rival'),(220,79,57,104,'leader'),(340,105,74,144,'rival'),(404,147,126,165,'ruled')]:
         body+=line(x,upper,x,lower,'confidence '+role)+line(x-6,upper,x+6,upper,'confidence '+role)+line(x-6,lower,x+6,lower,'confidence '+role)
         body+=circle(x,mean,4,'confidence-point '+role)
-    body+=text(416,94,'Leader’s lower bound','schematic-note teal-value',anchor='end')
+    if standalone:
+        body+=text(416,94,'Leader’s lower bound','schematic-note teal-value',anchor='end')
+    else:
+        # Keep the enlarged label between the confidence bars at x=220 and x=340.
+        body+=('<text x="280" y="72" class="schematic-note teal-value" text-anchor="middle">'
+               'Leader’s <tspan x="280" y="92">lower bound</tspan></text>')
     body+=line(220,187,340,187,'plot-line')+circle(280,187,5,'plot-hollow')
     body+=text(280,216,'Probe the wider gap’s midpoint','schematic-note')
     return svg('ratio-confidence','Confidence-guided ratio search, schematic',
@@ -203,7 +208,7 @@ def code_table():
         result+=f'<tr><th scope="row">{esc(row["model"])}</th><td><strong>{row["speedup"]:.2f}×</strong></td><td>{row["spirit_pass_at_1"]:.1%}</td></tr>'
     return result+'</tbody></table>'
 
-def cost():
+def cost(*, show_totals):
     components = ('update', 'draft', 'verify', 'other')
     left, width, height = 4, 432, 15
     row_height = 65
@@ -215,8 +220,12 @@ def cost():
         total = sum(row[key] for key in components)
         top = 34 + index * row_height
         label_y = top - 11
-        body += (f'<text x="{left}" y="{label_y}"><tspan class="plot-value">{esc(method)}</tspan>'
-                 f' <tspan dx="8">{total:.1f} {unit}</tspan></text>')
+        # The homepage compares shares. Its SVG description retains the differently normalized totals.
+        if show_totals:
+            body += (f'<text x="{left}" y="{label_y}"><tspan class="plot-value">{esc(method)}</tspan>'
+                     f' <tspan dx="8">{total:.1f} {unit}</tspan></text>')
+        else:
+            body += text(left, label_y, method, 'plot-value', anchor='start')
         body += text(left + width, label_y, f'{row["update_share"]:.1f}% update', 'plot-value', anchor='end')
         shares = []
         elapsed = 0
@@ -235,8 +244,8 @@ def cost():
     description = ('. '.join(descriptions) + '. Each bar is 100% of its method’s adaptation-window time. '
                    'Measured over 13 requests on LLaMA-2-13B with CNN/DM in FP16, using one seed. '
                    'SPIRIT window means are divided by six speculative steps. SWIFT uses window means.')
-    return svg('controller-cost', 'Controller update share and normalized total time',
-               description, body, height=row_height * len(DATA['cost']))
+    title = 'Controller update share and normalized total time' if show_totals else 'Controller update share of adaptation time'
+    return svg('controller-cost', title, description, body, height=row_height * len(DATA['cost']))
 
 
 def reuse():
@@ -303,8 +312,8 @@ def build(*, standalone=False):
         'standalone_views': ' data-chart-views' if standalone else '',
         'pooled_speedup': f"{DATA['sustained']['pooled'][-1]:.2f}",
         'motivation_scatter':motivation_scatter(),'motivation_frontier':motivation_frontier(),
-        'ratio_schematic':ratio_schematic(),'fp16_tables':fp16_tables(),'specbench':specbench(),
-        'discovery':discovery(),'ablation_table':ablation_table(),'cost':cost(),'reuse':reuse(),
+        'ratio_schematic':ratio_schematic(standalone=standalone),'fp16_tables':fp16_tables(),'specbench':specbench(),
+        'discovery':discovery(),'ablation_table':ablation_table(),'cost':cost(show_totals=standalone),'reuse':reuse(),
         'architecture_table':architecture_table(),'code_table':code_table(),
         'sustained_full':sustained(),'sustained_early':sustained(True),'precision':precision(),'batch_strip':batch_strip()
     }
