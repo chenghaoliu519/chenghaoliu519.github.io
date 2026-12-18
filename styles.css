@@ -260,7 +260,6 @@ h4 { font-size: 16px; line-height: 1.5; font-weight: 600; letter-spacing: -.2px;
   .research-item > div { display: contents; }
   .research-item h3 { min-height: 0; max-width: none; margin-bottom: 0; font-size: clamp(18px, 1.85vw, 19px); }
   .research-item p { max-width: none; }
-  .section-intro, .research-item p { text-wrap: balance; }
 }
 @media (max-width: 1050px) {
   .hero .hero-body, .publication-feature { gap: 32px; }
@@ -314,6 +313,9 @@ h4 { font-size: 16px; line-height: 1.5; font-weight: 600; letter-spacing: -.2px;
   .section-heading-row { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .section-intro { max-width: 600px; }
 }
+@media screen and (min-width: 430px) {
+  .section-intro, .research-item p { text-wrap: balance; }
+}
 @media screen and (min-width: 601px) and (max-width: 959.98px) {
   .research-list { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .research-item + .research-item { padding-left: 0; border-left: 0; }
@@ -323,7 +325,6 @@ h4 { font-size: 16px; line-height: 1.5; font-weight: 600; letter-spacing: -.2px;
 }
 @media screen and (min-width: 821px) and (max-width: 959.98px) {
   .research-item h3 { font-size: 18px; }
-  .section-intro, .research-item p { text-wrap: balance; }
 }
 @media screen and (min-width: 601px) and (max-width: 820px) {
   .research-item > div, .background-group { grid-template-columns: 175px minmax(0, 1fr); gap: 30px; }
