@@ -114,8 +114,8 @@ export const facts = [
   {
     id: "materials", sourceIds: ["paper","poster","slides"],
     match: /\b(poster|slides?|presentation|materials?)\b|海报|幻灯|演示文稿|报告材料/i,
-    en: "The homepage provides the full paper as a PDF, the complete research poster as a PNG image, and the presentation slides as a PDF next to the SPIRIT summary. Research details integrate motivation measurements, method diagrams, and experimental result plots directly into the Problem, Method, and Experiments sections.",
-    zh: "主页 SPIRIT 简介旁提供完整论文 PDF、研究海报 PNG 和幻灯片 PDF。Research details 的 Problem、Method、Experiments 中直接呈现动机实测图、方法流程和实验结果图表。"
+    en: "The homepage provides the full paper as a PDF, the complete research poster as a PNG image, and the presentation slides as a PDF next to the SPIRIT summary. Open SPIRIT details to see the measurements, method diagrams, and results in the Problem, Method, and Experiments tabs.",
+    zh: "主页 SPIRIT 简介旁提供完整论文 PDF、研究海报 PNG 和幻灯片 PDF。展开 SPIRIT details，可在 Problem、Method 和 Experiments 中查看动机实测图、方法流程和实验结果图表。"
   },
   {
     id: "slide_download", sourceIds: ["slides"],

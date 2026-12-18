@@ -144,7 +144,7 @@ venue and status remain visible independently.
 The introduction stays left-aligned. The publication pairs its title and short
 description with a compact conceptual diagram on desktop, stacking them on
 mobile. The header contains navigation only; the publication omits the author
-row. Research details contain Problem, Method, and Experiments as mutually exclusive,
+row. The `SPIRIT details` section contains Problem, Method, and Experiments as mutually exclusive,
 keyboard-accessible tabs. They start closed on entry, reload, stale research
 fragments, and back/forward restoration. Tab changes do not alter the URL.
 Profile reuse stays inside Method. The introduction, top-level publication
