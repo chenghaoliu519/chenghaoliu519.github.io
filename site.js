@@ -54,10 +54,13 @@ if (researchTabs && researchViews.length) {
     requestAnimationFrame(() => {
       if (!researchDetails.open) return;
       const heading = researchDetails.querySelector(".research-panel:not([hidden]) .research-section-header");
-      if (!heading || heading.getBoundingClientRect().bottom <= window.innerHeight) return;
+      if (!heading) return;
 
       const intro = heading.closest(".problem-overview") || heading;
-      const distance = intro.getBoundingClientRect().bottom - window.innerHeight + 24;
+      const bottom = intro.getBoundingClientRect().bottom;
+      if (bottom <= window.innerHeight) return;
+
+      const distance = bottom - window.innerHeight + 24;
       const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
       const room = detailsSummary.getBoundingClientRect().top - inset;
       if (room > 0) window.scrollBy({ top: Math.min(distance, room) });
