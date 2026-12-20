@@ -131,16 +131,49 @@ document.querySelector(".experiment-tabs")?.addEventListener("keydown", event =>
   if (tab) recordExperiment(tab, true);
 });
 
+const citation = document.getElementById("citation");
+const bibtex = document.getElementById("citation-bibtex");
+function revealCitation() {
+  if (!bibtex.open) return;
+  const { top, bottom } = citation.getBoundingClientRect();
+  const navBottom = document.querySelector(".project-navigation").getBoundingClientRect().bottom;
+  // On short screens keep the heading and actions below the sticky navigation.
+  const distance = Math.min(bottom - window.innerHeight, top - navBottom - 12);
+  if (distance > 0) window.scrollBy({ top: distance, behavior: "instant" });
+}
+bibtex.querySelector("summary").addEventListener("click", () => {
+  if (!bibtex.open) requestAnimationFrame(revealCitation);
+});
+
 const copyCitation = document.getElementById("copy-citation");
 const citationStatus = document.getElementById("citation-status");
 if (copyCitation && navigator.clipboard && window.isSecureContext) {
   copyCitation.hidden = false;
+  const copyLabel = copyCitation.textContent;
+  let resetTimer;
+  function resetCopy() {
+    clearTimeout(resetTimer);
+    copyCitation.textContent = copyLabel;
+    copyCitation.style.minWidth = "";
+    citationStatus.textContent = "";
+    citationStatus.classList.add("sr-only");
+  }
+  bibtex.addEventListener("toggle", () => {
+    if (!bibtex.open) resetCopy();
+  });
   copyCitation.addEventListener("click", async () => {
+    resetCopy();
     try {
       await navigator.clipboard.writeText(document.getElementById("citation-text").textContent);
+      if (!bibtex.open) return;
+      copyCitation.style.minWidth = copyCitation.getBoundingClientRect().width + "px";
+      copyCitation.textContent = "Copied";
       citationStatus.textContent = "BibTeX copied.";
+      resetTimer = setTimeout(resetCopy, 1850);
     } catch {
-      citationStatus.textContent = "Select the citation above to copy it, or download the BibTeX file.";
+      citationStatus.classList.remove("sr-only");
+      citationStatus.textContent = "Select the text below or download the BibTeX file.";
+      revealCitation();
     }
   });
 }

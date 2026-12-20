@@ -463,6 +463,13 @@ def build_overview():
     return rendered
 
 
+def build_citation():
+    """Wrap whole fields for narrow screens without changing the copied text."""
+    source = (ROOT / 'spirit/spirit.bib').read_text().strip()
+    fields = re.split(r'(?<=\n)(?=  \w+\s*=|\})', source)
+    return ''.join(f'<span>{esc(field)}</span>' for field in fields)
+
+
 def build_project():
     """Reuse the same research panels in a standalone paper wrapper."""
     panels=build(standalone=True)
@@ -470,7 +477,7 @@ def build_project():
     replacements={
         'research_panels':panels,
         'overview':build_overview(),
-        'citation':esc((ROOT/'spirit/spirit.bib').read_text().strip()),
+        'citation':build_citation(),
     }
     assets={
         'theme_js_hash':'theme.js','styles_hash':'styles.css',
