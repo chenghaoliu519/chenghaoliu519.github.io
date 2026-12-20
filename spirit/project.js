@@ -61,7 +61,18 @@ function revealProjectTarget() {
       ? target.closest(".result-plot") || target
       : target.closest("[data-chart-views]")?.querySelector(".chart-view-controls") || target;
   }
-  requestAnimationFrame(() => scrollTarget.scrollIntoView({ block: "start", behavior: "instant" }));
+  requestAnimationFrame(() => {
+    // Include the stacked summary when the entire chart still fits below the navigation.
+    if (scrollTarget.matches(".stream-evidence .result-plot")) {
+      const card = scrollTarget.closest(".stream-evidence");
+      const summary = card.querySelector(".result-finding");
+      const stacked = summary.getBoundingClientRect().bottom <= scrollTarget.getBoundingClientRect().top;
+      const inset = parseFloat(getComputedStyle(card).scrollMarginTop);
+      const height = target.getBoundingClientRect().bottom - card.getBoundingClientRect().top;
+      if (stacked && height + inset <= window.innerHeight) scrollTarget = card;
+    }
+    scrollTarget.scrollIntoView({ block: "start", behavior: "instant" });
+  });
 }
 if (topicTabs && topics.length) {
   topicTabs.setAttribute("role", "tablist");
