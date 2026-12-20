@@ -56,10 +56,10 @@ function revealProjectTarget() {
   if (target === topic?.panel) scrollTarget = target.firstElementChild || target;
   else if (target === experiment) scrollTarget = resultsStart;
   else if (target === chartView) {
-    // A request-range link opens the plot with its legend and range selector.
-    scrollTarget = experiment
-      ? target.closest(".result-plot") || target
-      : target.closest("[data-chart-views]")?.querySelector(".chart-view-controls") || target;
+    // Keep the view selector in sight. NF4 range links also include the plot legend.
+    scrollTarget = target.closest(".result-plot")
+      || target.closest("[data-chart-views]")?.querySelector(".chart-view-controls")
+      || target;
   }
   requestAnimationFrame(() => {
     // Include the stacked summary when the entire chart still fits below the navigation.
