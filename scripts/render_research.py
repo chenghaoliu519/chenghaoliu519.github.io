@@ -262,27 +262,65 @@ def reuse():
     return svg('reuse-results','Profile reuse under recurring workload shifts',
                '600-request FP16 streams with a task change every 100 requests. Speedup over AR. '+'; '.join(descriptions),body)
 
-def sustained(early=False):
+EARLY_REQUESTS = 50
+
+def stream_summary(standalone):
+    """Use the selected range on the homepage and the full stream on the project page."""
+    values = DATA['sustained']
+    budget = values['search_budget']
+    pooled = values['pooled']
+    peak = max(run[-1] for run in values['runs'].values())
+
+    def ranges(full, early):
+        if standalone:
+            return full
+        return (f'<span class="stream-values"><span>{full}</span>'
+                f'<span>{early}</span></span>')
+
+    return {
+        'stream_label': ranges('1,000-request stream', f'First {EARLY_REQUESTS} requests'),
+        'stream_gain': ranges(f'{pooled[-1]:.2f}×', f'{pooled[EARLY_REQUESTS-1]:.2f}×'),
+        'stream_explanation': ranges(
+            'Cumulative throughput stays above AR in all eight runs as later requests amortize the initial search. '
+            'The pooled estimate uses each method’s token and time totals across runs. '
+            f'The best individual run reaches {peak:.2f}x.',
+            'Cumulative throughput stays above AR in all eight runs during search. '
+            'As SPIRIT reuses the tuned draft, pooled speedup rises from '
+            f'{pooled[budget-1]:.2f}× at request {budget} to {pooled[EARLY_REQUESTS-1]:.2f}× at request {EARLY_REQUESTS}.'),
+    }
+
+def sustained(early=False, *, standalone=False):
     values=DATA['sustained']
-    n=50 if early else 1000
-    X,Y,body=axes(1,n,.95,2.82,[(v,str(v)) for v in ([1,25,50] if early else [1,250,500,750,1000])],[(v,f'{v:.1f}') for v in [1,1.5,2,2.5]])
+    n=EARLY_REQUESTS if early else len(values["pooled"])
+    budget=values["search_budget"]
+    X,Y,body=axes(1,n,.95,2.82,[(v,str(v)) for v in ([1,n//2,n] if early else [1,250,500,750,n])],[(v,f'{v:.1f}') for v in [1,1.5,2,2.5]])
     if early:
-        body=f'<rect x="{X(1):.2f}" y="20" width="{X(20)-X(1):.2f}" height="198" class="search-region"/><rect x="{X(20):.2f}" y="20" width="{X(50)-X(20):.2f}" height="198" class="reuse-region"/>'+body
-        body+=line(X(20),20,X(20),218,'phase-boundary')
-        body+=text(X(10),42,'Search','schematic-note accent-value')+text(X(35),42,'Reuse','schematic-note teal-value')
+        body=f'<rect x="{X(1):.2f}" y="20" width="{X(budget)-X(1):.2f}" height="198" class="search-region"/><rect x="{X(budget):.2f}" y="20" width="{X(n)-X(budget):.2f}" height="198" class="reuse-region"/>'+body
+        body+=line(X(budget),20,X(budget),218,'phase-boundary')
+        body+=text(X(budget/2),42,'Search','schematic-note accent-value')+text(X((budget+n)/2),42,'Reuse','schematic-note teal-value')
     body+=line(45,Y(1),421,Y(1),'ar-reference')
     for series in values['runs'].values():
         body+=path(((X(i+1),Y(value)) for i,value in enumerate(series[:n])),'run-line')
     body+=path(((X(i+1),Y(value)) for i,value in enumerate(values['pooled'][:n])),'plot-line pooled-line')
+    peak = max(run[-1] for run in values['runs'].values())
+    description = f"Full-stream speedup is {values['pooled'][-1]:.2f}× pooled and {peak:.2f}× for the best run. "
     if early:
-        value=values['pooled'][19]
-        body+=circle(X(20),Y(value),4,'plot-emphasis')
-        body+=text(X(20)+10,Y(value)+23,f'{value:.2f}×','plot-value accent-value',anchor='start')
+        value=values['pooled'][budget-1]
+        body+=circle(X(budget),Y(value),4,'plot-emphasis')
+        body+=text(X(budget)+10,Y(value)+23,f'{value:.2f}×','plot-value accent-value',anchor='start')
+        if standalone:
+            description += 'Search and reuse phases in the first 50 requests.'
+        else:
+            endpoint = values['pooled'][n-1]
+            body += circle(X(n), Y(endpoint), 4, 'plot-emphasis')
+            body += text(X(n)-6, round(Y(endpoint))-13, f'{endpoint:.2f}×', 'plot-value accent-value', anchor='end')
+            description = (f'Pooled speedup is {value:.2f}× after {budget} search requests '
+                           f'and {endpoint:.2f}× after {n} requests including reuse.')
     else:
-        body+=circle(X(1000),Y(values['pooled'][-1]),4,'plot-emphasis')
+        body+=circle(X(n),Y(values['pooled'][-1]),4,'plot-emphasis')
         body+=text(416,43,f"{values['pooled'][-1]:.2f}× pooled",'plot-value accent-value',anchor='end')
     return svg('sustained-'+('early' if early else 'full'),'Cumulative decode speedup, '+('first 50 requests' if early else '1,000 requests'),
-               'Eight runs with distinct controller seeds, each starting from an empty controller on the same ordered 1,000-request TinyStories stream. LLaMA-2-13B uses fused NF4 self-drafts with full FP16 verification. Gray lines show individual runs; the blue curve uses each method’s token and time totals pooled across runs. Cumulative throughput stays above AR throughout adaptation in all eight runs. Full-stream speedup is 2.46× pooled and 2.48× for the best run. '+('Search and reuse phases in the first 50 requests.' if early else ''),body)
+               'Eight runs with distinct controller seeds, each starting from an empty controller on the same ordered 1,000-request TinyStories stream. LLaMA-2-13B uses fused NF4 self-drafts with full FP16 verification. Gray lines show individual runs; the blue curve uses each method’s token and time totals pooled across runs. Cumulative throughput stays above AR throughout adaptation in all eight runs. '+description,body)
 
 def precision():
     row=next(r for r in DATA['precision'] if r['task']=='Overall')
@@ -310,12 +348,13 @@ def build(*, standalone=False):
             ROOT / 'scripts/research/homepage-results-peaks.html'
         ).read_text().rstrip(),
         'standalone_views': ' data-chart-views' if standalone else '',
+        **stream_summary(standalone),
         'pooled_speedup': f"{DATA['sustained']['pooled'][-1]:.2f}",
         'motivation_scatter':motivation_scatter(),'motivation_frontier':motivation_frontier(),
         'ratio_schematic':ratio_schematic(standalone=standalone),'fp16_tables':fp16_tables(),'specbench':specbench(),
         'discovery':discovery(),'ablation_table':ablation_table(),'cost':cost(show_totals=standalone),'reuse':reuse(),
         'architecture_table':architecture_table(),'code_table':code_table(),
-        'sustained_full':sustained(),'sustained_early':sustained(True),'precision':precision(),'batch_strip':batch_strip()
+        'sustained_full':sustained(),'sustained_early':sustained(True, standalone=standalone),'precision':precision(),'batch_strip':batch_strip()
     }
     panels=[]
     for name in ['problem','method','experiments']:

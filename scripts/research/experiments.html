@@ -74,8 +74,8 @@
 <header class="evidence-heading experiment-page-heading"><div><p class="method-eyebrow">Sustained NF4 acceleration</p><h5 id="sustained-heading">Speedups persist across 1,000 requests.</h5></div><p>The stream measures performance over time. A separate paired comparison isolates the effect of changing draft precision.</p></header>
 <figure class="evidence-figure result-card result-study experiment-feature stream-evidence" aria-labelledby="stream-heading">
 <div class="experiment-feature-summary result-finding">
-          <div class="experiment-evidence-label"><span class="experiment-section-number" aria-hidden="true">01</span><p class="method-eyebrow">1,000-request stream</p></div><h6 id="stream-heading"><span class="inline-gain">{{pooled_speedup}}×</span> pooled decode speedup.</h6>
-<p class="evidence-intro">Cumulative throughput stays above AR in all eight runs as later requests amortize the initial search. The pooled estimate uses each method’s token and time totals across runs. The best individual run reaches 2.48x.</p></div>
+          <div class="experiment-evidence-label"><span class="experiment-section-number" aria-hidden="true">01</span><p class="method-eyebrow">{{stream_label}}</p></div><h6 id="stream-heading"><span class="inline-gain">{{stream_gain}}</span> pooled decode speedup.</h6>
+<p class="evidence-intro">{{stream_explanation}}</p></div>
 <div class="experiment-feature-chart result-plot"><div class="chart-legend"><span><i class="legend-line"></i>Pooled throughput</span><span><i class="legend-line runs"></i>Eight runs</span></div>
           <div class="chart-views" data-chart-views>
             <div class="chart-view-controls" role="group" aria-label="Request range" hidden><button type="button" data-chart-select="full" aria-controls="stream-full" aria-pressed="true">1–1,000 requests</button><button type="button" data-chart-select="early" aria-controls="stream-early" aria-pressed="false">First 50</button></div>

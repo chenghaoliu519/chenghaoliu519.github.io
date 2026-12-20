@@ -652,6 +652,15 @@
 .experiment-feature > figcaption { grid-column:1 / -1; }
 .experiment-panel .experiment-feature > .caption-notes { display:grid; grid-template-columns:1fr 1.25fr 1fr; gap:18px 24px; margin-top:0; padding:19px 20px; }
 .experiment-feature > .caption-notes > p + p { margin-top:0; }
+/* Reserve both summaries' space so changing the range never moves the buttons. */
+.stream-values > :last-child { display:none; }
+@media screen {
+  .stream-evidence:has(.chart-view-controls:not([hidden])) .stream-values { display:grid; }
+  .stream-evidence:has(.chart-view-controls:not([hidden])) .stream-values > span { display:block; grid-area:1 / 1; }
+  .stream-values > :last-child { visibility:hidden; }
+  .stream-evidence:has([data-chart-select="early"][aria-pressed="true"]) .stream-values > :first-child { visibility:hidden; }
+  .stream-evidence:has([data-chart-select="early"][aria-pressed="true"]) .stream-values > :last-child { visibility:visible; }
+}
 /* Keep the NF4 range switch beside the plot title and legend on wide homepages. */
 @media screen and (min-width:960px) {
   .paper-summary .stream-evidence:has(.chart-view-controls:not([hidden])) {
