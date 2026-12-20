@@ -145,8 +145,12 @@ The introduction stays left-aligned. The publication pairs its title and short
 description with a compact conceptual diagram on desktop, stacking them on
 mobile. The header contains navigation only; the publication omits the author
 row. The `SPIRIT details` section contains Problem, Method, and Experiments as mutually exclusive,
-keyboard-accessible tabs. They start closed on entry, reload, stale research
-fragments, and back/forward restoration. Tab changes do not alter the URL.
+keyboard-accessible tabs. The homepage opens with details collapsed by default.
+Links such as `/#spirit-method`, `/#spirit-experiments`, and `/#experiment-nf4`
+open the requested topic or study. Clicking a tab adds a browser history entry.
+Arrow keys, Home, End, and Space update the current entry. Closing the details
+clears the detail fragment. Load `site.js` after `research.js` so study selection
+is ready when the homepage restores a shared link.
 Profile reuse stays inside Method. The introduction, top-level publication
 preview, Paper / Poster / Slides PDF links, and the two 2.48x headlines remain.
 

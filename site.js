@@ -67,36 +67,66 @@ if (researchTabs && researchViews.length) {
     });
   });
 
-  function selectResearchView(view, { focus = false, scroll = false } = {}) {
+  const studyTabs = researchDetails.querySelector(".experiment-tabs");
+  let restoringStudy = false;
+
+  function recordTab(tab, replace = false) {
+    if (tab && tab.hash !== location.hash) {
+      history[replace ? "replaceState" : "pushState"](history.state, "", tab.hash);
+    }
+  }
+
+  function selectResearchView(view) {
     for (const item of researchViews) {
       const active = item === view;
       item.panel.hidden = !active;
       item.tab.setAttribute("aria-selected", String(active));
       item.tab.tabIndex = active ? 0 : -1;
     }
-    if (focus) view.tab.focus({ preventScroll: true });
-    if (scroll) view.panel.scrollIntoView({ block: "start", behavior: "instant" });
+  }
+
+  function linkedTarget() {
+    try {
+      return document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    } catch { return null; }
   }
 
   function revealLinkedResearchView() {
-    let target;
-    try {
-      target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    } catch { return; }
-    const view = researchViews.find(({ panel }) => panel === target || panel.contains(target));
+    const target = linkedTarget();
+    const view = researchViews.find(({ panel }) => panel.contains(target));
     if (!view) return;
     selectResearchView(view);
     for (let details = target.closest("details"); details; details = details.parentElement?.closest("details")) {
       details.open = true;
     }
-    requestAnimationFrame(() => target.scrollIntoView({ block: "start", behavior: "instant" }));
+
+    // Let research.js select the study, without recording a second history entry.
+    const study = target.closest(".experiment-panel");
+    if (study || (target === view.panel && target.contains(studyTabs))) {
+      const tab = study ? studyTabs.querySelector('a[href="#' + study.id + '"]') : studyTabs.querySelector("a");
+      if (tab && tab.getAttribute("aria-selected") !== "true") {
+        restoringStudy = true;
+        tab.click();
+        restoringStudy = false;
+      }
+    }
+    // Native smooth scrolling to the panel can run past the study selector.
+    const destination = target === study ? studyTabs : target;
+    if (target === study) document.documentElement.style.scrollBehavior = "auto";
+    requestAnimationFrame(() => {
+      if (target === study) document.documentElement.style.removeProperty("scroll-behavior");
+      if (researchDetails.open && linkedTarget() === target) {
+        destination.scrollIntoView({ block: "start", behavior: "instant" });
+      }
+    });
   }
 
   for (const [index, view] of researchViews.entries()) {
     view.tab.addEventListener("click", (event) => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      selectResearchView(view, { scroll: true });
+      recordTab(view.tab);
+      revealLinkedResearchView();
     });
     view.tab.addEventListener("keydown", (event) => {
       let next;
@@ -107,31 +137,46 @@ if (researchTabs && researchViews.length) {
       else if (event.key === " ") next = index;
       else return;
       event.preventDefault();
-      selectResearchView(researchViews[next], { focus: true, scroll: true });
+      const tab = researchViews[next].tab;
+      recordTab(tab, true);
+      revealLinkedResearchView();
+      tab.focus({ preventScroll: true });
     });
   }
 
-  // Start collapsed, including restored pages and URLs left by older tab navigation.
-  function resetResearchDetails() {
-    let target;
-    try {
-      target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    } catch { /* An unrelated or malformed fragment must not affect the default. */ }
-    if (target && researchDetails?.contains(target)) {
+  // The shared study tabs handle selection before these events bubble.
+  studyTabs?.addEventListener("click", (event) => {
+    if (!restoringStudy && event.defaultPrevented) recordTab(event.target.closest("a"));
+  });
+  studyTabs?.addEventListener("keydown", (event) => {
+    if (event.defaultPrevented) recordTab(studyTabs.querySelector('[aria-selected="true"]'), true);
+  });
+
+  // Both close controls must leave a URL that reloads with the preview collapsed.
+  researchDetails.addEventListener("toggle", () => {
+    if (!researchDetails.open && researchDetails.contains(linkedTarget())) {
       history.replaceState(history.state, "", location.pathname + location.search);
     }
-    if (researchDetails) {
-      researchDetails.open = false;
-      for (const details of researchDetails.querySelectorAll("details")) details.open = false;
-    }
+  });
+
+  function resetResearchDetails() {
+    researchDetails.open = false;
+    for (const details of researchDetails.querySelectorAll("details")) details.open = false;
     selectResearchView(researchViews[0]);
   }
 
   resetResearchDetails();
+  revealLinkedResearchView();
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) resetResearchDetails();
+    revealLinkedResearchView();
   });
-  window.addEventListener("hashchange", revealLinkedResearchView);
+  // History traversal starts native fragment scrolling before hashchange.
+  window.addEventListener("popstate", revealLinkedResearchView);
+  window.addEventListener("hashchange", () => {
+    if (!location.hash) resetResearchDetails();
+    else revealLinkedResearchView();
+  });
 }
 
 // Track native scrolling, including short final sections that cannot reach the
