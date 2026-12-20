@@ -652,6 +652,18 @@
 .experiment-feature > figcaption { grid-column:1 / -1; }
 .experiment-panel .experiment-feature > .caption-notes { display:grid; grid-template-columns:1fr 1.25fr 1fr; gap:18px 24px; margin-top:0; padding:19px 20px; }
 .experiment-feature > .caption-notes > p + p { margin-top:0; }
+/* Keep the NF4 range switch beside the plot title and legend on wide homepages. */
+@media screen and (min-width:960px) {
+  .paper-summary .stream-evidence:has(.chart-view-controls:not([hidden])) {
+    & .experiment-feature-summary { align-self:center; }
+    & .experiment-feature-chart { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 14px; align-items:center; }
+    & .chart-views, & [data-chart-view]:not([hidden]) { display:contents; }
+    & .plot-unit { grid-area:1 / 1; margin:0; color:var(--ink); font-weight:500; }
+    & .chart-legend { grid-area:2 / 1; margin:0; }
+    & .chart-view-controls { grid-area:1 / 2 / 3 / 3; margin:0; }
+    & .research-chart, & .plot-axis-caption { grid-column:1 / -1; }
+  }
+}
 .experiment-panel .precision-evidence { align-items:center; }
 .precision-evidence .experiment-feature-chart { align-self:center; width:100%; max-width:440px; justify-self:center; }
 .experiment-panel .precision-evidence > figcaption { display:flex; flex-wrap:wrap; gap:4px 24px; margin-top:0; }
