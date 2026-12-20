@@ -8,6 +8,7 @@
   const buttons = Array.from(figure.querySelectorAll("[data-chapter]"));
   const play = figure.querySelector(".film-play");
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const compact = window.matchMedia("(max-width: 560px)");
   const modeInputs = Array.from(figure.querySelectorAll('[name="overview-view"]'));
   const model = figure.querySelector("#model-flow");
   const modelBuildStart = .55;
@@ -39,6 +40,7 @@
   const topicNav = document.querySelector(".project-topic-tabs");
   let playback = supported && !motion.matches ? "waiting" : "paused";
   let inView = false;
+  let readingBelow = false;
   let printing = false;
   let selected = 0;
   let tracks = [];
@@ -339,9 +341,18 @@
     sync();
   }
 
+  // Mobile example chapters have different heights. Hold the clock as the
+  // reader scrolls past, so a chapter change cannot move the results below.
+  function pastExample() {
+    if (!example || !compact.matches) return false;
+    const { bottom, height } = figure.getBoundingClientRect();
+    return bottom <= Math.min(height, window.innerHeight) / 2;
+  }
+
   function sync() {
     const requested = playback === "playing";
-    const running = requested && inView && !printing && !document.hidden && !figure.closest(".research-panel").hidden;
+    readingBelow = requested && inView && pastExample();
+    const running = requested && inView && !readingBelow && !printing && !document.hidden && !figure.closest(".research-panel").hidden;
     tracks.forEach(track => {
       if (running && track.playState === "paused") track.play();
       if (!running && track.playState === "running") track.pause();
@@ -415,8 +426,12 @@
       sync();
     }).observe(figure);
   } else { inView = true; maybeAutoplay(); }
-  window.addEventListener("scroll", maybeAutoplay, {passive:true});
-  window.addEventListener("resize", maybeAutoplay);
+  function updateViewport() {
+    if (playback === "playing" && inView && readingBelow !== pastExample()) sync();
+    else maybeAutoplay();
+  }
+  window.addEventListener("scroll", updateViewport, {passive:true});
+  window.addEventListener("resize", updateViewport);
   new MutationObserver(sync).observe(figure.closest(".research-panel"), {attributes:true, attributeFilter:["hidden"]});
   document.addEventListener("visibilitychange", () => {
     maybeAutoplay();
