@@ -69,6 +69,10 @@ h2 { font-size: 28px; font-weight: 550; letter-spacing: -.65px; line-height: 1.2
 .venue:hover, .venue:focus-visible { text-decoration: underline; }
 .publication-status { color: var(--muted); font-size: 13px; white-space: nowrap; }
 .publication h3 { font-size: 28px; font-weight: 600; line-height: 1.3; letter-spacing: -.7px; margin-bottom: 18px; }
+.publication-content > h3 > a { display: block; text-decoration-line: none; }
+@media (hover: hover) {
+  .publication-content > h3 > a:hover { text-decoration-line: underline; }
+}
 .publication-description { max-width: 760px; font-size: 15px; line-height: 1.75; color: var(--muted); margin: 0; }
 .publication-result { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 7px; margin: 22px 0 0; color: var(--ink); font-size: 15px; line-height: 1.5; }
 .publication-result strong { font-size: 28px; font-weight: 600; letter-spacing: -.7px; margin-left: 3px; }
