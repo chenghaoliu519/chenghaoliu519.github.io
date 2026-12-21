@@ -477,7 +477,23 @@ h4 { font-size: 16px; line-height: 1.5; font-weight: 600; letter-spacing: -.2px;
   .contact-section h2 { font-size: 22pt; }
   .research-section, .contact-section { background: none; }
   a { color: black; }
-  .timeline li, .experience { break-inside: avoid; }
+  .publication-section:has(.paper-summary:not([open])) + .research-section { break-before: page; }
+  .research-section, .timeline li, .experience { break-inside: avoid; }
+}
+
+/* Keep the paper and diagram side by side when wide margins trigger the mobile layout. */
+@media print and (min-width: 600px) and (max-width: 700px) {
+  .publication-feature { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .method-preview { padding: 16px; }
+}
+
+@media print and (max-height: 960px) {
+  .research-section, .background-section, .contact-section { padding-block: 10px; }
+  .section-heading-row { gap: 10px; }
+  .research-list { margin-top: 18px; column-gap: 16px; }
+  .research-item + .research-item { padding-left: 16px; }
+  .timeline { gap: 14px; }
+  .background-group + .background-group { margin-top: 14px; padding-top: 14px; }
 }
 
 /* Evidence and optional research depth stay inside the native details panel. */
@@ -672,7 +688,8 @@ h4 { font-size: 16px; line-height: 1.5; font-weight: 600; letter-spacing: -.2px;
 
 @media print {
   .paper-summary { border: 0; }
-  .research-tabs { display: none; }
+  .paper-summary:not([open]), .paper-summary > summary, .paper-summary details:not([open]),
+  .paper-summary .figure-toggle-icon, .details-close, .research-tabs { display: none; }
   .research-panel[hidden] { display: block !important; }
   .research-panel + .research-panel { margin-top: 28px; }
 }
