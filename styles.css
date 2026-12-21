@@ -662,6 +662,14 @@ h4 { font-size: 16px; line-height: 1.5; font-weight: 600; letter-spacing: -.2px;
   .research-tabs a { padding-right:8px; padding-left:8px; font-size:12.5px; }
   .research-section-header h4 { font-size: 23px; }
 }
+/* In short landscape views, keep the research tabs as the only sticky row. */
+@media screen and (orientation: landscape) and (max-height: 480px) and (max-width: 959.98px) {
+  html:has(.paper-summary[open]) { scroll-padding-top: 24px; }
+  html:has(.paper-summary[open]) .site-header { position: relative; }
+  html:has(.paper-summary[open]) :is(#main, #about) { scroll-margin-top: 40px; }
+  html:has(.paper-summary[open]) .research-tabs { top: 0; }
+}
+
 @media print {
   .paper-summary { border: 0; }
   .research-tabs { display: none; }

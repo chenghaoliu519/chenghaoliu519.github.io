@@ -50,7 +50,15 @@ if (researchTabs && researchViews.length) {
 
   // Reveal a clipped topic on user expansion, keeping the collapse control in view.
   detailsSummary?.addEventListener("click", () => {
-    if (researchDetails.open) return;
+    if (researchDetails.open) {
+      // The returning sticky header must not cover the summary after a landscape collapse.
+      const header = document.querySelector(".site-header");
+      if (header && header.getBoundingClientRect().bottom <= 0 &&
+          detailsSummary.getBoundingClientRect().top < header.offsetHeight) {
+        requestAnimationFrame(() => detailsSummary.scrollIntoView({ block: "start", behavior: "instant" }));
+      }
+      return;
+    }
     requestAnimationFrame(() => {
       if (!researchDetails.open) return;
       const heading = researchDetails.querySelector(".research-panel:not([hidden]) .research-section-header");
