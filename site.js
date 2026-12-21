@@ -68,12 +68,29 @@ if (researchTabs && researchViews.length) {
   });
 
   const studyTabs = researchDetails.querySelector(".experiment-tabs");
-  let restoringStudy = false;
+  const streamCard = researchDetails.querySelector(".stream-evidence");
+  const streamStudy = streamCard?.closest(".experiment-panel");
+  const ranges = Array.from(streamCard?.querySelectorAll("button[data-chart-select]") || []);
+  let restoringLink = false;
+
+  function recordFragment(hash, replace = false) {
+    if (hash !== location.hash) {
+      history[replace ? "replaceState" : "pushState"](history.state, "", hash);
+    }
+  }
 
   function recordTab(tab, replace = false) {
-    if (tab && tab.hash !== location.hash) {
-      history[replace ? "replaceState" : "pushState"](history.state, "", tab.hash);
-    }
+    if (!tab) return;
+    // Revisiting NF4 keeps the selected range. The plain study link means the full stream.
+    const active = ranges.find(button => button.getAttribute("aria-pressed") === "true");
+    const keepRange = tab.hash === "#" + streamStudy?.id && active && active !== ranges[0];
+    recordFragment(keepRange ? "#" + active.getAttribute("aria-controls") : tab.hash, replace);
+  }
+
+  for (const button of ranges) {
+    button.addEventListener("click", () => {
+      if (!restoringLink) recordFragment("#" + button.getAttribute("aria-controls"));
+    });
   }
 
   function selectResearchView(view) {
@@ -100,22 +117,29 @@ if (researchTabs && researchViews.length) {
       details.open = true;
     }
 
-    // Let research.js select the study, without recording a second history entry.
+    // Reuse the shared controls without recording a second history entry.
+    restoringLink = true;
     const study = target.closest(".experiment-panel");
     if (study || (target === view.panel && target.contains(studyTabs))) {
       const tab = study ? studyTabs.querySelector('a[href="#' + study.id + '"]') : studyTabs.querySelector("a");
-      if (tab && tab.getAttribute("aria-selected") !== "true") {
-        restoringStudy = true;
-        tab.click();
-        restoringStudy = false;
-      }
+      if (tab && tab.getAttribute("aria-selected") !== "true") tab.click();
     }
-    // Native smooth scrolling to the panel can run past the study selector.
+    const range = ranges.find(button => button.getAttribute("aria-controls") === target.id);
+    const selection = target === streamStudy ? ranges[0] : range;
+    if (selection?.getAttribute("aria-pressed") === "false") selection.click();
+    restoringLink = false;
+
+    // Keep native scrolling from passing the selector or the linked chart summary.
     const destination = target === study ? studyTabs : target;
-    if (target === study) document.documentElement.style.scrollBehavior = "auto";
+    if (target === study || range) document.documentElement.style.scrollBehavior = "auto";
     requestAnimationFrame(() => {
-      if (target === study) document.documentElement.style.removeProperty("scroll-behavior");
-      if (researchDetails.open && linkedTarget() === target) {
+      if (target === study || range) document.documentElement.style.removeProperty("scroll-behavior");
+      if (!researchDetails.open || linkedTarget() !== target) return;
+      if (range) {
+        // Wide layouts use display:contents for the range. Position the entire figure below both bars.
+        const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + researchTabs.offsetHeight;
+        window.scrollBy({ top: streamCard.getBoundingClientRect().top - inset, behavior: "instant" });
+      } else {
         destination.scrollIntoView({ block: "start", behavior: "instant" });
       }
     });
@@ -146,7 +170,7 @@ if (researchTabs && researchViews.length) {
 
   // The shared study tabs handle selection before these events bubble.
   studyTabs?.addEventListener("click", (event) => {
-    if (!restoringStudy && event.defaultPrevented) recordTab(event.target.closest("a"));
+    if (!restoringLink && event.defaultPrevented) recordTab(event.target.closest("a"));
   });
   studyTabs?.addEventListener("keydown", (event) => {
     if (event.defaultPrevented) recordTab(studyTabs.querySelector('[aria-selected="true"]'), true);

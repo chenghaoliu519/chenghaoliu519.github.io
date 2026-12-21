@@ -195,10 +195,10 @@ separates configuration discovery, update cost, and profile reuse; its objective
 ablation sits in a supporting panel. Measurement scopes remain beside the
 corresponding evidence.
 
-Models & tasks is selected initially. The secondary tabs support arrow keys,
-Home/End, and Space without changing the URL. The current selection is retained
-while switching main research topics and resets on a restored page. The sustained
-figure separates setup, aggregation, and decode timing into labeled paragraphs;
+The Experiments link initially shows Models & tasks. The NF4 range controls link
+to `/#stream-early` for the first 50 requests and `/#stream-full` for all 1,000.
+The original `/#experiment-nf4` link opens the study with the full stream selected.
+The sustained figure separates setup, aggregation, and decode timing into labeled paragraphs;
 longer captions use paragraph breaks. Captions and source notes increase to 13px
 on screens up to 600px wide. Published Figure 3a columns are
 used deliberately, including the requested SPIRIT endpoint of 1.61×. All 27
