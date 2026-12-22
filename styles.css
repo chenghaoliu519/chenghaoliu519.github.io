@@ -49,6 +49,8 @@ h1 { font-size: 60px; line-height: 1.08; letter-spacing: -2.6px; font-weight: 60
 .hero-introduction { max-width: 720px; padding-top: 22px; }
 .bio { font-size: 16px; color: var(--muted); line-height: 1.8; }
 .bio strong { color: var(--ink); font-weight: 500; }
+.bio a { text-decoration-line: none; }
+.bio a:hover, .bio a:focus-visible { text-decoration-line: underline; }
 .hero-links { display: flex; align-items: center; flex-wrap: wrap; gap: 26px; margin-top: 16px; }
 .primary-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--accent); padding: 9px 0; font-size: 14px; text-decoration: none; }
 .primary-link:hover { text-decoration: underline; }
