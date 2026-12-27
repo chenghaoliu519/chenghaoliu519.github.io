@@ -1,5 +1,5 @@
 import { CHAT_ENDPOINT } from './config.mjs?v=3ecaa7461fe7';
-import { localAnswer, sources } from './knowledge.mjs?v=9419d3806a4e';
+import { localAnswer, sources } from './knowledge.mjs?v=d652f61f8e0a';
 import { MAX_QUESTION_LENGTH, MAX_ANSWER_LENGTH, MAX_TURNS, createChatPayload } from './conversation.mjs?v=a0c346b920fe';
 
 const get = id => document.getElementById(`guide-${id}`);
@@ -280,6 +280,8 @@ async function submit(raw) {
       if (candidate.mode !== 'ai' || typeof candidate.answer !== 'string' || !candidate.answer.trim() ||
           candidate.answer.length > MAX_ANSWER_LENGTH || !Array.isArray(candidate.sourceIds) ||
           candidate.sourceIds.some(id => !Object.hasOwn(sources, id))) throw new Error('invalid');
+      // Use this page's topic index, but keep the Worker's history-based links for follow-ups.
+      if (reply.matched) candidate.sourceIds = reply.sourceIds;
       reply = candidate;
     } catch { /* Keep the explicitly labelled, curated fallback. */ }
     finally { clearTimeout(timeout); if (turn === generation) pending = null; }

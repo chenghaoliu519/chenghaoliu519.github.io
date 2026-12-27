@@ -5,6 +5,7 @@ export const sources = {
   background: { href: '#background', en: 'Background', zh: '教育与经历' },
   research: { href: '#research', en: 'Research interests', zh: '研究方向' },
   spirit: { href: '#publications', en: 'SPIRIT', zh: 'SPIRIT 研究介绍' },
+  project: { href: 'https://chenghaoliu519.github.io/spirit/', en: 'SPIRIT project page', zh: 'SPIRIT 项目主页' },
   method: { href: '#spirit-method', en: 'How SPIRIT works', zh: 'SPIRIT 方法详解' },
   results: { href: '#spirit-experiments', en: 'Experimental results', zh: '实验结果' },
   model_results: { href: '#experiment-models', en: 'Models & tasks', zh: '模型与任务实验' },
@@ -82,14 +83,26 @@ export const facts = [
     zh: 'SPIRIT 复用目标模型进行自草稿，并保留完整目标模型验证。跳层或降低草稿精度改变的是候选生成成本，候选仍由完整模型验证。它不需要训练，也不需要单独训练的草稿模型。完整目标模型的标准推测验证规则保留目标分布。'
   },
   {
+    id: 'project', sourceIds: ['project'],
+    match: /\b(?:project|spirit)\s+(?:home\s?page|page|website|site|link|url)\b|(?:项目|SPIRIT)\s*(?:主页|页面?|网站|官网|链接|网址)/i,
+    en: 'The SPIRIT project page walks through the decoding process and the experimental results.',
+    zh: 'SPIRIT 项目主页用动画演示解码过程，并展示方法和实验结果。'
+  },
+  {
+    id: 'paper', sourceIds: ['paper'],
+    match: /\b(?:paper\s+(?:link|url|pdf|download)|SPIRIT\s+(?:pdf|arxiv))\b|\b(?:link (?:me to|to|for)|where is|read|get|download|open|find)\s+(?:the\s+)?(?:SPIRIT\s+)?paper(?:\s+please)?[?!. ]*$|论文\s*(?:的\s*)?(?:链接|地址|网址|全文|PDF|下载|在哪(?:里|儿|看|[？?。 ]*$))|(?:下载|阅读|查看)\s*(?:SPIRIT\s*)?论文[吗呢？?。 ]*$/i,
+    en: 'The full SPIRIT paper is available on arXiv as a PDF.',
+    zh: '可以在 arXiv 上阅读或下载 SPIRIT 论文全文。'
+  },
+  {
     id: "availability", sourceIds: ["paper","poster","slides"],
-    match: /\b(download|source code|repository|pdf|arxiv|cv|resume|unpublished|under review)\b|下载|源码|代码|简历|未发表|在投/i,
+    match: /\b(download|source code|code on (?:the )?(?:SPIRIT )?(?:project|github)|repository|repo|pdf|arxiv|cv|resume|unpublished|under review)\b|下载|源码|代码|仓库|简历|未发表|在投/i,
     en: "The SPIRIT paper (PDF), complete poster (PNG), and presentation slides (PDF) are available beside the publication summary. The site does not publish a SPIRIT source-code release, full CV, or unpublished manuscripts. For other materials or collaboration, contact liuchenghao97@gmail.com.",
     zh: "主页论文简介旁可以直接打开 SPIRIT 论文 PDF、完整海报 PNG 和幻灯片 PDF。网站未发布 SPIRIT 源码、完整简历或未发表稿件；其他材料和合作可联系 liuchenghao97@gmail.com。"
   },
   {
     id: 'contact', sourceIds: ['contact'],
-    match: /\b(contact|email|collaborat|reach|hire|recruit|message)\b|联系|邮箱|合作|招聘|找他|发邮件/i,
+    match: /\b(contact|email|collaborat(?:e|ing|ions?)|reach(?!\s+\d)|hire|recruit|message)\b|联系|邮箱|合作(?!者|伙伴|方|单位)|招聘|找他|发邮件/i,
     en: 'For research conversations and collaboration, email Chenghao at liuchenghao97@gmail.com. His GitHub profile is chenghaoliu519. I’m a site guide, so I cannot send messages or make commitments on his behalf.',
     zh: '科研交流或合作可以发送邮件至 liuchenghao97@gmail.com；他的 GitHub 用户名是 chenghaoliu519。我是网站助手，不能代他发送消息或作出承诺。'
   },
@@ -128,14 +141,18 @@ export const facts = [
 export function localAnswer(question, language = 'en') {
   const lang = language === 'zh' ? 'zh' : 'en';
   // More specific topics override broad mentions such as “SPIRIT”.
-  const priority = ['contact', 'slide_download', 'materials', 'availability', 'measurement', 'specbench', 'reuse_results', 'precision', 'experience', 'reuse', 'search', 'results', 'objective', 'verification', 'background', 'research', 'spirit'];
+  const priority = [
+    'contact', 'slide_download', 'materials', 'paper', 'availability', 'measurement',
+    'specbench', 'reuse_results', 'precision', 'experience', 'reuse', 'search', 'results',
+    'objective', 'verification', 'project', 'background', 'research', 'spirit'
+  ];
   const fact = priority.map(id => facts.find(item => item.id === id)).find(item => item.match.test(question));
-  if (fact) return { answer: fact[lang], sourceIds: fact.sourceIds, mode: 'local' };
+  if (fact) return { answer: fact[lang], sourceIds: fact.sourceIds, mode: 'local', matched: true };
   return {
     answer: lang === 'zh'
       ? '我可以介绍 Chenghao 的公开背景、研究方向和 SPIRIT。这部分内容在公开资料中没有说明；需要进一步了解时，可以通过主页邮箱联系他。'
       : 'I can help with Chenghao’s public background, research interests, and SPIRIT. I don’t have public information to answer that question. For anything beyond the site, you can contact him by email.',
-    sourceIds: ['about', 'contact'], mode: 'local'
+    sourceIds: ['about', 'contact'], mode: 'local', matched: false
   };
 }
 

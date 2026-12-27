@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHandler } from '../worker.mjs';
-import { localAnswer } from '../knowledge.mjs';
+import { localAnswer, sources } from '../knowledge.mjs';
 import { MAX_BODY_BYTES, createChatPayload } from '../conversation.mjs';
 
 const origin = 'https://chenghaoliu519.github.io';
@@ -176,4 +176,46 @@ test('public material requests link to the PDF slides', () => {
   assert.deepEqual(localAnswer('Are the slides available?').sourceIds, ['paper', 'poster', 'slides']);
   assert.deepEqual(localAnswer('Can I download the PPTX?').sourceIds, ['slides']);
   assert.deepEqual(localAnswer('PPT 在哪里下载？', 'zh').sourceIds, ['slides']);
+});
+
+test('Mochi distinguishes collaboration inquiries from questions about collaborators', () => {
+  for (const question of ['How can I collaborate with Chenghao?', 'I am interested in research collaboration.', '怎么联系他开展科研合作？']) {
+    const reply = localAnswer(question);
+    assert.deepEqual(reply.sourceIds, ['contact'], question);
+    assert.match(reply.answer, /liuchenghao97@gmail\.com/);
+  }
+  for (const question of ['Who are the collaborators on the SPIRIT paper?', 'SPIRIT 的合作者是谁？']) {
+    assert.ok(!localAnswer(question).sourceIds.includes('contact'), question);
+  }
+});
+
+test('explicit project and paper requests point to the requested destination', () => {
+  assert.equal(localAnswer('Can you explain that?').matched, false);
+  assert.equal(localAnswer('SPIRIT project page').matched, true);
+  assert.equal(sources.project.href, 'https://chenghaoliu519.github.io/spirit/');
+  assert.equal(sources.paper.href, 'https://arxiv.org/pdf/2612.08211');
+  for (const question of ['Where is the SPIRIT project page?', 'SPIRIT website', '想看 SPIRIT 项目主页', 'SPIRIT 项目页链接']) {
+    assert.deepEqual(localAnswer(question).sourceIds, ['project'], question);
+  }
+  for (const question of [
+    'Can I get a link to the SPIRIT paper?', 'Can you link me to the SPIRIT paper?',
+    'Where can I read the paper?', 'SPIRIT paper PDF', '给我论文 PDF', 'SPIRIT 论文链接', '论文在哪？'
+  ]) {
+    assert.deepEqual(localAnswer(question).sourceIds, ['paper'], question);
+  }
+  assert.match(localAnswer('想看 SPIRIT 项目主页', 'zh').answer, /项目主页/);
+  assert.match(localAnswer('SPIRIT 论文链接', 'zh').answer, /arXiv/);
+});
+
+test('navigation terms do not replace technical, code or materials answers', () => {
+  assert.deepEqual(localAnswer('How does SPIRIT work?').sourceIds, ['spirit', 'method']);
+  assert.deepEqual(localAnswer('这篇论文如何提高吞吐量？', 'zh').sourceIds, ['method']);
+  assert.deepEqual(localAnswer('What results does the SPIRIT paper report?').sourceIds, ['results', 'paper']);
+  assert.deepEqual(localAnswer('I read the paper. How does SPIRIT choose a skip ratio?').sourceIds, ['method']);
+  assert.deepEqual(localAnswer('论文在哪些设置下加速最多？', 'zh').sourceIds, ['results', 'paper']);
+  assert.deepEqual(localAnswer('How did SPIRIT reach 2.48×?').sourceIds, ['results', 'paper']);
+  assert.match(localAnswer('Is there code on the SPIRIT project page?').answer, /does not publish/);
+  assert.match(localAnswer('SPIRIT 项目主页有源码吗？', 'zh').answer, /未发布/);
+  assert.match(localAnswer('Where is the SPIRIT code repository?').answer, /does not publish/);
+  assert.deepEqual(localAnswer('Can I download the paper and slides?').sourceIds, ['paper', 'poster', 'slides']);
 });
