@@ -314,7 +314,7 @@ def stream_summary(*, standalone):
         'stream_explanation': ranges(
             'Cumulative throughput stays above AR in all eight runs as later requests amortize the initial search. '
             'The pooled estimate uses each method’s token and time totals across runs. '
-            f'The best individual run reaches {peak:.2f}x.',
+            f'The best individual run reaches {peak:.2f}×.',
             'Cumulative throughput stays above AR in all eight runs during search. '
             'As SPIRIT reuses the tuned draft, pooled speedup rises from '
             f'{pooled[budget-1]:.2f}× at request {budget} to {pooled[EARLY_REQUESTS-1]:.2f}× at request {EARLY_REQUESTS}.'),

@@ -89,7 +89,7 @@
             </div>
             <h3><a href="https://chenghaoliu519.github.io/spirit/">SPIRIT: Speed-Driven Online Adaptation for <span class="keep-together">Self-Speculative</span> Decoding</a></h3>
             <p class="publication-description">SPIRIT adapts its self-draft without retraining, using window-level throughput to balance draft speed and agreement with the target.</p>
-            <p class="publication-result"><span class="result-metric">Up to <strong>2.48x</strong></span> <span class="result-context">the throughput of autoregressive decoding</span> <span class="result-scope">NF4 self-draft · 1,000-request stream</span></p>
+            <p class="publication-result"><span class="result-metric">Up to <strong>2.48×</strong></span> <span class="result-context">the throughput of autoregressive decoding</span> <span class="result-scope">NF4 self-draft · 1,000-request stream</span></p>
             <nav class="publication-links" aria-label="SPIRIT materials">
               <a class="primary-link" href="https://chenghaoliu519.github.io/spirit/">Project page <span aria-hidden="true">↗</span></a>
               <a class="primary-link" href="https://arxiv.org/pdf/2612.08211" type="application/pdf" target="_blank" rel="noopener">Paper <span class="resource-format">PDF</span><span aria-hidden="true">↗</span></a>
@@ -378,7 +378,7 @@
     </div>
     <dl class="experiment-metrics" aria-label="Peak decode speedups over matched autoregressive baselines">
       <div><dt>FP16 self-draft</dt><dd><span class="metric-prefix">Up to</span><strong>1.74×</strong><span class="metric-setting">LLaMA-2-70B · TinyStories</span></dd></div>
-      <div><dt>NF4 self-draft</dt><dd><span class="metric-prefix">Up to</span><strong>2.48x</strong><span class="metric-setting">LLaMA-2-13B · best run on 1,000 TinyStories requests</span></dd></div>
+      <div><dt>NF4 self-draft</dt><dd><span class="metric-prefix">Up to</span><strong>2.48×</strong><span class="metric-setting">LLaMA-2-13B · best run on 1,000 TinyStories requests</span></dd></div>
     </dl>
   </div>
 
@@ -447,7 +447,7 @@
 <figure class="evidence-figure result-card result-study experiment-feature stream-evidence" aria-labelledby="stream-heading">
 <div class="experiment-feature-summary result-finding">
           <div class="experiment-evidence-label"><span class="experiment-section-number" aria-hidden="true">01</span><p class="method-eyebrow"><span class="stream-values"><span>1,000-request stream</span><span>First 50 requests</span></span></p></div><h6 id="stream-heading"><span class="inline-gain"><span class="stream-values"><span>2.46×</span><span>1.92×</span></span></span> pooled decode speedup.</h6>
-<p class="evidence-intro"><span class="stream-values"><span>Cumulative throughput stays above AR in all eight runs as later requests amortize the initial search. The pooled estimate uses each method’s token and time totals across runs. The best individual run reaches 2.48x.</span><span>Cumulative throughput stays above AR in all eight runs during search. As SPIRIT reuses the tuned draft, pooled speedup rises from 1.42× at request 20 to 1.92× at request 50.</span></span></p></div>
+<p class="evidence-intro"><span class="stream-values"><span>Cumulative throughput stays above AR in all eight runs as later requests amortize the initial search. The pooled estimate uses each method’s token and time totals across runs. The best individual run reaches 2.48×.</span><span>Cumulative throughput stays above AR in all eight runs during search. As SPIRIT reuses the tuned draft, pooled speedup rises from 1.42× at request 20 to 1.92× at request 50.</span></span></p></div>
 <div class="experiment-feature-chart result-plot"><div class="chart-legend"><span><i class="legend-line"></i>Pooled throughput</span><span><i class="legend-line runs"></i>Eight runs</span></div>
           <div class="chart-views" data-chart-views>
             <div class="chart-view-controls" role="group" aria-label="Request range" hidden><button type="button" data-chart-select="full" aria-controls="stream-full" aria-pressed="true">1–1,000 requests</button><button type="button" data-chart-select="early" aria-controls="stream-early" aria-pressed="false">First 50</button></div>

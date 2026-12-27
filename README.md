@@ -152,7 +152,7 @@ Arrow keys, Home, End, and Space update the current entry. Closing the details
 clears the detail fragment. Load `site.js` after `research.js` so study selection
 is ready when the homepage restores a shared link.
 Profile reuse stays inside Method. The introduction, top-level publication
-preview, Paper / Poster / Slides PDF links, and the two 2.48x headlines remain.
+preview, Paper / Poster / Slides PDF links, and the two 2.48× headlines remain.
 
 Problem uses three numbered sections: the mechanism connecting token yield
 and execution rate, two complementary views of measured throughput, and the
@@ -283,7 +283,7 @@ Play/pause and phase controls support keyboard interaction. Motion pauses
 offscreen, in another section or background tab, and while printing. Reduced
 motion and no-JavaScript views retain a readable static explanation.
 
-The impact section leads with the 2.48x NF4 and 1.74× FP16 maxima, derived
+The impact section leads with the 2.48× NF4 and 1.74× FP16 maxima, derived
 from the frozen research JSON, with each result's setting and timing context.
 Three concise statements connect these outcomes to productive search, profile
 reuse, and preservation of the target distribution. Detailed plots, pooled
