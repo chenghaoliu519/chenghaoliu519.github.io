@@ -117,16 +117,40 @@ def ratio_schematic(*, standalone):
     return svg('ratio-confidence','Confidence-guided ratio search, schematic',
                'The leader has the highest mean score. Ratios whose upper bound reaches the leader’s lower bound remain rivals. Probe the midpoint of the wider unresolved interval, then update bounds. This is an algorithm illustration, not measured data.',body,238)
 
-def fp16_tables():
-    result=''
-    for model in ['13B-Chat','13B','70B']:
-        result+=f'<div class="model-table-card"><table class="model-table"><caption>LLaMA-2-{model}</caption><thead><tr><th scope="col">Task</th><th scope="col">SWIFT</th><th scope="col">D&amp;V</th><th scope="col">SPIRIT</th></tr></thead><tbody>'
-        for task in ['CNN/DM','GSM8K','TinyStories']:
-            values={r['method']:r['speedup'] for r in DATA['fp16'] if r['model']==model and r['task']==task}
-            assert values['SPIRIT']>max(values['SWIFT'],values['D&V'])
-            result+=f'<tr><th scope="row">{task}</th><td>{values["SWIFT"]:.2f}</td><td>{values["D&V"]:.2f}</td><td><strong>{values["SPIRIT"]:.2f}</strong></td></tr>'
-        result+='</tbody></table></div>'
-    return result
+def fp16_tables(*, standalone):
+    """Use the same rows for the grouped comparison and the homepage cards."""
+    tasks = ['CNN/DM', 'GSM8K', 'TinyStories']
+    headings = ('<th scope="col">Task</th><th scope="col">SWIFT</th>'
+                '<th scope="col">D&amp;V</th><th scope="col">SPIRIT</th>')
+    cards, groups = [], []
+    for model in ['13B-Chat', '13B', '70B']:
+        card_rows, group_rows = [], []
+        for index, task in enumerate(tasks):
+            values = {r['method']: r['speedup'] for r in DATA['fp16']
+                      if r['model'] == model and r['task'] == task}
+            assert values['SPIRIT'] > max(values['SWIFT'], values['D&V'])
+            cells = (f'<th scope="row">{task}</th><td>{values["SWIFT"]:.2f}</td>'
+                     f'<td>{values["D&V"]:.2f}</td>'
+                     f'<td><strong>{values["SPIRIT"]:.2f}</strong></td>')
+            if not standalone:
+                card_rows.append(f'<tr>{cells}</tr>')
+            if index == 0:
+                group_rows.append(f'<tr class="group-start"><th scope="rowgroup" rowspan="{len(tasks)}">'
+                                  f'<abbr title="LLaMA-2-{model}">{model}</abbr></th>{cells}</tr>')
+            else:
+                group_rows.append(f'<tr>{cells}</tr>')
+        groups.append('<tbody>' + ''.join(group_rows) + '</tbody>')
+        if not standalone:
+            cards.append('<div class="model-table-card"><table class="model-table">'
+                         f'<caption>LLaMA-2-{model}</caption><thead><tr>{headings}</tr></thead>'
+                         f'<tbody>{"".join(card_rows)}</tbody></table></div>')
+
+    table_class = 'fp16-comparison' if standalone else 'model-table fp16-comparison'
+    caption_attr = '' if standalone else ' class="sr-only"'
+    return (''.join(cards) + f'<table class="{table_class}">'
+            f'<caption{caption_attr}>LLaMA-2 · decode speedup / AR</caption>'
+            f'<thead><tr><th scope="col">Model</th>{headings}</tr></thead>'
+            + ''.join(groups) + '</table>')
 
 def specbench():
     rows=DATA['specbench']['post']
@@ -355,7 +379,9 @@ def build(*, standalone=False):
         **stream_summary(standalone=standalone),
         'pooled_speedup': f"{DATA['sustained']['pooled'][-1]:.2f}",
         'motivation_scatter':motivation_scatter(),'motivation_frontier':motivation_frontier(),
-        'ratio_schematic':ratio_schematic(standalone=standalone),'fp16_tables':fp16_tables(),'specbench':specbench(),
+        'ratio_schematic': ratio_schematic(standalone=standalone),
+        'fp16_family': '' if standalone else '<span class="mobile-model-family">LLaMA-2 · </span>',
+        'fp16_tables': fp16_tables(standalone=standalone), 'specbench': specbench(),
         'discovery':discovery(),'ablation_table':ablation_table(),'cost':cost(show_totals=standalone),'reuse':reuse(),
         'architecture_table':architecture_table(),'code_table':code_table(),
         'sustained_full':sustained(),'sustained_early':sustained(True),'precision':precision(),'batch_strip':batch_strip()
@@ -371,34 +397,8 @@ def build(*, standalone=False):
 
 
 
-def project_fp16_table():
-    """One grouped comparison table for the standalone reading column."""
-    result = ('<table class="fp16-comparison"><caption>LLaMA-2 · decode speedup / AR</caption>'
-              '<thead><tr><th scope="col">Model</th><th scope="col">Task</th>'
-              '<th scope="col">SWIFT</th><th scope="col">D&amp;V</th>'
-              '<th scope="col">SPIRIT</th></tr></thead>')
-    for model in ['13B-Chat', '13B', '70B']:
-        result += '<tbody>'
-        for index, task in enumerate(['CNN/DM', 'GSM8K', 'TinyStories']):
-            values = {r['method']: r['speedup'] for r in DATA['fp16']
-                      if r['model'] == model and r['task'] == task}
-            result += '<tr class="group-start">' if index == 0 else '<tr>'
-            if index == 0:
-                result += (f'<th scope="rowgroup" rowspan="3"><abbr title="LLaMA-2-{model}">'
-                           f'{model}</abbr></th>')
-            result += (f'<th scope="row">{task}</th><td>{values["SWIFT"]:.2f}</td>'
-                       f'<td>{values["D&V"]:.2f}</td>'
-                       f'<td><strong>{values["SPIRIT"]:.2f}</strong></td></tr>')
-        result += '</tbody>'
-    return result + '</table>'
-
-
 def layout_project_panels(panels):
     """Keep the shared science in a single standalone reading column."""
-    original_tables = fp16_tables()
-    assert panels.count(original_tables) == 1
-    panels = panels.replace(original_tables, project_fp16_table(), 1)
-
     def method_step(match):
         opening, body, closing = match.groups()
         header = re.search(r'<div class="window-step-heading">.*?</h6></div></div>',

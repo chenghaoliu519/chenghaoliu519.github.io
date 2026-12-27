@@ -517,6 +517,25 @@
 .model-table th:last-child, .model-table td:last-child, .compact-evidence-table th:last-child, .compact-evidence-table td:last-child { padding-right:0; }
 .model-table tbody th, .compact-evidence-table tbody th { color:var(--muted); font-weight:400; }
 .model-table strong, .compact-evidence-table strong { color:var(--accent); font-weight:600; }
+/* Share one comparison on phones. Keep the model cards on larger screens and in print. */
+.paper-summary .fp16-comparison, .mobile-model-family { display:none; }
+@media screen and (max-width:600px) {
+  .paper-summary .model-table-card { display:none; }
+  .mobile-model-family { display:inline; }
+  .paper-summary .fp16-comparison { display:table; border-collapse:separate; border-spacing:0; line-height:1.47; }
+  .fp16-comparison.model-table :is(th,td) { padding-inline:4px; }
+  .fp16-comparison.model-table thead th:nth-child(2) { text-align:left; }
+  .fp16-comparison.model-table [scope="row"] { text-align:left; color:var(--ink); }
+  .fp16-comparison.model-table tr > :first-child:not([scope="row"]) { padding-left:0; }
+  .fp16-comparison.model-table [scope="rowgroup"] { vertical-align:top; color:var(--ink); font-weight:500; }
+  .fp16-comparison.model-table abbr { text-decoration:none; }
+  .fp16-comparison.model-table tbody tr:last-child > *, .fp16-comparison.model-table [scope="rowgroup"] { border-bottom:0; }
+  .fp16-comparison.model-table tbody + tbody .group-start > * { border-top:1px solid var(--rule-strong); }
+  .fp16-comparison.model-table tr > :nth-last-child(2) { padding-right:10px; }
+  .fp16-comparison.model-table tr > :last-child { padding-inline:6px 8px; background:var(--accent-soft); }
+  .fp16-comparison.model-table thead th:last-child { border-radius:8px 8px 0 0; color:var(--accent); font-weight:600; }
+  .fp16-comparison.model-table tbody:last-child tr:last-child td:last-child { border-radius:0 0 8px 8px; }
+}
 .compact-evidence-table { margin-top:22px; } .compact-evidence-table caption { text-align:left; margin-bottom:8px; font-size:11px; color:var(--muted); line-height:1.7; }
 .workload-sequence { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px; margin-top:13px; padding-top:15px; border-top:1px solid var(--rule); }
 .workload-sequence span { color:var(--muted); font-size:11px; } .workload-sequence > div:last-child span { color:var(--research-teal); }
