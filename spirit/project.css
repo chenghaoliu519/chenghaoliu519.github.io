@@ -92,9 +92,13 @@ html:has(.project-page) { scroll-padding-top:0; scroll-behavior:auto; }
   #citation-text > span { display:block; white-space:normal; }
   #citation-text > span:not(:first-child,:last-child) { padding-inline-start:4ch; text-indent:-2ch; }
 }
+/* Let the long title use a 16px gutter on narrow screens. */
+@media screen and (max-width:383px) {
+  .project-hero h1 { margin-inline:-6px; font-size:min(28px,7.47vw); }
+}
 @media (max-width:360px) {
   .project-shell, .project-header { padding-inline:18px; }
-  .project-hero h1 { font-size:25px; }
+  .project-hero h1 { margin-inline:-2px; font-size:clamp(23.8px,7.45vw,25px); }
   .project-authors { display:grid; grid-template-columns:repeat(2,max-content); gap:5px 22px; }
 }
 @media print {
