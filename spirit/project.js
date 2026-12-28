@@ -62,6 +62,18 @@ function revealProjectTarget() {
       || target;
   }
   requestAnimationFrame(() => {
+    // For adaptation links, keep as much context as fits above the complete chart.
+    if (scrollTarget.matches(".adaptation-view-controls")) {
+      const inset = parseFloat(getComputedStyle(scrollTarget).scrollMarginTop);
+      const bottom = target.getBoundingClientRect().bottom;
+      for (const start of [topic.panel.firstElementChild, resultsStart, experiment]) {
+        const top = start.getBoundingClientRect().top;
+        if (bottom - top + inset <= window.innerHeight) {
+          window.scrollBy({ top: top - inset, behavior: "instant" });
+          return;
+        }
+      }
+    }
     // Include the stacked summary when the entire chart still fits below the navigation.
     if (scrollTarget.matches(".stream-evidence .result-plot")) {
       const card = scrollTarget.closest(".stream-evidence");
