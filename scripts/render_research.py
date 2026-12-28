@@ -232,7 +232,7 @@ def code_table():
         result+=f'<tr><th scope="row">{esc(row["model"])}</th><td><strong>{row["speedup"]:.2f}×</strong></td><td>{row["spirit_pass_at_1"]:.1%}</td></tr>'
     return result+'</tbody></table>'
 
-def cost(*, show_totals):
+def cost():
     components = ('update', 'draft', 'verify', 'other')
     left, width, height = 4, 432, 15
     row_height = 65
@@ -244,12 +244,8 @@ def cost(*, show_totals):
         total = sum(row[key] for key in components)
         top = 34 + index * row_height
         label_y = top - 11
-        # The homepage compares shares. Its SVG description retains the differently normalized totals.
-        if show_totals:
-            body += (f'<text x="{left}" y="{label_y}"><tspan class="plot-value">{esc(method)}</tspan>'
-                     f' <tspan dx="8">{total:.1f} {unit}</tspan></text>')
-        else:
-            body += text(left, label_y, method, 'plot-value', anchor='start')
+        # Compare shares on both pages. The description retains totals in their original units.
+        body += text(left, label_y, method, 'plot-value', anchor='start')
         body += text(left + width, label_y, f'{row["update_share"]:.1f}% update', 'plot-value', anchor='end')
         shares = []
         elapsed = 0
@@ -268,7 +264,7 @@ def cost(*, show_totals):
     description = ('. '.join(descriptions) + '. Each bar is 100% of its method’s adaptation-window time. '
                    'Measured over 13 requests on LLaMA-2-13B with CNN/DM in FP16, using one seed. '
                    'SPIRIT window means are divided by six speculative steps. SWIFT uses window means.')
-    title = 'Controller update share and normalized total time' if show_totals else 'Controller update share of adaptation time'
+    title = 'Controller update share of adaptation time'
     return svg('controller-cost', title, description, body, height=row_height * len(DATA['cost']))
 
 
@@ -382,7 +378,7 @@ def build(*, standalone=False):
         'ratio_schematic': ratio_schematic(standalone=standalone),
         'fp16_family': '' if standalone else '<span class="mobile-model-family">LLaMA-2 · </span>',
         'fp16_tables': fp16_tables(standalone=standalone), 'specbench': specbench(),
-        'discovery':discovery(),'ablation_table':ablation_table(),'cost':cost(show_totals=standalone),'reuse':reuse(),
+        'discovery':discovery(),'ablation_table':ablation_table(),'cost':cost(),'reuse':reuse(),
         'architecture_table':architecture_table(),'code_table':code_table(),
         'sustained_full':sustained(),'sustained_early':sustained(True),'precision':precision(),'batch_strip':batch_strip()
     }
