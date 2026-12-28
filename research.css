@@ -464,6 +464,17 @@
 .experiment-tab-hint { display:block; margin-top:5px; color:var(--muted); font-size:11px; line-height:1.5; }
 .experiment-panel { min-width:0; }
 .experiment-panel:focus-visible { outline:2px solid var(--accent); outline-offset:8px; border-radius:3px; }
+
+/* The homepage panels span several screens. Mark the focused title in the gutter. */
+@media screen and (forced-colors:none) {
+  .paper-summary [role="tabpanel"]:focus-visible:has(> :first-child :is(h4,h5)) { outline:none; }
+  .paper-summary [role="tabpanel"]:focus-visible > :first-child :is(h4,h5) { position:relative; }
+  .paper-summary [role="tabpanel"]:focus-visible > :first-child :is(h4,h5)::before {
+    content:""; position:absolute; inset-block:.14em; inset-inline-start:-11px;
+    border-inline-start:3px solid var(--accent); border-radius:1px;
+  }
+}
+
 .experiment-panel > .results-block:first-child { margin-top:0; padding-top:0; border-top:0; }
 .experiment-panel + .experiment-panel { margin-top:36px; }
 .experiment-tabs[role="tablist"] ~ .experiment-panel { margin-top:0; }

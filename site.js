@@ -48,6 +48,15 @@ if (researchTabs && researchViews.length) {
     panel.tabIndex = 0;
   }
 
+  // Shift+Tab can return focus from a chart far below the panel title.
+  researchDetails.addEventListener("focusin", ({ target, relatedTarget }) => {
+    if (!relatedTarget || !target.matches('[role="tabpanel"]:focus-visible')) return;
+    const title = target.querySelector("h4, h5")?.getBoundingClientRect();
+    if (title && (title.top < researchTabs.getBoundingClientRect().bottom || title.bottom > window.innerHeight)) {
+      target.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  });
+
   // Reveal a clipped topic on user expansion, keeping the collapse control in view.
   detailsSummary?.addEventListener("click", () => {
     if (researchDetails.open) {
